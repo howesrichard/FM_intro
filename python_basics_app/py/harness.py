@@ -38,6 +38,8 @@ HINTS = {
     "UnboundLocalError": "A variable inside a function was used before it was given a value.",
     "RecursionError": "A function kept calling itself without stopping.",
     "ModuleNotFoundError": "That library isn't available here. Check the spelling of the import.",
+    "FileNotFoundError": "Python couldn't find that file. A script looks for files starting from the folder "
+                         "it was run from, so check where you are with `pwd`.",
 }
 
 
@@ -302,8 +304,28 @@ def _run_check(code, setup, check):
     return ns, out, None, None
 
 
-def run(code, setup=""):
-    _, out, error = execute(code, setup)
+def run(code, setup="", files=None):
+    """Run code and report what it printed. With files ({relative path: text}), the code runs
+    in a temporary folder containing them, as a script run from the practice terminal would."""
+    if files is None:
+        _, out, error = execute(code, setup)
+        return {"stdout": out, "error": error}
+    import os
+    import shutil
+    import tempfile
+    before = os.getcwd()
+    work = tempfile.mkdtemp()
+    try:
+        for path, text in files.items():
+            full = os.path.join(work, path)
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "w") as handle_:
+                handle_.write(text)
+        os.chdir(work)
+        _, out, error = execute(code, setup)
+    finally:
+        os.chdir(before)
+        shutil.rmtree(work, ignore_errors=True)
     return {"stdout": out, "error": error}
 
 
@@ -337,5 +359,5 @@ def handle(request_json):
     if req.get("type") == "check":
         res = check(req["code"], req.get("setup", ""), req.get("check", ""), req.get("variants", []))
     else:
-        res = run(req["code"], req.get("setup", ""))
+        res = run(req["code"], req.get("setup", ""), req.get("files"))
     return json.dumps(res)

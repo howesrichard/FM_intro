@@ -1,0 +1,8 @@
+{
+  "name": "python-basics-app-tools",
+  "private": true,
+  "description": "Only needed to self-test the terminal and git lessons (node tools/selftest_workspace.js).",
+  "devDependencies": {
+    "isomorphic-git": "1.45.16"
+  }
+}

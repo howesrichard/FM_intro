@@ -22,6 +22,8 @@ def main():
     for m in modules:
         for c in m["concepts"]:
             for p in c["problems"]:
+                if p.get("kind") == "workspace":
+                    continue  # checked by tools/selftest_workspace.js
                 problems += 1
                 key = f"{m['id']}.{c['id']}.{p['id']}"
                 args = (p["setup"], p["check"], p["variants"])
@@ -34,7 +36,7 @@ def main():
                     if harness.check(code, *args)["passed"]:
                         failures += 1
                         print(f"FAIL {key}: the {label} passes but should not\n{code}")
-    print(f"{problems} problems checked, {failures} failures")
+    print(f"{problems} Python problems checked, {failures} failures")
     return 1 if failures else 0
 
 

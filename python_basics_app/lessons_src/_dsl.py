@@ -23,5 +23,24 @@ def concept(id, title, text, problems):
     return dict(id=id, title=title, text=text.strip(), problems=problems)
 
 
-def module(id, title, source, intro, concepts):
-    return dict(id=id, title=title, source=source, intro=intro.strip(), concepts=concepts)
+def task(id, title, prompt, checks, solution, files=None, folders=(), setup=(), cwd=None, remote=None,
+         repo=None, hints=()):
+    """One exercise done in the practice terminal (see README.md, "Terminal and git problems").
+
+    prompt    what the student is asked to do (markdown)
+    checks    a list of [check_name, arguments...] that must all hold afterwards
+    solution  steps that solve it; tools/selftest_workspace.js makes sure they pass
+    files     {path: text} present at the start, relative to the home folder
+    folders   empty folders present at the start
+    setup     steps performed before the student starts (commands, edits, a colleague's pushes)
+    cwd       the folder the terminal starts in
+    remote    {"url": ..., "steps": [...]}: a repository on the pretend GitHub
+    repo      the repository's folder; turns on the git picture and is where git checks look
+    """
+    return dict(kind="workspace", id=id, title=title, prompt=prompt.strip(), checks=list(checks),
+                solution=list(solution), hints=list(hints), repo=repo,
+                scenario=dict(files=files or {}, folders=list(folders), setup=list(setup), cwd=cwd, remote=remote))
+
+
+def module(id, title, source, intro, concepts, track="python"):
+    return dict(id=id, title=title, source=source, intro=intro.strip(), concepts=concepts, track=track)

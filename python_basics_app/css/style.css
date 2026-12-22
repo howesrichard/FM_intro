@@ -14,7 +14,7 @@ pre { font-family: var(--mono); font-size: 0.875rem; line-height: 1.5; margin: 0
 pre code { background: none; padding: 0; font-size: inherit; }
 
 .topbar { position: sticky; top: 0; z-index: 20; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #14273f; color: #fff; }
-.brand { color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
+.brand { color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .brand span { font-weight: 400; opacity: 0.75; }
 .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
 .top-link { color: #fff; font-size: 0.9rem; white-space: nowrap; }
@@ -56,7 +56,7 @@ h3 { font-size: 1.05rem; margin: 20px 0 8px; }
 .module-intro p { margin: 0 0 6px; }
 .module-intro .source { color: var(--muted); font-size: 0.85rem; margin: 0; }
 .lesson p, .prompt p { margin: 0 0 12px; }
-.lesson ul, .prompt ul { margin: 0 0 12px; padding-left: 22px; }
+.lesson ul, .prompt ul, .lesson ol, .prompt ol { margin: 0 0 12px; padding-left: 22px; }
 .lesson li, .prompt li { margin-bottom: 4px; }
 .lesson pre, .prompt pre, .given pre, .solution pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 0 0 14px; overflow-x: auto; white-space: pre; }
 
@@ -113,9 +113,78 @@ button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 @media (max-width: 860px) {
   .icon-button { display: block; }
-  .brand span, .overall .bar { display: none; }
+  .brand span, .overall { display: none; }
+  .topbar { gap: 8px; padding: 0 10px; }
+  .topbar-right { gap: 10px; flex: none; }
   #sidebar { position: fixed; left: 0; top: 56px; z-index: 15; transform: translateX(-100%); transition: transform 0.2s; box-shadow: 2px 0 12px rgba(0,0,0,0.15); }
   body.menu-open #sidebar { transform: none; }
   #main { padding: 20px 16px 60px; }
   .card .bar { width: 80px; }
+}
+
+/* ---- tracks ---- */
+.nav-track { padding: 14px 16px 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--line); }
+.nav-track span { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; margin-top: 2px; }
+.page.wide { max-width: 1120px; }
+.page.wide .lesson, .page.wide .module-intro, .page.wide h1, .page.wide .crumb { max-width: 860px; }
+.solution ol { margin: 8px 0 0; padding-left: 22px; }
+.solution li { margin-bottom: 6px; }
+
+/* ---- practice workspace (terminal and git problems) ---- */
+.ws { border: 1px solid #b9c4d0; border-radius: 8px; overflow: hidden; margin-top: 12px; background: var(--panel); }
+.ws-top { display: flex; min-height: 300px; min-width: 0; }
+.ws-files { width: 210px; flex: none; border-right: 1px solid var(--line); background: #f8fafc; display: flex; flex-direction: column; }
+.ws-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ws-bar { display: flex; align-items: center; gap: 10px; padding: 5px 10px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: #eef2f6; border-bottom: 1px solid var(--line); }
+.ws-bar-note { font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: auto; }
+.ws-bar-note + .ws-bar-button { margin-left: 0; }
+.ws-bar-button { margin-left: auto; font: inherit; font-size: 0.75rem; text-transform: none; letter-spacing: 0; padding: 2px 9px; border: 1px solid #b9c4d0; border-radius: 4px; background: #fff; color: var(--ink); cursor: pointer; }
+.ws-bar-button:hover { background: var(--accent-soft); }
+.ws-merging { color: var(--bad); font-weight: 700; }
+.ws-tree { padding: 6px 0; font-family: var(--mono); font-size: 0.8rem; overflow: auto; max-height: 420px; }
+.ws-node { display: block; width: 100%; text-align: left; border: 0; background: none; font: inherit; color: var(--ink); padding: 2px 8px; white-space: nowrap; }
+.ws-folder { color: var(--muted); }
+.ws-here { color: var(--accent); font-weight: 700; }
+button.ws-file { cursor: pointer; }
+button.ws-file:hover { background: var(--accent-soft); }
+.ws-open { background: var(--accent-soft); }
+.ws-editor { border-bottom: 1px solid var(--line); }
+.ws-editor-name { font-family: var(--mono); text-transform: none; letter-spacing: 0; color: var(--ink); }
+.ws-editor-host .CodeMirror-scroll { min-height: 90px; max-height: 260px; }
+.ws-editor-host textarea { display: block; width: 100%; min-height: 120px; border: 0; padding: 10px; font-family: var(--mono); font-size: 0.875rem; outline: none; resize: vertical; }
+.ws-term { flex: 1; min-height: 240px; max-height: 380px; overflow-y: auto; background: #101a26; color: #e6edf3; padding: 10px 12px; font-family: var(--mono); font-size: 0.84rem; line-height: 1.5; cursor: text; }
+.ws-screen { white-space: pre-wrap; word-break: break-word; tab-size: 8; }
+.ws-line { display: flex; flex-wrap: wrap; white-space: pre-wrap; word-break: break-all; }
+.ws-input { flex: 1 1 120px; min-width: 60px; background: transparent; border: 0; outline: none; color: inherit; font: inherit; padding: 0; caret-color: #fff; }
+.t-user { color: #5ec48d; } .t-dir { color: #79b8ff; font-weight: 700; } .t-branch { color: #f0a868; }
+.t-err { color: #ff9c94; } .t-bad { color: #ff9c94; } .t-good { color: #7ee2a8; } .t-info { color: #e3c56b; }
+.t-note { color: #b8c4d0; font-style: italic; } .t-bold { font-weight: 700; }
+.ws-git { border-top: 1px solid #b9c4d0; }
+.ws-cols, .ws-commits { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; }
+.ws-commits { border-top: 1px dashed var(--line); }
+.ws-col { flex: 1 1 0; min-width: 0; }
+.ws-col-remote { background: #fbf9f3; border: 1px solid #e8e0cc; border-radius: 6px; padding: 8px 10px; margin: -4px 0; }
+.ws-col-title { font-weight: 700; font-size: 0.85rem; }
+.ws-col-note { font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
+.ws-col ul { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 0.78rem; }
+.ws-col li { padding: 2px 6px; border-radius: 4px; margin-bottom: 3px; word-break: break-all; }
+.ws-bad { background: var(--bad-soft); color: #7d1b15; }
+.ws-good { background: var(--good-soft); color: #0f5a33; }
+.ws-arrow { flex: none; align-self: center; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); white-space: nowrap; text-align: center; }
+.ws-empty { margin: 0; padding: 2px 0; font-size: 0.8rem; color: #8a96a3; font-style: italic; }
+.ws-graph-wrap { overflow-x: auto; max-width: 100%; }
+.ws-graph { display: block; font-family: var(--mono); font-size: 11px; }
+.ws-oid { fill: #8a96a3; } .ws-msg { fill: var(--ink); }
+.ws-ref { fill: var(--accent-soft); stroke: var(--accent); }
+.ws-ref-head { fill: var(--accent); }
+.ws-ref-remote { fill: #f3ecfd; stroke: #8a3ffc; }
+.ws-ref-text { fill: var(--accent); font-weight: 700; }
+.ws-ref-head + .ws-ref-text { fill: #fff; }
+.ws-ref-text-remote { fill: #6929c4; }
+@media (max-width: 860px) {
+  .ws-top { flex-direction: column; }
+  .ws-files { width: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .ws-tree { max-height: 140px; }
+  .ws-cols, .ws-commits { flex-direction: column; align-items: stretch; }
+  .ws-arrow { align-self: flex-start; }
 }

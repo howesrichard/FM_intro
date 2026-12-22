@@ -30,9 +30,10 @@ def _inline(text):
 
 
 def markdown(text):
-    """A deliberately small markdown subset: paragraphs, ### headings, - lists,
+    """A deliberately small markdown subset: paragraphs, ### headings, - lists, 1. lists,
     ``` code blocks, `code`, **bold** and *italic*."""
     out, para, items = [], [], []
+    kind = ["ul"]
     lines = text.strip().splitlines()
 
     def flush():
@@ -40,12 +41,13 @@ def markdown(text):
             out.append("<p>" + _inline(" ".join(para)) + "</p>")
             para.clear()
         if items:
-            out.append("<ul>" + "".join(f"<li>{_inline(i)}</li>" for i in items) + "</ul>")
+            out.append(f"<{kind[0]}>" + "".join(f"<li>{_inline(i)}</li>" for i in items) + f"</{kind[0]}>")
             items.clear()
 
     i = 0
     while i < len(lines):
         line = lines[i]
+        numbered = re.match(r"\d+\. ", line)
         if line.startswith("```"):
             flush()
             block = []
@@ -57,10 +59,12 @@ def markdown(text):
         elif line.startswith("### "):
             flush()
             out.append("<h3>" + _inline(line[4:]) + "</h3>")
-        elif line.startswith("- "):
-            if para:
+        elif line.startswith("- ") or numbered:
+            wanted = "ol" if numbered else "ul"
+            if para or (items and kind[0] != wanted):
                 flush()
-            items.append(line[2:])
+            kind[0] = wanted
+            items.append(line[numbered.end():] if numbered else line[2:])
         elif items and line.startswith("  ") and line.strip():
             items[-1] += " " + line.strip()
         elif not line.strip():
@@ -92,25 +96,36 @@ def validate(modules):
                 seen.add(key)
 
 
+TRACKS = [
+    {"id": "python", "title": "Python basics", "note": ""},
+    {"id": "tools", "title": "Terminal and Git", "note": "Recommended after Python basics"},
+]
+
+
+def export_problem(key, p):
+    common = {"id": key, "title": p["title"], "prompt": markdown(p["prompt"]),
+              "hints": [_inline(h) for h in p["hints"]], "solution": p["solution"]}
+    if p.get("kind") == "workspace":
+        return {**common, "kind": "workspace", "scenario": p["scenario"], "checks": p["checks"], "repo": p["repo"]}
+    return {**common, "kind": "code", "starter": p["starter"], "setup": p["setup"],
+            "variants": p["variants"], "check": p["check"]}
+
+
 def build():
     modules = load_modules()
     validate(modules)
     data = []
     for m in modules:
         data.append({
-            "id": m["id"], "title": m["title"], "source": m["source"], "intro": markdown(m["intro"]),
+            "id": m["id"], "title": m["title"], "source": m["source"], "track": m["track"],
+            "intro": markdown(m["intro"]),
             "concepts": [{
                 "id": c["id"], "title": c["title"], "text": markdown(c["text"]),
-                "problems": [{
-                    "id": f"{m['id']}.{c['id']}.{p['id']}", "title": p["title"],
-                    "prompt": markdown(p["prompt"]), "starter": p["starter"], "setup": p["setup"],
-                    "variants": p["variants"], "check": p["check"], "solution": p["solution"],
-                    "hints": [_inline(h) for h in p["hints"]],
-                } for p in c["problems"]],
+                "problems": [export_problem(f"{m['id']}.{c['id']}.{p['id']}", p) for p in c["problems"]],
             } for c in m["concepts"]],
         })
     out = APP / "lessons.json"
-    out.write_text(json.dumps({"modules": data}, indent=1) + "\n")
+    out.write_text(json.dumps({"tracks": TRACKS, "modules": data}, indent=1) + "\n")
     n_c = sum(len(m["concepts"]) for m in data)
     n_p = sum(len(c["problems"]) for m in data for c in m["concepts"])
     print(f"Wrote {out.name}: {len(data)} modules, {n_c} concepts, {n_p} problems")

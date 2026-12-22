@@ -26,6 +26,7 @@ const inlineCode = (s) => escapeHtml(s).replace(/`([^`]+)`/g, "<code>$1</code>")
 // ---------------------------------------------------------------- state
 
 let modules = [];
+let tracks = [];
 let concepts = [];   // every concept in order, each with .module and .index
 const unlockAll = new URLSearchParams(location.search).has("unlock");
 
@@ -42,7 +43,10 @@ function saveProgress() {
 
 const conceptDone = (c) => c.problems.every((p) => progress.passed[p.id]);
 const moduleDone = (m) => m.concepts.every(conceptDone);
-const conceptUnlocked = (c) => unlockAll || concepts.slice(0, c.index).every(conceptDone);
+// A concept unlocks when the earlier concepts in the same track are done. The two tracks
+// (Python basics; Terminal and Git) are independent of each other.
+const conceptUnlocked = (c) => unlockAll
+  || concepts.slice(0, c.index).filter((x) => x.module.track === c.module.track).every(conceptDone);
 const firstOpenConcept = () => concepts.find((c) => !conceptDone(c)) || concepts[concepts.length - 1];
 const conceptHash = (c) => `#/${c.module.id}/${c.id}`;
 
@@ -128,6 +132,10 @@ function renderSidebar(current) {
   const nav = $("#sidebar");
   nav.replaceChildren();
   modules.forEach((m, i) => {
+    if (i === 0 || modules[i - 1].track !== m.track) {
+      const track = tracks.find((t) => t.id === m.track);
+      nav.append(el("div", { class: "nav-track" }, track.title, track.note && el("span", {}, track.note)));
+    }
     const done = m.concepts.filter(conceptDone).length;
     const open = openModules.has(m.id);
     const list = el("ul");
@@ -193,13 +201,56 @@ function makeEditor(host, value, onChange, onRun) {
 
 // ---------------------------------------------------------------- a problem
 
+// Hints, then (after enough failed attempts) a solution. Shared by both kinds of problem.
+function makeHelp(problem, solutionNode) {
+  const help = el("div", { class: "hints" });
+  const render = () => {
+    const fails = progress.fails[problem.id] || 0;
+    const shown = progress.hints[problem.id] || 0;
+    help.replaceChildren();
+    if (!fails && !shown) return;
+    const buttons = el("div", { class: "actions" });
+    if (shown < problem.hints.length) {
+      buttons.append(el("button", { class: "btn", onclick: () => {
+        progress.hints[problem.id] = shown + 1;
+        saveProgress();
+        render();
+      } }, shown ? `Show another hint (${shown} of ${problem.hints.length} shown)` : "Show a hint"));
+    }
+    if (shown) {
+      help.append(el("div", { class: "label" }, "Hints"),
+        el("ol", {}, problem.hints.slice(0, shown).map((h) => el("li", { html: h }))));
+    }
+    if (progress.hints[`${problem.id}:solution`]) {
+      help.append(solutionNode());
+    } else if (fails >= FAILS_BEFORE_SOLUTION) {
+      buttons.append(el("button", { class: "btn quiet", onclick: () => {
+        progress.hints[`${problem.id}:solution`] = true;
+        saveProgress();
+        render();
+      } }, "Show solution"));
+    }
+    if (buttons.children.length) help.append(buttons);
+  };
+  return { node: help, render };
+}
+
 function renderProblem(problem, number, concept, onSolved) {
+  return problem.kind === "workspace"
+    ? renderWorkspaceProblem(problem, number, onSolved)
+    : renderCodeProblem(problem, number, onSolved);
+}
+
+function renderCodeProblem(problem, number, onSolved) {
   const badge = el("span", { class: "badge" });
   const output = el("pre", { class: "output", "aria-live": "polite" });
   const feedback = el("div", { "aria-live": "polite" });
-  const help = el("div", { class: "hints" });
   const editorHost = el("div", { class: "editor" });
   const card = el("section", { class: "problem", id: `p-${problem.id}` });
+  const help = makeHelp(problem, () => el("div", { class: "solution" },
+    el("strong", {}, "One possible solution"),
+    " — type it into the code box yourself, run it, and make sure you understand each line before pressing Check.",
+    el("pre", {}, el("code", {}, problem.solution.trim()))));
 
   const setPassed = () => {
     const passed = !!progress.passed[problem.id];
@@ -252,40 +303,8 @@ function renderProblem(problem, number, concept, onSolved) {
       progress.fails[problem.id] = (progress.fails[problem.id] || 0) + 1;
       saveProgress();
       feedback.append(el("div", { class: "feedback fail", html: "<strong>Not yet.</strong> " + inlineCode(result.feedback || "") }));
-      renderHelp();
+      help.render();
     }
-  }
-
-  function renderHelp() {
-    const fails = progress.fails[problem.id] || 0;
-    const shown = progress.hints[problem.id] || 0;
-    help.replaceChildren();
-    if (!fails && !shown) return;
-    const buttons = el("div", { class: "actions" });
-    if (shown < problem.hints.length) {
-      buttons.append(el("button", { class: "btn", onclick: () => {
-        progress.hints[problem.id] = shown + 1;
-        saveProgress();
-        renderHelp();
-      } }, shown ? `Show another hint (${shown} of ${problem.hints.length} shown)` : "Show a hint"));
-    }
-    if (shown) {
-      help.append(el("div", { class: "label" }, "Hints"),
-        el("ol", {}, problem.hints.slice(0, shown).map((h) => el("li", { html: h }))));
-    }
-    if (shown === "solution" || progress.hints[`${problem.id}:solution`]) {
-      help.append(el("div", { class: "solution" },
-        el("strong", {}, "One possible solution"),
-        " — type it into the code box yourself, run it, and make sure you understand each line before pressing Check.",
-        el("pre", {}, el("code", {}, problem.solution.trim()))));
-    } else if (fails >= FAILS_BEFORE_SOLUTION) {
-      buttons.append(el("button", { class: "btn quiet", onclick: () => {
-        progress.hints[`${problem.id}:solution`] = true;
-        saveProgress();
-        renderHelp();
-      } }, "Show solution"));
-    }
-    if (buttons.children.length) help.append(buttons);
   }
 
   card.append(
@@ -307,12 +326,91 @@ function renderProblem(problem, number, concept, onSolved) {
         }
       } }, "Reset code")),
     el("div", { class: "label" }, "Output"),
-    output, feedback, help);
+    output, feedback, help.node);
 
   output.append(el("span", { class: "placeholder" }, "Press Run to see what your code prints."));
   setPassed();
-  renderHelp();
+  help.render();
   return { node: card, refresh: editor.refresh };
+}
+
+// One way of solving a terminal or git problem, as a list of steps.
+function solutionSteps(problem) {
+  const items = problem.solution.map((step) => {
+    if (typeof step === "string") return el("li", {}, el("code", {}, step));
+    if (step[0] === "fail") return el("li", {}, el("code", {}, step[1]), " (this reports a problem, which is expected)");
+    if (step[0] === "interrupt") return el("li", {}, "Press Ctrl+C");
+    if (step[0] === "write") {
+      return el("li", {}, "In the editor, change ", el("code", {}, step[1].split("/").pop()), " so that it reads:",
+        el("pre", {}, el("code", {}, step[2].trim())));
+    }
+    return null;
+  });
+  return el("div", { class: "solution" },
+    el("strong", {}, "One possible solution"),
+    " — type the commands yourself, and watch what each one changes.",
+    el("ol", {}, items));
+}
+
+function renderWorkspaceProblem(problem, number, onSolved) {
+  const badge = el("span", { class: "badge" });
+  const feedback = el("div", { "aria-live": "polite" });
+  const card = el("section", { class: "problem", id: `p-${problem.id}` });
+  const help = makeHelp(problem, () => solutionSteps(problem));
+  const setPassed = () => {
+    const passed = !!progress.passed[problem.id];
+    card.classList.toggle("passed", passed);
+    badge.textContent = passed ? "✓ Solved" : "Not yet solved";
+  };
+  card.append(
+    el("div", { class: "problem-head" }, el("h2", {}, `Problem ${number}: ${problem.title}`), badge),
+    el("div", { class: "prompt", html: problem.prompt }));
+  setPassed();
+
+  if (!window.git || !window.GitShell || !window.MemFS) {
+    card.append(el("div", { class: "feedback fail" }, "The practice terminal could not be loaded. Check your internet connection and reload the page."));
+    return { node: card, refresh() {} };
+  }
+  const workspace = Workspace.create(problem, {
+    git: window.git, MemFS: window.MemFS, GitShell: window.GitShell,
+    runPython: (code, files) => (runner.job
+      ? Promise.resolve({ stdout: "", error: { text: "Python is busy running something else. Try again in a moment." } })
+      : runner.submit({ type: "run", code, files })),
+  });
+  card.workspace = workspace;   // used by automated tests
+
+  async function check() {
+    const message = await workspace.check();
+    feedback.replaceChildren();
+    if (message === null) {
+      const first = !progress.passed[problem.id];
+      progress.passed[problem.id] = true;
+      feedback.append(el("div", { class: "feedback pass" }, "✓ Correct. Well done."));
+      setPassed();
+      saveProgress();
+      if (first) onSolved();
+    } else {
+      progress.fails[problem.id] = (progress.fails[problem.id] || 0) + 1;
+      saveProgress();
+      feedback.append(el("div", { class: "feedback fail", html: "<strong>Not yet.</strong> " + inlineCode(message) }));
+      help.render();
+    }
+  }
+
+  card.append(
+    workspace.node,
+    el("div", { class: "actions" },
+      el("button", { class: "btn primary", onclick: check }, "Check answer"),
+      el("span", { class: "spacer" }),
+      el("button", { class: "btn quiet", onclick: () => {
+        if (confirm("Start this problem again? The files and repository go back to how they began.")) {
+          feedback.replaceChildren();
+          workspace.reset();
+        }
+      } }, "Reset")),
+    feedback, help.node);
+  help.render();
+  return { node: card, refresh() {} };
 }
 
 // ---------------------------------------------------------------- pages
@@ -337,17 +435,18 @@ function renderConcept(concept) {
     if (done && celebrate) {
       banner.append(el("div", { class: "banner" },
         lastOfModule ? `Module complete: ${m.title}. ` : "Concept complete. ",
-        next ? "The next one is unlocked." : "You have finished the whole course!"));
+        next ? "The next one is unlocked." : "That was the last one!"));
     }
   };
   nextButton.addEventListener("click", () => { location.hash = next ? conceptHash(next) : "#/progress"; });
 
-  const page = el("div", { class: "page" },
+  const wide = concept.problems.some((p) => p.kind === "workspace");
+  const page = el("div", { class: wide ? "page wide" : "page" },
     el("div", { class: "crumb" }, `Module ${modules.indexOf(m)}: ${m.title} · Concept ${m.concepts.indexOf(concept) + 1} of ${m.concepts.length}`),
     el("h1", {}, concept.title),
     concept === m.concepts[0] && el("div", { class: "module-intro" },
       el("div", { html: m.intro }),
-      el("p", { class: "source" }, `This module follows the notebook ${m.source}.`)),
+      el("p", { class: "source" }, m.source.endsWith(".ipynb") ? `This module follows the notebook ${m.source}.` : `This module follows ${m.source}.`)),
     el("div", { class: "lesson", html: concept.text }));
 
   const cards = concept.problems.map((p, i) => renderProblem(p, i + 1, concept, () => {
@@ -363,7 +462,7 @@ function renderConcept(concept) {
 
   main.replaceChildren(page);
   cards.forEach((c) => c.refresh());
-  document.title = `${concept.title} · Python Basics`;
+  document.title = `${concept.title} · FM Foundations`;
 }
 
 function renderLocked(concept) {
@@ -420,14 +519,17 @@ function renderProgress() {
     el("p", {}, solved === all.length
       ? "You have solved every problem. You are ready for the Financial Modelling course."
       : [`You have solved ${solved} of ${all.length} problems. `, el("a", { href: conceptHash(open) }, `Continue with “${open.title}”`), "."]),
-    el("div", { class: "cards" }, modules.map((m, i) => {
-      const ps = m.concepts.flatMap((c) => c.problems);
-      const n = ps.filter((p) => progress.passed[p.id]).length;
-      return el("div", { class: "card" },
-        el("span", { class: "name" }, `${i}. ${m.title}`),
-        el("div", { class: "bar" }, el("div", { style: `width:${(100 * n) / ps.length}%` })),
-        el("span", { class: "frac" }, n === ps.length ? "✓ done" : `${n}/${ps.length}`));
-    })),
+    tracks.map((track) => [
+      el("h3", {}, track.title, track.note && el("span", { class: "small" }, ` · ${track.note}`)),
+      el("div", { class: "cards" }, modules.filter((m) => m.track === track.id).map((m) => {
+        const ps = m.concepts.flatMap((c) => c.problems);
+        const n = ps.filter((p) => progress.passed[p.id]).length;
+        return el("div", { class: "card" },
+          el("span", { class: "name" }, `${modules.indexOf(m)}. ${m.title}`),
+          el("div", { class: "bar" }, el("div", { style: `width:${(100 * n) / ps.length}%` })),
+          el("span", { class: "frac" }, n === ps.length ? "✓ done" : `${n}/${ps.length}`));
+      })),
+    ]),
     el("div", { class: "panel" },
       el("h2", {}, "Completion code"),
       el("p", {}, "A completion code is your proof of the modules you have finished."),
@@ -445,7 +547,7 @@ function renderProgress() {
         }
       } }, "Erase my progress"))));
   showCode();
-  document.title = "My progress · Python Basics";
+  document.title = "My progress · FM Foundations";
 }
 
 // ---------------------------------------------------------------- routing
@@ -473,6 +575,7 @@ async function main() {
   try {
     const data = await (await fetch("lessons.json")).json();
     modules = data.modules;
+    tracks = data.tracks;
   } catch (err) {
     $("#main").replaceChildren(el("p", { class: "loading" },
       "The lessons could not be loaded. This app has to be opened through a web server (see the README), not by double-clicking index.html."));

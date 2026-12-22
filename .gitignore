@@ -1,3 +1,5 @@
 *.html
 !python_basics_app/index.html
 __pycache__/
+node_modules/
+package-lock.json

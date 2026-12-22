@@ -1,22 +1,27 @@
-# Python Basics for Financial Modelling
+# Python, Terminal and Git Basics for Financial Modelling
 
-A web app that teaches the Python covered in notebooks 0 to 6, one concept at a time, by
-having students write code that solves problems. Each problem has a code box, a **Run**
-button and an output panel; **Check answer** tests the code, and a student must solve every
-problem in a concept before the next concept unlocks.
+A web app that prepares students for the Financial Modelling course by having them **do**
+things: write Python that solves problems, type commands in a practice terminal, and work
+with a real git repository. A student must solve every problem in a concept before the next
+concept unlocks.
 
-| Module | Notebook | Concepts | Problems |
-|---|---|---|---|
-| 0. Getting started | `0_Prereading_2025` | 4 | 7 |
-| 1. Running Python | `1_what_is_python` | 3 | 5 |
-| 2. Data types | `2_data_types` | 9 | 12 |
-| 3. Control structures | `3_control_structures` | 6 | 11 |
-| 4. Working with strings | `4_string_operations` | 8 | 15 |
-| 5. Lists, tuples, dictionaries and sets | `5_working_with_lists_tuples_dicts_sets` | 6 | 12 |
-| 6. Functions | `6_working_with_functions` | 9 | 13 |
+There are two tracks. Each is gated internally, but they are independent of each other, so
+students can start either at any time. The suggested order is Python first.
 
-Python runs inside the student's browser (using [Pyodide](https://pyodide.org)), so there is
-nothing to install and no server to run. The app is a folder of static files.
+| Track | Module | Follows | Concepts | Problems |
+|---|---|---|---|---|
+| Python basics | 0. Getting started | `0_Prereading_2025` | 4 | 7 |
+| | 1. Running Python | `1_what_is_python` | 3 | 5 |
+| | 2. Data types | `2_data_types` | 9 | 12 |
+| | 3. Control structures | `3_control_structures` | 6 | 11 |
+| | 4. Working with strings | `4_string_operations` | 8 | 15 |
+| | 5. Lists, tuples, dictionaries and sets | `5_working_with_lists_tuples_dicts_sets` | 6 | 12 |
+| | 6. Functions | `6_working_with_functions` | 9 | 13 |
+| Terminal and Git | 7. The terminal | `1_what_is_python` | 9 | 21 |
+| | 8. Git | `git_via_terminal/` | 11 | 20 |
+
+Everything runs inside the student's browser, so there is nothing to install and no server to
+run. The app is a folder of static files.
 
 ## Trying it on your own machine
 
@@ -27,8 +32,8 @@ cd python_basics_app
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. An internet connection is needed, because Pyodide and the
-code editor are downloaded from a CDN.
+Then open <http://localhost:8000>. An internet connection is needed, because Python, the code
+editor and the git engine are downloaded from a CDN.
 
 To look through the lessons without solving them, add `?unlock` to the address:
 <http://localhost:8000/?unlock>. This opens every concept but does not mark anything as solved.
@@ -39,24 +44,48 @@ The simplest host is GitHub Pages. In the repository's **Settings → Pages**, c
 "Deploy from a branch", pick the branch that contains this folder, and the folder `/ (root)`.
 The app is then at `https://<user>.github.io/<repo>/python_basics_app/`.
 
-## How answers are checked
+## The Python track
 
-Each problem has a `check`: a few lines of Python that run after the student's code. A check
-can look at what was printed, at the variables the code created, at how the code is written
-(for example, that it contains a `while` loop), and can call the student's functions with
-inputs the student hasn't seen.
+Each problem has a code box, a **Run** button and an output panel. **Check answer** runs a
+`check`: a few lines of Python that look at what was printed, at the variables the code
+created, at how the code is written (for example, that it contains a `while` loop), and that
+call the student's functions with inputs the student hasn't seen.
 
 Many problems start from "given" values shown above the code box. Those problems are checked
 several times with different given values, so typing in the answer rather than calculating it
-does not pass.
+does not pass. Code that runs for more than 8 seconds (usually an endless loop) is stopped.
 
-Code that runs for more than 8 seconds (usually an endless loop) is stopped.
+## The Terminal and Git track
+
+Each problem has a practice workspace laid out like GitHub Codespaces: a file tree, an editor
+(click a file to open it), and a terminal. Git problems add a picture of the repository: what
+is changed, what is staged, and the commits and branches as a graph. Problems about remotes
+add a second graph for a pretend GitHub.
+
+**Check answer** looks at the result (which files exist, what has been committed, which
+branch is merged, whether GitHub has the commits), not at the commands typed, so any correct
+route passes. **Reset** restores the starting state.
+
+Things to know about the practice terminal:
+
+- **Git is real; the terminal is a simplified one.** Commits, branches, merges and conflicts
+  are produced by a real git engine ([isomorphic-git](https://isomorphic-git.org)). The
+  wording of git's messages follows real git closely but is not identical.
+- **Only the commands taught are available.** These are `pwd`, `ls`, `cd`, `mkdir`, `touch`,
+  `cat`, `head`, `tail`, `cp`, `mv`, `rm`, `rmdir`, `echo`, `clear`, `history`, `code`,
+  `python`, and the git commands `init`, `status`, `add`, `commit`, `diff`, `log`, `restore`,
+  `reset` (to unstage), `branch`, `switch`, `checkout`, `merge`, `clone`, `remote`, `push`,
+  `pull`, `fetch` and `config`. Anything else gets a message saying it isn't available here.
+- **GitHub is pretend.** Clone, push and pull work against a second repository inside the
+  page. Pull requests, forks and reviews are not simulated; those need the real GitHub.
+- **Workspaces are not saved.** A problem's files go back to their starting state when the
+  page is reloaded. Which problems have been solved is saved.
 
 ## Hints and solutions
 
 After a failed check a student can reveal hints one at a time. After three failed checks they
-can reveal a reference solution, but it is not placed in the code box: they still have to
-enter working code and pass the check.
+can reveal a reference solution, but it is not entered for them: they still have to type
+working code or commands and pass the check.
 
 ## Progress and completion codes
 
@@ -80,19 +109,25 @@ Lessons are written in Python, one file per module, in `lessons_src/`. See
 [`lessons_src/README.md`](lessons_src/README.md). After any change:
 
 ```bash
-python tools/selftest.py    # every solution must pass; every starter must not (needs scipy)
-python tools/build.py       # regenerates lessons.json, which is what the app loads
+python tools/selftest.py              # Python problems (needs scipy)
+python tools/build.py                 # regenerates lessons.json, which is what the app loads
+npm install                           # once: fetches the git engine for the next step
+node tools/selftest_workspace.js      # terminal and git problems
 ```
 
-Commit `lessons.json` along with your changes.
+Both self-tests confirm that every reference solution passes and that every starting point
+does not. Commit `lessons.json` along with your changes.
 
 ## What's in the folder
 
 | Path | Purpose |
 |---|---|
 | `index.html`, `css/`, `js/app.js` | The page: navigation, gating, progress |
-| `js/worker.js` | Loads Pyodide and runs code off the main thread |
-| `py/harness.py` | Runs and checks student code (used by the app and by the self-test) |
+| `js/worker.js`, `py/harness.py` | Run and check Python code, off the main thread |
+| `js/gitshell.js`, `js/memfs.js` | The practice terminal, its git commands and checks, and its in-memory files |
+| `js/workspace.js` | The file tree, editor, terminal and repository picture |
+| `js/vendor/buffer.min.js` | A small third-party library (MIT) that the git engine needs in a browser |
 | `lessons_src/` | The lessons, as Python |
 | `lessons.json` | Generated from `lessons_src/` by `tools/build.py` |
-| `tools/` | `build.py`, `selftest.py`, `verify_code.py` |
+| `tools/` | `build.py`, `selftest.py`, `selftest_workspace.js`, `verify_code.py` |
+| `package.json` | Only for `tools/selftest_workspace.js` |
