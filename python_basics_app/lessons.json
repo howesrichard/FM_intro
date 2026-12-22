@@ -1,0 +1,1523 @@
+{
+ "modules": [
+  {
+   "id": "start",
+   "title": "Getting started",
+   "source": "0_Prereading_2025.ipynb",
+   "intro": "<p>The pre-reading explains <em>why</em> we use Python for financial modelling: automation, data handling, numerical power and reproducibility. This module gets you writing your first lines of it.</p>",
+   "concepts": [
+    {
+     "id": "print",
+     "title": "Your first program",
+     "text": "<p>Each problem in this app has a code box, a <strong>Run</strong> button and an output panel.</p>\n<ul><li><strong>Run</strong> executes your code and shows whatever it prints. Use it as often as you like to experiment.</li><li><strong>Check</strong> runs your code and tests whether it solves the problem. You need to pass every problem in a concept to unlock the next one.</li></ul>\n<p>The first tool you need is <code>print()</code>, which displays a value. Text (called a <em>string</em>) goes inside quotes; numbers do not.</p>\n<pre><code>print(\"Hello, World!\")\nprint(42)</code></pre>\n<p>Each <code>print()</code> starts a new line of output.</p>",
+     "problems": [
+      {
+       "id": "start.print.hello",
+       "title": "Say hello",
+       "prompt": "<p>Print exactly this text:</p>\n<pre><code>Hello, Financial Modelling!</code></pre>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_output(\"Hello, Financial Modelling!\")\n",
+       "solution": "print(\"Hello, Financial Modelling!\")\n",
+       "hints": [
+        "Put the text inside quotes, inside the brackets of <code>print()</code>.",
+        "Capital letters, the comma and the exclamation mark all matter."
+       ]
+      },
+      {
+       "id": "start.print.two-lines",
+       "title": "Two lines",
+       "prompt": "<p>Print the ticker <code>AAPL</code> on the first line and the number <code>150.75</code> on the second line.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_output(\"AAPL\\n150.75\")\n",
+       "solution": "print(\"AAPL\")\nprint(150.75)\n",
+       "hints": [
+        "Use two <code>print()</code> statements, one per line of code."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "arithmetic",
+     "title": "Python as a calculator",
+     "text": "<p>Python does arithmetic with the usual symbols:</p>\n<ul><li><code>+</code> add, <code>-</code> subtract, <code>*</code> multiply, <code>/</code> divide</li><li><code>**</code> raise to a power, so <code>1.05 ** 10</code> is 1.05 to the power of 10</li><li>brackets <code>( )</code> control the order, exactly as in maths</li></ul>\n<pre><code>print(100 * 1.05)\nprint((110 - 100) / 100)</code></pre>\n<p>Note that there is no <code>^</code> for powers as in Excel: in Python it is <code>**</code>.</p>",
+     "problems": [
+      {
+       "id": "start.arithmetic.fv",
+       "title": "Future value",
+       "prompt": "<p>$1,000 is invested at 5% a year for 10 years, compounded annually. Print its future value, which is <code>1000 \u00d7 1.05\u00b9\u2070</code>.</p>\n<p>Let Python do the calculation; don't work it out yourself.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect(uses(\"BinOp\"), \"Let Python do the arithmetic: write the calculation inside `print()`.\")\nexpect_printed_number(1000 * 1.05 ** 10)\n",
+       "solution": "print(1000 * 1.05 ** 10)\n",
+       "hints": [
+        "The power operator is <code>**</code>.",
+        "Try <code>print(1000 * 1.05 ** 10)</code>."
+       ]
+      },
+      {
+       "id": "start.arithmetic.ret",
+       "title": "A simple return",
+       "prompt": "<p>A share was bought at $80 and sold at $92. Print the return as a decimal: the gain divided by the purchase price.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect(uses(\"BinOp\"), \"Let Python do the arithmetic: write the calculation inside `print()`.\")\nexpect_printed_number(0.15, msg=\"That isn't the return. Without brackets, division happens before subtraction.\")\n",
+       "solution": "print((92 - 80) / 80)\n",
+       "hints": [
+        "Return = (sale price \u2212 purchase price) / purchase price.",
+        "You need brackets around the subtraction."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "comments",
+     "title": "Comments",
+     "text": "<p>Anything after a <code>#</code> on a line is a <strong>comment</strong>. Python ignores it; it is there for the people reading the code, including you in three months' time.</p>\n<pre><code># Price of one share\nprint(150.75)   # a comment can also follow code</code></pre>\n<p>Good comments explain <em>why</em> the code does something. You will see them throughout the course notebooks.</p>",
+     "problems": [
+      {
+       "id": "start.comments.fix",
+       "title": "Turn the notes into comments",
+       "prompt": "<p>The code below has two explanatory notes that were not marked as comments, so Python tries to run them and fails. Fix the code <strong>without deleting the notes</strong> so that it prints <code>1500</code>.</p>",
+       "starter": "Number of shares traded\nprint(1500)   show the volume",
+       "setup": "",
+       "variants": [],
+       "check": "expect(code.count(\"#\") >= 2, \"Keep both notes, and mark each one as a comment with `#`.\")\nexpect(\"shares traded\" in code and \"show the volume\" in code, \"Keep both notes rather than deleting them.\")\nexpect_output(\"1500\")\n",
+       "solution": "# Number of shares traded\nprint(1500)   # show the volume\n",
+       "hints": [
+        "Put a <code>#</code> in front of each note.",
+        "The second note is on the same line as the code: put the <code>#</code> just before <code>show</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "libraries",
+     "title": "Borrowing tools with import",
+     "text": "<p>Much of Python's power comes from <strong>libraries</strong>: collections of ready-made tools. The pre-reading shows several (<code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>) that you will meet during the course. You bring a library into your program with <code>import</code>.</p>\n<p>The <code>math</code> library comes with Python:</p>\n<pre><code>import math\n\nprint(math.sqrt(16))    # square root: 4.0\nprint(math.log(2))      # natural logarithm\nprint(math.exp(1))      # e to the power of 1</code></pre>\n<p>After <code>import math</code>, you reach a tool inside the library with a dot: <code>math.sqrt</code>.</p>",
+     "problems": [
+      {
+       "id": "start.libraries.logret",
+       "title": "A log return",
+       "prompt": "<p>A share price moves from $100 to $105. Print the <strong>log return</strong>, the natural logarithm of <code>105 / 100</code>.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect(uses(\"Import\", \"ImportFrom\"), \"Start with `import math`.\")\nexpect_printed_number(math.log(1.05))\n",
+       "solution": "import math\nprint(math.log(105 / 100))\n",
+       "hints": [
+        "Start with <code>import math</code> on its own line.",
+        "The natural logarithm is <code>math.log(...)</code>."
+       ]
+      },
+      {
+       "id": "start.libraries.vol",
+       "title": "Annualising volatility",
+       "prompt": "<p>A share has a daily volatility of 1.2% (<code>0.012</code>). Print its annualised volatility: the daily figure multiplied by the square root of 252, the number of trading days in a year.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect(uses(\"Import\", \"ImportFrom\"), \"Start with `import math`.\")\nexpect_printed_number(0.012 * math.sqrt(252))\n",
+       "solution": "import math\nprint(0.012 * math.sqrt(252))\n",
+       "hints": [
+        "The square root is <code>math.sqrt(...)</code>."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "running",
+   "title": "Running Python",
+   "source": "1_what_is_python.ipynb",
+   "intro": "<p>Python is an <em>interpreted</em> language: it reads your instructions one at a time and carries them out. Notebook 1 shows two ways of running it, at the interactive prompt and from a <code>.py</code> file. This module is about what happens when your code runs, and what to do when it doesn't.</p>",
+   "concepts": [
+    {
+     "id": "order",
+     "title": "Top to bottom",
+     "text": "<p>Python runs a program one line at a time, from the top to the bottom. A line can only use things that earlier lines have already created.</p>\n<pre><code>price = 100          # runs first: store 100 under the name \"price\"\nprint(price * 2)     # runs second: uses it</code></pre>\n<p>Swap those two lines and the program fails, because when Python reaches <code>print(price * 2)</code> it has not yet been told what <code>price</code> is.</p>",
+     "problems": [
+      {
+       "id": "running.order.reorder",
+       "title": "Put the lines in order",
+       "prompt": "<p>These lines are in the wrong order. Rearrange them so the program prints <code>1050.0</code>.</p>",
+       "starter": "print(value)\nvalue = principal * (1 + rate)\nrate = 0.05\nprincipal = 1000",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"value\", 1050.0)\nexpect_printed_number(1050.0)\n",
+       "solution": "rate = 0.05\nprincipal = 1000\nvalue = principal * (1 + rate)\nprint(value)\n",
+       "hints": [
+        "<code>value</code> needs <code>principal</code> and <code>rate</code>, so those two lines must come first.",
+        "<code>print(value)</code> must be the last line."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "errors",
+     "title": "Reading error messages",
+     "text": "<p>Everyone's code produces errors, all the time. An error message is Python telling you what went wrong and where, and learning to read one is a core skill.</p>\n<pre><code>Line 2:\n    print(pricee)\nNameError: name 'pricee' is not defined</code></pre>\n<p>Read it from the bottom up:</p>\n<ul><li>the <strong>last line</strong> names the type of error and gives the details</li><li>the <strong>line number</strong> tells you where Python was when it gave up</li></ul>\n<p>A <code>NameError</code> means Python met a name it doesn't know, usually a typo. A <code>SyntaxError</code> means the line isn't valid Python, usually a missing bracket, quote or colon. With a <code>SyntaxError</code> the real mistake is sometimes on the line <em>before</em> the one reported.</p>\n<p>Press <strong>Run</strong> on each problem below to see the error before you fix it.</p>",
+     "problems": [
+      {
+       "id": "running.errors.name",
+       "title": "Fix the NameError",
+       "prompt": "<p>Run this code, read the error, and fix it so that it prints <code>302.5</code>.</p>",
+       "starter": "share_price = 121\nshares = 2.5\nprint(share_prise * shares)",
+       "setup": "",
+       "variants": [],
+       "check": "expect_printed_number(302.5)\n",
+       "solution": "share_price = 121\nshares = 2.5\nprint(share_price * shares)\n",
+       "hints": [
+        "Compare the spelling of the name on line 3 with the name on line 1."
+       ]
+      },
+      {
+       "id": "running.errors.syntax",
+       "title": "Fix the SyntaxErrors",
+       "prompt": "<p>This code has two mistakes. Fix them so it prints:</p>\n<pre><code>Portfolio value\n2500</code></pre>\n<p>Fix one, run it again, then read the next error.</p>",
+       "starter": "print(\"Portfolio value)\nprint(100 * (20 + 5)",
+       "setup": "",
+       "variants": [],
+       "check": "expect_output(\"Portfolio value\\n2500\")\n",
+       "solution": "print(\"Portfolio value\")\nprint(100 * (20 + 5))\n",
+       "hints": [
+        "Text needs a quote at both ends.",
+        "Every opening bracket needs a closing bracket."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "script",
+     "title": "Interactive prompt versus script",
+     "text": "<p>Notebook 1 shows two ways to run Python.</p>\n<p>At the <strong>interactive prompt</strong> (<code>&gt;&gt;&gt;</code>) you type one line and Python immediately shows its value:</p>\n<pre><code>&gt;&gt;&gt; 2 + 3\n5</code></pre>\n<p>In a <strong>script</strong>, a <code>.py</code> file run with <code>python example.py</code>, Python runs all the lines but only shows what you explicitly <code>print()</code>. A line such as <code>2 + 3</code> is calculated and then thrown away.</p>\n<p>The code box in this app behaves like a script. So does most of the code you will write in this course.</p>",
+     "problems": [
+      {
+       "id": "running.script.silent",
+       "title": "Make the script speak",
+       "prompt": "<p>Run this script: it prints nothing, because the results are never printed. Change it so it prints both results, each on its own line.</p>",
+       "starter": "2 + 3\n10 * 1.5",
+       "setup": "",
+       "variants": [],
+       "check": "expect_output(\"5\\n15.0\")\n",
+       "solution": "print(2 + 3)\nprint(10 * 1.5)\n",
+       "hints": [
+        "Wrap each calculation in <code>print(...)</code>."
+       ]
+      },
+      {
+       "id": "running.script.example",
+       "title": "The example.py script",
+       "prompt": "<p><code>print()</code> can show several things at once if you separate them with commas; it puts a space between them.</p>\n<p>Complete this script from notebook 1 so that it prints:</p>\n<pre><code>Hello, World!\nThe sum of 2 and 3 is: 5</code></pre>\n<p>Use the variable <code>result</code> in the second <code>print</code>, not the number 5.</p>",
+       "starter": "# example.py\nprint(\"Hello, World!\")\n\nresult = 2 + 3",
+       "setup": "",
+       "variants": [],
+       "check": "expect_output(\"Hello, World!\\nThe sum of 2 and 3 is: 5\")\nimport ast\nused = any(isinstance(n, ast.Name) and n.id == \"result\" and isinstance(n.ctx, ast.Load) for n in ast.walk(ast.parse(code)))\nexpect(used, \"Use the variable `result` in your `print`, rather than typing 5.\")\n",
+       "solution": "print(\"Hello, World!\")\n\nresult = 2 + 3\nprint(\"The sum of 2 and 3 is:\", result)\n",
+       "hints": [
+        "<code>print(\"The sum of 2 and 3 is:\", result)</code> prints the text, a space, then the value."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "types",
+   "title": "Data types",
+   "source": "2_data_types.ipynb",
+   "intro": "<p>Python stores different kinds of information in different <strong>data types</strong>. Knowing which type you are holding, and what you can do with it, is the foundation for working with financial data.</p>",
+   "concepts": [
+    {
+     "id": "variables",
+     "title": "Variables",
+     "text": "<p>A <strong>variable</strong> is a value stored in the computer's memory under a name. You create one with <code>=</code>:</p>\n<pre><code>shares_traded = 1500\nprint(shares_traded)</code></pre>\n<p>Read <code>=</code> as \"is set to\", not \"equals\". The name goes on the left, the value on the right.</p>\n<p>A variable can be used in calculations, and can be given a new value later:</p>\n<pre><code>cash = 10000\ncash = cash - 2500     # work out the right-hand side, then store it back in cash\nprint(cash)            # 7500</code></pre>\n<p>Names can contain letters, digits and underscores, cannot start with a digit, and are case-sensitive: <code>Price</code> and <code>price</code> are different variables. The convention in Python is lower-case words joined by underscores, such as <code>shares_traded</code>.</p>",
+     "problems": [
+      {
+       "id": "types.variables.create",
+       "title": "Create a variable",
+       "prompt": "<p>Create a variable called <code>shares_traded</code> holding the number <code>1500</code>, then print it.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"shares_traded\", 1500)\nexpect_output(\"1500\")\n",
+       "solution": "shares_traded = 1500\nprint(shares_traded)\n",
+       "hints": [
+        "The pattern is <code>name = value</code>.",
+        "Then <code>print(shares_traded)</code>: no quotes, because you want the variable's value, not the word."
+       ]
+      },
+      {
+       "id": "types.variables.update",
+       "title": "Use and update variables",
+       "prompt": "<p>You start with some <code>cash</code> and buy <code>shares</code> shares at <code>price</code> each (these are given below).</p>\n<p>Create a variable <code>cost</code> holding the total cost of the purchase, then update <code>cash</code> so that it holds the cash left over.</p>",
+       "starter": "",
+       "setup": "cash = 10000\nshares = 40\nprice = 150",
+       "variants": [
+        "cash = 5000\nshares = 10\nprice = 20"
+       ],
+       "check": "expect_var(\"cost\", given[\"shares\"] * given[\"price\"], reveal=False)\nexpect_var(\"cash\", given[\"cash\"] - given[\"shares\"] * given[\"price\"], reveal=False)\n",
+       "solution": "cost = shares * price\ncash = cash - cost\n",
+       "hints": [
+        "<code>cost = shares * price</code>",
+        "To update: <code>cash = cash - cost</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "numbers",
+     "title": "Integers and floats",
+     "text": "<p>Python has two main types of number.</p>\n<ul><li>An <strong>integer</strong> (<code>int</code>) is a whole number: <code>1500</code>, <code>-3</code>, <code>0</code>. Use it for things you count, such as a number of shares.</li><li>A <strong>float</strong> is a number with a decimal point: <code>123.45</code>, <code>0.05</code>. Use it for prices, rates and returns.</li></ul>\n<pre><code>shares_traded = 1500      # int\nstock_price = 123.45      # float</code></pre>\n<p><code>type()</code> tells you what type a value is:</p>\n<pre><code>print(type(shares_traded))    # &lt;class 'int'&gt;\nprint(type(stock_price))      # &lt;class 'float'&gt;</code></pre>\n<p>Dividing with <code>/</code> always gives a float, even when the answer is whole: <code>10 / 2</code> is <code>5.0</code>. You can convert between types with <code>int()</code> and <code>float()</code>; <code>int(7.9)</code> is <code>7</code> (it chops, it does not round).</p>\n<p>Don't put commas or dollar signs in numbers: write <code>1500000</code>, or <code>1_500_000</code> if you want it readable.</p>",
+     "problems": [
+      {
+       "id": "types.numbers.both",
+       "title": "One of each",
+       "prompt": "<p>Create:</p>\n<ul><li><code>shares_traded</code>, an integer equal to 200</li><li><code>stock_price</code>, a float equal to 123.45</li><li><code>trade_value</code>, the two multiplied together</li></ul>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"shares_traded\", 200, int)\nexpect_var(\"stock_price\", 123.45, float)\nexpect_var(\"trade_value\", 200 * 123.45, float)\n",
+       "solution": "shares_traded = 200\nstock_price = 123.45\ntrade_value = shares_traded * stock_price\n",
+       "hints": [
+        "An int has no decimal point; a float has one."
+       ]
+      },
+      {
+       "id": "types.numbers.convert",
+       "title": "Whole shares only",
+       "prompt": "<p>You have <code>budget</code> dollars and a share costs <code>price</code>. Fractional shares aren't allowed.</p>\n<p>Create <code>max_shares</code>, an <strong>integer</strong> holding the largest number of whole shares you can buy, and <code>leftover</code>, the cash remaining after buying them.</p>",
+       "starter": "",
+       "setup": "budget = 10000\nprice = 123.45",
+       "variants": [
+        "budget = 500\nprice = 60.0",
+        "budget = 1000\nprice = 250.0"
+       ],
+       "check": "n = int(given[\"budget\"] / given[\"price\"])\nexpect_var(\"max_shares\", n, int, reveal=False)\nexpect_var(\"leftover\", given[\"budget\"] - n * given[\"price\"], reveal=False)\n",
+       "solution": "max_shares = int(budget / price)\nleftover = budget - max_shares * price\n",
+       "hints": [
+        "<code>budget / price</code> gives a float such as 81.004...",
+        "<code>int(...)</code> chops a float down to a whole number."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "strings",
+     "title": "Strings",
+     "text": "<p>A <strong>string</strong> (<code>str</code>) is a sequence of characters: text. Strings go inside quotes, either double or single, as long as both ends match.</p>\n<pre><code>stock_symbol = \"AAPL\"\ncompany_name = 'Apple Inc.'</code></pre>\n<p>Quotes are what distinguish text from a variable name: <code>\"price\"</code> is the five-letter word, <code>price</code> is whatever is stored in the variable.</p>\n<p>A number inside quotes is text, not a number: <code>\"150\"</code> is a string and <code>\"150\" + \"150\"</code> is <code>\"150150\"</code>. Use <code>float(\"150.75\")</code> or <code>int(\"150\")</code> to turn text into a number, and <code>str(150)</code> to turn a number into text.</p>",
+     "problems": [
+      {
+       "id": "types.strings.create",
+       "title": "Symbol and name",
+       "prompt": "<p>Create <code>stock_symbol</code> holding the text <code>MSFT</code> and <code>company_name</code> holding the text <code>Microsoft Corporation</code>.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"stock_symbol\", \"MSFT\")\nexpect_var(\"company_name\", \"Microsoft Corporation\")\n",
+       "solution": "stock_symbol = \"MSFT\"\ncompany_name = \"Microsoft Corporation\"\n",
+       "hints": [
+        "Put each piece of text in quotes."
+       ]
+      },
+      {
+       "id": "types.strings.textnum",
+       "title": "Text that should be a number",
+       "prompt": "<p>Data read from a file often arrives as text. <code>price_text</code> below is a string.</p>\n<p>Create <code>price</code>, a float with the same value, and <code>doubled</code>, which is twice that price.</p>",
+       "starter": "",
+       "setup": "price_text = \"150.75\"",
+       "variants": [
+        "price_text = \"20.5\""
+       ],
+       "check": "p = float(given[\"price_text\"])\nexpect_var(\"price\", p, float, reveal=False)\nexpect_var(\"doubled\", 2 * p, float, reveal=False)\n",
+       "solution": "price = float(price_text)\ndoubled = price * 2\n",
+       "hints": [
+        "<code>float(price_text)</code> converts the text to a number."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "lists",
+     "title": "Lists",
+     "text": "<p>A <strong>list</strong> is an ordered collection of items, written in square brackets with commas between the items. Use one for a series of values such as historical prices.</p>\n<pre><code>historical_prices = [120.34, 121.45, 119.56, 122.78]\nstock_symbols = [\"AAPL\", \"GOOGL\", \"MSFT\"]</code></pre>\n<p>You get at one item by its position, counting <strong>from zero</strong>:</p>\n<pre><code>print(historical_prices[0])     # 120.34, the first item\nprint(historical_prices[1])     # 121.45, the second\nprint(len(historical_prices))   # 4, the number of items</code></pre>\n<p>There is much more on lists in module 5.</p>",
+     "problems": [
+      {
+       "id": "types.lists.create",
+       "title": "A price history",
+       "prompt": "<p>Create a list called <code>closing_prices</code> containing these four prices in this order: <code>101.5</code>, <code>102.0</code>, <code>99.75</code>, <code>103.25</code>.</p>\n<p>Then create <code>first_price</code> holding the first item of the list, taken from the list by its position.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"closing_prices\", [101.5, 102.0, 99.75, 103.25])\nexpect(uses(\"Subscript\"), \"Take `first_price` from the list using its position in square brackets.\")\nexpect_var(\"first_price\", 101.5)\n",
+       "solution": "closing_prices = [101.5, 102.0, 99.75, 103.25]\nfirst_price = closing_prices[0]\n",
+       "hints": [
+        "Lists use square brackets: <code>[101.5, 102.0, ...]</code>.",
+        "The first item is at position 0: <code>closing_prices[0]</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tuples",
+     "title": "Tuples",
+     "text": "<p>A <strong>tuple</strong> is like a list but <strong>immutable</strong>: once created it cannot be changed. It is written with round brackets. Use one for a fixed group of related values, such as a day's open, high, low and close.</p>\n<pre><code>ohlc_prices = (120.34, 122.00, 119.50, 121.45)\nprint(ohlc_prices[1])      # 122.0, the high</code></pre>\n<p>Items are read by position exactly as with a list.</p>",
+     "problems": [
+      {
+       "id": "types.tuples.ohlc",
+       "title": "A day's prices",
+       "prompt": "<p>Create a tuple called <code>ohlc</code> holding a day's open, high, low and close in that order: <code>50.0</code>, <code>52.5</code>, <code>49.25</code>, <code>51.0</code>.</p>\n<p>Then create <code>day_range</code>, the high minus the low, reading both values from the tuple.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"ohlc\", (50.0, 52.5, 49.25, 51.0))\nexpect(uses(\"Subscript\"), \"Read the high and low from the tuple by position, e.g. `ohlc[1]`.\")\nexpect_var(\"day_range\", 3.25)\n",
+       "solution": "ohlc = (50.0, 52.5, 49.25, 51.0)\nday_range = ohlc[1] - ohlc[2]\n",
+       "hints": [
+        "Tuples use round brackets.",
+        "The high is at position 1 and the low at position 2."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dicts",
+     "title": "Dictionaries",
+     "text": "<p>A <strong>dictionary</strong> (<code>dict</code>) stores <strong>key: value</strong> pairs inside curly brackets. Instead of looking an item up by position, you look it up by its key.</p>\n<pre><code>stock_prices = {\n    \"AAPL\": 123.45,\n    \"GOOGL\": 2345.67,\n    \"MSFT\": 289.12\n}\nprint(stock_prices[\"AAPL\"])     # 123.45</code></pre>\n<p>Dictionaries are ideal for related information such as symbols and their prices.</p>",
+     "problems": [
+      {
+       "id": "types.dicts.create",
+       "title": "Look up a price",
+       "prompt": "<p>Create a dictionary called <code>stock_prices</code> with these symbols and prices:</p>\n<ul><li><code>BHP</code> at 45.5</li><li><code>CBA</code> at 110.25</li><li><code>WES</code> at 62.0</li></ul>\n<p>Then create <code>cba_price</code> by looking up <code>\"CBA\"</code> in the dictionary.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"stock_prices\", {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0})\nexpect(uses(\"Subscript\"), 'Look the price up with `stock_prices[\"CBA\"]`.')\nexpect_var(\"cba_price\", 110.25)\n",
+       "solution": "stock_prices = {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0}\ncba_price = stock_prices[\"CBA\"]\n",
+       "hints": [
+        "The pattern is <code>{\"KEY\": value, \"KEY2\": value2}</code>.",
+        "Look up with square brackets: <code>stock_prices[\"CBA\"]</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sets",
+     "title": "Sets",
+     "text": "<p>A <strong>set</strong> is an unordered collection of <strong>unique</strong> items, written in curly brackets without keys. Adding something that is already there has no effect.</p>\n<pre><code>unique_symbols = {\"AAPL\", \"GOOGL\", \"MSFT\"}</code></pre>\n<p><code>set()</code> turns a list into a set, which removes any duplicates:</p>\n<pre><code>trades = [\"AAPL\", \"MSFT\", \"AAPL\"]\nprint(set(trades))         # {'AAPL', 'MSFT'} (the order may vary)\nprint(len(set(trades)))    # 2</code></pre>\n<p>Because a set has no order, you cannot ask for item <code>[0]</code>.</p>",
+     "problems": [
+      {
+       "id": "types.sets.unique",
+       "title": "How many different stocks?",
+       "prompt": "<p><code>trades</code> lists the symbol of every trade made today, with repeats.</p>\n<p>Create <code>symbols_traded</code>, a set of the different symbols traded, and <code>n_symbols</code>, how many different symbols there are.</p>",
+       "starter": "",
+       "setup": "trades = [\"AAPL\", \"MSFT\", \"AAPL\", \"TSLA\", \"MSFT\", \"AAPL\"]",
+       "variants": [
+        "trades = [\"BHP\", \"BHP\", \"CBA\", \"RIO\", \"WES\", \"CBA\", \"NAB\"]"
+       ],
+       "check": "expect_var(\"symbols_traded\", set(given[\"trades\"]), set, reveal=False)\nexpect_var(\"n_symbols\", len(set(given[\"trades\"])), int, reveal=False)\n",
+       "solution": "symbols_traded = set(trades)\nn_symbols = len(symbols_traded)\n",
+       "hints": [
+        "<code>set(trades)</code> builds a set from the list.",
+        "<code>len(...)</code> counts the items in a set."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "booleans",
+     "title": "Booleans",
+     "text": "<p>A <strong>boolean</strong> (<code>bool</code>) is one of two values: <code>True</code> or <code>False</code> (capital first letter, no quotes).</p>\n<pre><code>market_open = True\nmarket_closed = False</code></pre>\n<p>Comparisons produce booleans:</p>\n<ul><li><code>&gt;</code> greater than, <code>&lt;</code> less than, <code>&gt;=</code> at least, <code>&lt;=</code> at most</li><li><code>==</code> equal to (two equals signs: one <code>=</code> assigns, two compare)</li><li><code>!=</code> not equal to</li></ul>\n<pre><code>price = 150.75\nprint(price &gt; 100)      # True\nprint(price == 100)     # False</code></pre>\n<p>Booleans drive every decision your code makes, as you will see in the next module.</p>",
+     "problems": [
+      {
+       "id": "types.booleans.compare",
+       "title": "Was the trade profitable?",
+       "prompt": "<p>Given a <code>buy_price</code> and a <code>sell_price</code>, create:</p>\n<ul><li><code>is_profitable</code>, which is <code>True</code> if the sale price is above the purchase price</li><li><code>broke_even</code>, which is <code>True</code> if the two prices are equal</li></ul>\n<p>Use comparisons, so that your code would work for any prices.</p>",
+       "starter": "",
+       "setup": "buy_price = 80.0\nsell_price = 92.0",
+       "variants": [
+        "buy_price = 50.0\nsell_price = 50.0",
+        "buy_price = 50.0\nsell_price = 40.0"
+       ],
+       "check": "expect_var(\"is_profitable\", given[\"sell_price\"] > given[\"buy_price\"], bool, reveal=False)\nexpect_var(\"broke_even\", given[\"sell_price\"] == given[\"buy_price\"], bool, reveal=False)\n",
+       "solution": "is_profitable = sell_price > buy_price\nbroke_even = sell_price == buy_price\n",
+       "hints": [
+        "<code>is_profitable = sell_price &gt; buy_price</code> stores the result of the comparison.",
+        "Equality is tested with <code>==</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "challenge",
+     "title": "Module challenge: describe a trade",
+     "text": "<p>Time to put the data types together. Remember that <code>type(x)</code> tells you the type of anything you are unsure about, and <strong>Run</strong> lets you experiment before you <strong>Check</strong>.</p>",
+     "problems": [
+      {
+       "id": "types.challenge.trade",
+       "title": "One trade, six types",
+       "prompt": "<p>Record a trade using the right type for each piece of information:</p>\n<ul><li><code>symbol</code>: the text <code>CBA</code></li><li><code>quantity</code>: 250, as an integer</li><li><code>price</code>: 110.4, as a float</li><li><code>is_buy</code>: a boolean, true</li><li><code>fills</code>: a list of the three fill quantities 100, 100 and 50</li><li><code>trade</code>: a dictionary with the keys <code>\"symbol\"</code>, <code>\"quantity\"</code> and <code>\"price\"</code>, whose values are the three variables above</li><li><code>value</code>: the quantity multiplied by the price</li></ul>\n<p>Finally, print <code>value</code>.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"symbol\", \"CBA\")\nexpect_var(\"quantity\", 250, int)\nexpect_var(\"price\", 110.4, float)\nexpect_var(\"is_buy\", True, bool)\nexpect_var(\"fills\", [100, 100, 50])\nexpect_var(\"trade\", {\"symbol\": \"CBA\", \"quantity\": 250, \"price\": 110.4})\nexpect_var(\"value\", 250 * 110.4)\nexpect_printed_number(250 * 110.4)\n",
+       "solution": "symbol = \"CBA\"\nquantity = 250\nprice = 110.4\nis_buy = True\nfills = [100, 100, 50]\ntrade = {\"symbol\": symbol, \"quantity\": quantity, \"price\": price}\nvalue = quantity * price\nprint(value)\n",
+       "hints": [
+        "Work through the list one line at a time, pressing Check to see which variable to fix next.",
+        "The dictionary can use the variables as its values: <code>{\"symbol\": symbol, ...}</code>."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "control",
+   "title": "Control structures",
+   "source": "3_control_structures.ipynb",
+   "intro": "<p>So far your programs have run every line once, in order. <strong>Control structures</strong> let a program make decisions (<code>if</code>) and repeat work (<code>for</code> and <code>while</code>). Almost every financial model is built from these three.</p>",
+   "concepts": [
+    {
+     "id": "if",
+     "title": "If statements",
+     "text": "<p>An <code>if</code> statement runs a block of code only when a condition is true. <code>else</code> gives the alternative.</p>\n<pre><code>stock_price = 150.75\nthreshold = 100.00\n\nif stock_price &gt; threshold:\n    print(\"The stock price is above the threshold.\")\nelse:\n    print(\"The stock price is below the threshold.\")</code></pre>\n<p>Two details matter a great deal:</p>\n<ul><li>the <code>if</code> and <code>else</code> lines end with a <strong>colon</strong></li><li>the lines that belong to them are <strong>indented</strong> by four spaces. Indentation is how Python knows which lines are inside the block.</li></ul>\n<p>The <code>else</code> part is optional.</p>",
+     "problems": [
+      {
+       "id": "control.if.threshold",
+       "title": "Above or below?",
+       "prompt": "<p>Using the given <code>stock_price</code> and <code>threshold</code>, print <code>Above</code> if the price is greater than the threshold, and <code>Below</code> otherwise.</p>",
+       "starter": "",
+       "setup": "stock_price = 150.75\nthreshold = 100.00",
+       "variants": [
+        "stock_price = 80.0\nthreshold = 100.0"
+       ],
+       "check": "expect_uses(\"If\", \"Use an `if` statement.\")\nexpect_output(\"Above\" if given[\"stock_price\"] > given[\"threshold\"] else \"Below\", reveal=False)\n",
+       "solution": "if stock_price > threshold:\n    print(\"Above\")\nelse:\n    print(\"Below\")\n",
+       "hints": [
+        "Start with <code>if stock_price &gt; threshold:</code> and don't forget the colon.",
+        "Indent the <code>print</code> lines by four spaces."
+       ]
+      },
+      {
+       "id": "control.if.signal",
+       "title": "A trading signal",
+       "prompt": "<p>An analyst has a <code>target_price</code> for a share. Create a variable <code>signal</code> that holds the text <code>BUY</code> if the <code>current_price</code> is below the target, and <code>HOLD</code> otherwise.</p>",
+       "starter": "",
+       "setup": "current_price = 42.5\ntarget_price = 50.0",
+       "variants": [
+        "current_price = 55.0\ntarget_price = 50.0",
+        "current_price = 50.0\ntarget_price = 50.0"
+       ],
+       "check": "expect_var(\"signal\", \"BUY\" if given[\"current_price\"] < given[\"target_price\"] else \"HOLD\", str, reveal=False)\n",
+       "solution": "if current_price < target_price:\n    signal = \"BUY\"\nelse:\n    signal = \"HOLD\"\n",
+       "hints": [
+        "You can assign to a variable inside each branch of the <code>if</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "for-list",
+     "title": "For loops",
+     "text": "<p>A <code>for</code> loop runs a block of code once for each item in a sequence.</p>\n<pre><code>historical_prices = [150.75, 153.30, 149.50, 155.00, 157.25]\n\nfor price in historical_prices:\n    print(\"Stock price:\", price)</code></pre>\n<p>Each time round, the variable <code>price</code> holds the next item from the list. You choose that name. As with <code>if</code>, the line ends in a colon and the block is indented.</p>\n<p>A very common pattern is to build up a result as you go, starting from zero:</p>\n<pre><code>total = 0\nfor price in historical_prices:\n    total = total + price       # can also be written: total += price\nprint(total)</code></pre>",
+     "problems": [
+      {
+       "id": "control.for-list.each",
+       "title": "Print each price",
+       "prompt": "<p>Loop over the given <code>prices</code> and print each one on its own line.</p>",
+       "starter": "",
+       "setup": "prices = [150.75, 153.3, 149.5, 155.0, 157.25]",
+       "variants": [
+        "prices = [10.0, 20.5]"
+       ],
+       "check": "expect_uses(\"For\", \"Use a `for` loop.\")\nexpect_output(\"\\n\".join(str(p) for p in given[\"prices\"]), reveal=False)\n",
+       "solution": "for price in prices:\n    print(price)\n",
+       "hints": [
+        "<code>for price in prices:</code> then an indented <code>print(price)</code>."
+       ]
+      },
+      {
+       "id": "control.for-list.sum",
+       "title": "Total dividends",
+       "prompt": "<p><code>dividends</code> lists the dividends received this year. Use a <code>for</code> loop to add them up into a variable called <code>total</code>.</p>\n<p>(Python has a built-in <code>sum()</code> that does this, but here the point is to practise the loop.)</p>",
+       "starter": "",
+       "setup": "dividends = [0.22, 0.23, 0.23, 0.24]",
+       "variants": [
+        "dividends = [1.5, 2.5, 3.0]"
+       ],
+       "check": "expect_uses(\"For\", \"Use a `for` loop to add up the dividends.\")\nexpect(not calls(\"sum\"), \"Practise the loop here rather than using `sum()`.\")\nexpect_var(\"total\", sum(given[\"dividends\"]), reveal=False)\n",
+       "solution": "total = 0\nfor d in dividends:\n    total += d\n",
+       "hints": [
+        "Create <code>total = 0</code> before the loop.",
+        "Inside the loop, add the current item: <code>total += d</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "for-dict",
+     "title": "Looping over a dictionary",
+     "text": "<p>To loop over a dictionary, use <code>.items()</code>, which hands you each key and its value together:</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nfor symbol, price in stock_prices.items():\n    print(symbol, price)</code></pre>\n<p>Notice the two loop variables, separated by a comma: the first receives the key, the second the value.</p>",
+     "problems": [
+      {
+       "id": "control.for-dict.each",
+       "title": "Print a price list",
+       "prompt": "<p>Loop over the given <code>stock_prices</code> dictionary and print each symbol followed by its price, one stock per line, like this:</p>\n<pre><code>AAPL 150.75</code></pre>",
+       "starter": "",
+       "setup": "stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.5, \"MSFT\": 299.0}",
+       "variants": [
+        "stock_prices = {\"BHP\": 45.5, \"CBA\": 110.25}"
+       ],
+       "check": "expect_uses(\"For\", \"Use a `for` loop.\")\nexpect_output(\"\\n\".join(f\"{s} {p}\" for s, p in given[\"stock_prices\"].items()), reveal=False)\n",
+       "solution": "for symbol, price in stock_prices.items():\n    print(symbol, price)\n",
+       "hints": [
+        "<code>for symbol, price in stock_prices.items():</code>",
+        "<code>print(symbol, price)</code> prints both with a space between."
+       ]
+      },
+      {
+       "id": "control.for-dict.value",
+       "title": "Value a portfolio",
+       "prompt": "<p><code>holdings</code> maps each symbol to the number of shares held, and <code>prices</code> maps each symbol to its price. Create <code>portfolio_value</code>, the total value of the portfolio.</p>",
+       "starter": "",
+       "setup": "holdings = {\"AAPL\": 10, \"GOOGL\": 2, \"MSFT\": 5}\nprices = {\"AAPL\": 150.0, \"GOOGL\": 2800.0, \"MSFT\": 300.0}",
+       "variants": [
+        "holdings = {\"BHP\": 100, \"CBA\": 20}\nprices = {\"CBA\": 110.0, \"BHP\": 45.0, \"WES\": 60.0}"
+       ],
+       "check": "expect_var(\"portfolio_value\", sum(n * given[\"prices\"][s] for s, n in given[\"holdings\"].items()), reveal=False)\n",
+       "solution": "portfolio_value = 0\nfor symbol, shares in holdings.items():\n    portfolio_value += shares * prices[symbol]\n",
+       "hints": [
+        "Loop over <code>holdings.items()</code> to get each symbol and its number of shares.",
+        "Inside the loop, look the price up with <code>prices[symbol]</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "range",
+     "title": "Counting with range",
+     "text": "<p>To repeat something a set number of times, loop over <code>range()</code>:</p>\n<pre><code>for i in range(3):\n    print(i)          # prints 0, then 1, then 2</code></pre>\n<p><code>range(3)</code> counts from 0 up to, but <strong>not including</strong>, 3. <code>range(1, 4)</code> counts 1, 2, 3.</p>\n<p>Because list positions also start at zero, <code>range(len(my_list))</code> gives every valid position in a list, which is useful when you need to compare an item with its neighbour.</p>",
+     "problems": [
+      {
+       "id": "control.range.compound",
+       "title": "Year by year",
+       "prompt": "<p>An account starts with <code>balance</code> and earns <code>rate</code> interest each year. Use a <code>for</code> loop with <code>range()</code> to print the balance at the end of each of the first <code>years</code> years, one per line.</p>\n<p>With the values shown, the first two lines of output are <code>1050.0</code> and <code>1102.5</code>.</p>",
+       "starter": "",
+       "setup": "balance = 1000.0\nrate = 0.05\nyears = 4",
+       "variants": [
+        "balance = 200.0\nrate = 0.5\nyears = 2"
+       ],
+       "check": "expect_uses(\"For\", \"Use a `for` loop.\")\nexpect_calls(\"range\")\nb = given[\"balance\"]\nwant = []\nfor _ in range(given[\"years\"]):\n    b = b * (1 + given[\"rate\"])\n    want.append(b)\ngot = out_lines()\nexpect(len(got) == len(want), f\"I expected {len(want)} lines of output, one per year, but got {len(got)}.\")\nfor g, w in zip(got, want):\n    try:\n        ok = approx(float(g), w)\n    except ValueError:\n        ok = False\n    expect(ok, f\"The line `{g}` isn't the balance I expected. Print just the number each year.\")\n",
+       "solution": "for year in range(years):\n    balance = balance * (1 + rate)\n    print(balance)\n",
+       "hints": [
+        "<code>for year in range(years):</code> runs the block <code>years</code> times.",
+        "Inside the loop, update the balance and then print it."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "while",
+     "title": "While loops",
+     "text": "<p>A <code>while</code> loop repeats its block for as long as a condition stays true. Use it when you don't know in advance how many repetitions you need.</p>\n<pre><code>principal = 1000.00\nrate = 0.05\nyears = 10\n\ncurrent_year = 0\nfuture_value = principal\n\nwhile current_year &lt; years:\n    future_value *= (1 + rate)\n    current_year += 1\n\nprint(future_value)</code></pre>\n<p><code>x *= y</code> is shorthand for <code>x = x * y</code>, just as <code>x += 1</code> is shorthand for <code>x = x + 1</code>.</p>\n<p>Something inside the loop must eventually make the condition false, or the loop never ends. If that happens here, the app stops your code after a few seconds; fix the loop and run it again.</p>",
+     "problems": [
+      {
+       "id": "control.while.double",
+       "title": "How long to double?",
+       "prompt": "<p>An investment of <code>principal</code> grows at <code>rate</code> a year. Use a <code>while</code> loop to find how many whole years it takes for the balance to reach at least <strong>double</strong> the principal. Store the answer in <code>years</code>.</p>",
+       "starter": "",
+       "setup": "principal = 1000.0\nrate = 0.05",
+       "variants": [
+        "principal = 500.0\nrate = 0.2",
+        "principal = 80.0\nrate = 1.0"
+       ],
+       "check": "expect_uses(\"While\", \"Use a `while` loop.\")\nb, n = given[\"principal\"], 0\nwhile b < 2 * given[\"principal\"]:\n    b *= 1 + given[\"rate\"]\n    n += 1\nexpect_var(\"years\", n, int, reveal=False)\n",
+       "solution": "balance = principal\nyears = 0\nwhile balance < 2 * principal:\n    balance *= 1 + rate\n    years += 1\n",
+       "hints": [
+        "Start with <code>balance = principal</code> and <code>years = 0</code>.",
+        "Keep looping <code>while balance &lt; 2 * principal:</code>.",
+        "Each time round, grow the balance and add 1 to <code>years</code>."
+       ]
+      },
+      {
+       "id": "control.while.drawdown",
+       "title": "How long will the money last?",
+       "prompt": "<p>A retiree has <code>savings</code> and withdraws <code>withdrawal</code> at the end of each year, after the savings have earned <code>rate</code> interest for that year.</p>\n<p>Use a <code>while</code> loop to count how many full withdrawals can be made before the savings can no longer cover one. Store the count in <code>n_withdrawals</code>.</p>",
+       "starter": "",
+       "setup": "savings = 100000.0\nrate = 0.04\nwithdrawal = 15000.0",
+       "variants": [
+        "savings = 1000.0\nrate = 0.0\nwithdrawal = 300.0",
+        "savings = 50.0\nrate = 0.1\nwithdrawal = 100.0"
+       ],
+       "check": "expect_uses(\"While\", \"Use a `while` loop.\")\ns, n = given[\"savings\"] * (1 + given[\"rate\"]), 0\nwhile s >= given[\"withdrawal\"]:\n    s = (s - given[\"withdrawal\"]) * (1 + given[\"rate\"])\n    n += 1\nexpect_var(\"n_withdrawals\", n, int, reveal=False)\n",
+       "solution": "n_withdrawals = 0\nsavings = savings * (1 + rate)\nwhile savings >= withdrawal:\n    savings -= withdrawal\n    n_withdrawals += 1\n    savings = savings * (1 + rate)\n",
+       "hints": [
+        "Each year: add interest first, then withdraw if there is enough.",
+        "One approach: add the first year's interest before the loop, then loop <code>while savings &gt;= withdrawal:</code>, withdrawing, counting, and adding the next year's interest."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nested",
+     "title": "Combining loops and conditions",
+     "text": "<p>Control structures can be placed inside one another. Putting an <code>if</code> inside a <code>for</code> loop lets you treat each item differently, for example to filter a list:</p>\n<pre><code>historical_prices = [150.75, 153.30, 149.50, 155.00, 157.25]\nthreshold = 150.00\nfiltered_sum = 0\n\nfor price in historical_prices:\n    if price &gt; threshold:\n        filtered_sum += price\n\nprint(filtered_sum)</code></pre>\n<p>Each level of nesting is indented a further four spaces.</p>\n<p>Conditions can be combined with <code>and</code> and <code>or</code>: <code>if price &gt; 100 and price &lt; 200:</code>.</p>",
+     "problems": [
+      {
+       "id": "control.nested.count",
+       "title": "Count the big trades",
+       "prompt": "<p><code>trade_sizes</code> lists the number of shares in each trade today. Create <code>n_large</code>, the number of trades of more than <code>limit</code> shares.</p>",
+       "starter": "",
+       "setup": "trade_sizes = [500, 12000, 300, 15000, 9000, 10000]\nlimit = 10000",
+       "variants": [
+        "trade_sizes = [5, 6, 7]\nlimit = 1",
+        "trade_sizes = [5, 6, 7]\nlimit = 7"
+       ],
+       "check": "expect_var(\"n_large\", sum(1 for s in given[\"trade_sizes\"] if s > given[\"limit\"]), int, reveal=False)\n",
+       "solution": "n_large = 0\nfor size in trade_sizes:\n    if size > limit:\n        n_large += 1\n",
+       "hints": [
+        "Start a counter at zero.",
+        "Loop over the trades; inside the loop, <code>if size &gt; limit:</code> add 1 to the counter."
+       ]
+      },
+      {
+       "id": "control.nested.challenge",
+       "title": "Module challenge: up days and down days",
+       "prompt": "<p><code>prices</code> is a series of daily closing prices. Count how many days closed <strong>higher</strong> than the day before (<code>up_days</code>) and how many closed <strong>lower</strong> (<code>down_days</code>). A day with no change counts as neither.</p>\n<p>The first day has no previous day, so it isn't counted.</p>",
+       "starter": "",
+       "setup": "prices = [100.0, 101.5, 101.5, 99.0, 102.0, 103.5, 103.0]",
+       "variants": [
+        "prices = [10.0, 9.0, 8.0, 8.0]",
+        "prices = [5.0, 6.0]"
+       ],
+       "check": "p = given[\"prices\"]\nexpect_var(\"up_days\", sum(1 for i in range(1, len(p)) if p[i] > p[i - 1]), int, reveal=False)\nexpect_var(\"down_days\", sum(1 for i in range(1, len(p)) if p[i] < p[i - 1]), int, reveal=False)\n",
+       "solution": "up_days = 0\ndown_days = 0\nfor i in range(1, len(prices)):\n    if prices[i] > prices[i - 1]:\n        up_days += 1\n    if prices[i] < prices[i - 1]:\n        down_days += 1\n",
+       "hints": [
+        "Loop over positions rather than items: <code>for i in range(1, len(prices)):</code>.",
+        "Today's price is <code>prices[i]</code> and yesterday's is <code>prices[i - 1]</code>.",
+        "Use one <code>if</code> for an up day and a second test for a down day."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strings",
+   "title": "Working with strings",
+   "source": "4_string_operations.ipynb",
+   "intro": "<p>Financial data is full of text: tickers, company names, dates, headlines, lines of a CSV file. This module covers building strings, searching them, taking them apart and cleaning them up.</p>",
+   "concepts": [
+    {
+     "id": "concat",
+     "title": "Joining strings",
+     "text": "<p>The <code>+</code> operator joins (concatenates) strings end to end:</p>\n<pre><code>company_name = \"Apple Inc.\"\nstock_symbol = \"AAPL\"\n\nfull_name = company_name + \" (\" + stock_symbol + \")\"\nprint(full_name)          # Apple Inc. (AAPL)</code></pre>\n<p>Nothing is added for you: if you want a space or a bracket between the pieces, you must include it as a string of its own.</p>\n<p><code>+</code> only joins strings to strings. To join a number, convert it first with <code>str()</code>: <code>\"Price: \" + str(150.75)</code>.</p>",
+     "problems": [
+      {
+       "id": "strings.concat.fullname",
+       "title": "Name and ticker",
+       "prompt": "<p>Using the given variables, create <code>full_name</code> in the form <code>Company Name (SYMBOL)</code>. With the values shown it should be <code>Apple Inc. (AAPL)</code>.</p>",
+       "starter": "",
+       "setup": "company_name = \"Apple Inc.\"\nstock_symbol = \"AAPL\"",
+       "variants": [
+        "company_name = \"BHP Group\"\nstock_symbol = \"BHP\""
+       ],
+       "check": "expect_var(\"full_name\", given[\"company_name\"] + \" (\" + given[\"stock_symbol\"] + \")\", str, reveal=False)\n",
+       "solution": "full_name = company_name + \" (\" + stock_symbol + \")\"\n",
+       "hints": [
+        "You need four <code>+</code> signs joining five pieces: the name, <code>\" (\"</code>, the symbol and <code>\")\"</code>."
+       ]
+      },
+      {
+       "id": "strings.concat.number",
+       "title": "Joining a number",
+       "prompt": "<p>Create <code>label</code> by joining the given <code>stock_symbol</code>, the text <code>\" x \"</code> and the given number of <code>shares</code>. With the values shown it should be <code>AAPL x 200</code>.</p>",
+       "starter": "",
+       "setup": "stock_symbol = \"AAPL\"\nshares = 200",
+       "variants": [
+        "stock_symbol = \"CBA\"\nshares = 15"
+       ],
+       "check": "expect_var(\"label\", given[\"stock_symbol\"] + \" x \" + str(given[\"shares\"]), str, reveal=False)\n",
+       "solution": "label = stock_symbol + \" x \" + str(shares)\n",
+       "hints": [
+        "Joining a string to an integer raises a <code>TypeError</code>.",
+        "Convert the number with <code>str(shares)</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fstrings",
+     "title": "Formatting with f-strings",
+     "text": "<p>An <strong>f-string</strong> is the easiest way to build a string from variables. Put an <code>f</code> before the opening quote, and write variables (or any calculation) inside curly brackets:</p>\n<pre><code>company_name = \"Apple Inc.\"\nstock_price = 150.75\n\nmessage = f\"The price of {company_name} is ${stock_price}\"</code></pre>\n<p>After a colon inside the brackets you can say how a number should be formatted:</p>\n<ul><li><code>{x:.2f}</code> two decimal places: <code>150.75</code></li><li><code>{x:,.2f}</code> two decimal places with thousands separators: <code>1,234,567.50</code></li><li><code>{x:.1%}</code> as a percentage with one decimal place: <code>0.0525</code> becomes <code>5.2%</code></li></ul>\n<pre><code>print(f\"Value: ${1234567.5:,.2f}\")     # Value: $1,234,567.50</code></pre>\n<p>You will use f-strings constantly to present results.</p>",
+     "problems": [
+      {
+       "id": "strings.fstrings.message",
+       "title": "A price message",
+       "prompt": "<p>Using an f-string and the given variables, create <code>message</code> in this form, with the price to two decimal places:</p>\n<pre><code>AAPL closed at $150.80</code></pre>",
+       "starter": "",
+       "setup": "stock_symbol = \"AAPL\"\nclose_price = 150.8",
+       "variants": [
+        "stock_symbol = \"RIO\"\nclose_price = 121.456"
+       ],
+       "check": "expect_var(\"message\", f\"{given['stock_symbol']} closed at ${given['close_price']:.2f}\", str, reveal=False)\n",
+       "solution": "message = f\"{stock_symbol} closed at ${close_price:.2f}\"\n",
+       "hints": [
+        "Start with <code>f\"{stock_symbol} closed at ...\"</code>.",
+        "Two decimal places is <code>{close_price:.2f}</code>. The dollar sign is ordinary text in front of the bracket."
+       ]
+      },
+      {
+       "id": "strings.fstrings.report",
+       "title": "A one-line report",
+       "prompt": "<p>Print one line reporting a portfolio's value and return in exactly this format: the value with thousands separators and two decimals, the return as a percentage with one decimal.</p>\n<pre><code>Portfolio: $1,250,000.00 (return 8.4%)</code></pre>",
+       "starter": "",
+       "setup": "portfolio_value = 1250000.0\nportfolio_return = 0.0837",
+       "variants": [
+        "portfolio_value = 98765.432\nportfolio_return = -0.125"
+       ],
+       "check": "expect_output(f\"Portfolio: ${given['portfolio_value']:,.2f} (return {given['portfolio_return']:.1%})\", reveal=False)\n",
+       "solution": "print(f\"Portfolio: ${portfolio_value:,.2f} (return {portfolio_return:.1%})\")\n",
+       "hints": [
+        "Thousands separators and two decimals: <code>{portfolio_value:,.2f}</code>.",
+        "Percentage with one decimal: <code>{portfolio_return:.1%}</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "split",
+     "title": "Splitting strings",
+     "text": "<p><code>.split()</code> cuts a string into a list of pieces wherever a separator appears:</p>\n<pre><code>symbols = \"AAPL, GOOGL, MSFT, AMZN\"\nsymbol_list = symbols.split(\", \")\nprint(symbol_list)        # ['AAPL', 'GOOGL', 'MSFT', 'AMZN']</code></pre>\n<p>The separator you give must match exactly: here it is a comma <em>and</em> a space.</p>\n<p>Splitting is how you take apart a line of a data file. The pieces are always strings, so convert any numbers with <code>float()</code> or <code>int()</code>.</p>",
+     "problems": [
+      {
+       "id": "strings.split.list",
+       "title": "Split a watchlist",
+       "prompt": "<p>Split the given <code>watchlist</code> string into a list of symbols called <code>symbol_list</code>, and store the number of symbols in <code>n_symbols</code>.</p>",
+       "starter": "",
+       "setup": "watchlist = \"AAPL, GOOGL, MSFT, AMZN\"",
+       "variants": [
+        "watchlist = \"BHP, RIO\""
+       ],
+       "check": "want = given[\"watchlist\"].split(\", \")\nexpect_var(\"symbol_list\", want, list, reveal=False)\nexpect_var(\"n_symbols\", len(want), int, reveal=False)\n",
+       "solution": "symbol_list = watchlist.split(\", \")\nn_symbols = len(symbol_list)\n",
+       "hints": [
+        "The separator is a comma followed by a space: <code>\", \"</code>."
+       ]
+      },
+      {
+       "id": "strings.split.csv",
+       "title": "Read a line of a CSV file",
+       "prompt": "<p><code>line</code> is one row of a trades file in the form <code>symbol,price,quantity</code>.</p>\n<p>Split it, then create <code>symbol</code> (a string), <code>price</code> (a float), <code>quantity</code> (an integer) and <code>trade_value</code>, the price multiplied by the quantity.</p>",
+       "starter": "",
+       "setup": "line = \"AAPL,150.75,200\"",
+       "variants": [
+        "line = \"WES,62.5,1000\""
+       ],
+       "check": "s, p, q = given[\"line\"].split(\",\")\nexpect_var(\"symbol\", s, str, reveal=False)\nexpect_var(\"price\", float(p), float, reveal=False)\nexpect_var(\"quantity\", int(q), int, reveal=False)\nexpect_var(\"trade_value\", float(p) * int(q), reveal=False)\n",
+       "solution": "parts = line.split(\",\")\nsymbol = parts[0]\nprice = float(parts[1])\nquantity = int(parts[2])\ntrade_value = price * quantity\n",
+       "hints": [
+        "<code>parts = line.split(\",\")</code> gives a list of three strings.",
+        "<code>parts[0]</code> is the symbol; convert <code>parts[1]</code> with <code>float()</code> and <code>parts[2]</code> with <code>int()</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "search",
+     "title": "Searching within strings",
+     "text": "<p>The <code>in</code> keyword tests whether one string appears inside another, giving <code>True</code> or <code>False</code>:</p>\n<pre><code>symbols = \"AAPL, GOOGL, MSFT, AMZN\"\n\nif \"GOOGL\" in symbols:\n    print(\"GOOGL is in the list of symbols.\")</code></pre>\n<p><code>.find()</code> tells you <em>where</em> it appears: the position of its first character, counting from zero, or <code>-1</code> if it isn't there.</p>\n<pre><code>print(symbols.find(\"MSFT\"))     # 13\nprint(symbols.find(\"TSLA\"))     # -1</code></pre>\n<p>Searching is case-sensitive: <code>\"aapl\" in symbols</code> is <code>False</code>.</p>",
+     "problems": [
+      {
+       "id": "strings.search.headline",
+       "title": "Scan a headline",
+       "prompt": "<p>Given a news <code>headline</code> and a <code>keyword</code>, create:</p>\n<ul><li><code>mentioned</code>, a boolean that is <code>True</code> if the keyword appears in the headline</li><li><code>position</code>, the position at which the keyword starts (or <code>-1</code> if it doesn't appear)</li></ul>",
+       "starter": "",
+       "setup": "headline = \"Shares in Apple rise after record iPhone sales\"\nkeyword = \"Apple\"",
+       "variants": [
+        "headline = \"Banks fall as rates hold\"\nkeyword = \"Apple\"",
+        "headline = \"Rio Tinto lifts dividend\"\nkeyword = \"Rio\""
+       ],
+       "check": "expect_var(\"mentioned\", given[\"keyword\"] in given[\"headline\"], bool, reveal=False)\nexpect_var(\"position\", given[\"headline\"].find(given[\"keyword\"]), int, reveal=False)\n",
+       "solution": "mentioned = keyword in headline\nposition = headline.find(keyword)\n",
+       "hints": [
+        "<code>keyword in headline</code> is already a boolean; store it directly.",
+        "<code>headline.find(keyword)</code>"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "elif",
+     "title": "Strings in decisions: elif",
+     "text": "<p>Strings are compared with <code>==</code>, and are often used to choose between several courses of action. <code>elif</code> (short for \"else if\") adds further conditions to an <code>if</code>:</p>\n<pre><code>status = \"up\"\n\nif status == \"up\":\n    print(\"The stock price is going up.\")\nelif status == \"down\":\n    print(\"The stock price is going down.\")\nelse:\n    print(\"The stock price is unchanged.\")</code></pre>\n<p>Python tests the conditions in order and runs the <strong>first</strong> block whose condition is true, then skips the rest. You can have as many <code>elif</code> branches as you need.</p>",
+     "problems": [
+      {
+       "id": "strings.elif.rating",
+       "title": "From rating to action",
+       "prompt": "<p>A broker's <code>rating</code> is a string. Create <code>action</code> according to this table:</p>\n<ul><li><code>\"buy\"</code> or <code>\"strong buy\"</code> gives <code>\"Increase position\"</code></li><li><code>\"hold\"</code> gives <code>\"No change\"</code></li><li><code>\"sell\"</code> gives <code>\"Reduce position\"</code></li><li>anything else gives <code>\"Review manually\"</code></li></ul>",
+       "starter": "",
+       "setup": "rating = \"hold\"",
+       "variants": [
+        "rating = \"buy\"",
+        "rating = \"strong buy\"",
+        "rating = \"sell\"",
+        "rating = \"outperform\""
+       ],
+       "check": "table = {\"buy\": \"Increase position\", \"strong buy\": \"Increase position\", \"hold\": \"No change\", \"sell\": \"Reduce position\"}\nexpect_var(\"action\", table.get(given[\"rating\"], \"Review manually\"), str, reveal=False)\n",
+       "solution": "if rating == \"buy\" or rating == \"strong buy\":\n    action = \"Increase position\"\nelif rating == \"hold\":\n    action = \"No change\"\nelif rating == \"sell\":\n    action = \"Reduce position\"\nelse:\n    action = \"Review manually\"\n",
+       "hints": [
+        "Start with <code>if rating == \"buy\" or rating == \"strong buy\":</code>.",
+        "Use <code>elif</code> for hold and sell, and a final <code>else</code> for everything else."
+       ]
+      },
+      {
+       "id": "strings.elif.direction",
+       "title": "Up, down or unchanged",
+       "prompt": "<p>Given yesterday's and today's closing prices, print <code>up</code>, <code>down</code> or <code>unchanged</code>.</p>",
+       "starter": "",
+       "setup": "yesterday = 101.5\ntoday = 103.0",
+       "variants": [
+        "yesterday = 50.0\ntoday = 49.0",
+        "yesterday = 7.0\ntoday = 7.0"
+       ],
+       "check": "t, y = given[\"today\"], given[\"yesterday\"]\nexpect_output(\"up\" if t > y else \"down\" if t < y else \"unchanged\", reveal=False)\n",
+       "solution": "if today > yesterday:\n    print(\"up\")\nelif today < yesterday:\n    print(\"down\")\nelse:\n    print(\"unchanged\")\n",
+       "hints": [
+        "Three outcomes need <code>if</code>, <code>elif</code> and <code>else</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "methods",
+     "title": "Common string methods",
+     "text": "<p>Strings come with built-in <strong>methods</strong>: functions you call with a dot after the string.</p>\n<pre><code>text = \"  Apple Inc.  \"\n\ntext.upper()                    # '  APPLE INC.  '\ntext.lower()                    # '  apple inc.  '\ntext.strip()                    # 'Apple Inc.'  (removes spaces from both ends)\ntext.replace(\"Apple\", \"Google\") # '  Google Inc.  '\ntext.strip().startswith(\"Apple\")  # True\ntext.strip().endswith(\"Inc.\")     # True</code></pre>\n<p>Two things to remember:</p>\n<ul><li>a method <strong>returns a new string</strong>; the original is unchanged unless you store the result, as in <code>text = text.strip()</code></li><li>methods can be chained, left to right: <code>text.strip().upper()</code></li></ul>\n<p>Real-world data is rarely tidy, and these methods are how you clean it.</p>",
+     "problems": [
+      {
+       "id": "strings.methods.clean",
+       "title": "Clean a ticker",
+       "prompt": "<p>Tickers typed in by hand arrive with stray spaces and mixed case. Create <code>ticker</code>, a cleaned version of <code>raw_ticker</code> with no spaces at either end and all letters in upper case.</p>",
+       "starter": "",
+       "setup": "raw_ticker = \"  aapl \"",
+       "variants": [
+        "raw_ticker = \"Msft   \""
+       ],
+       "check": "expect_var(\"ticker\", given[\"raw_ticker\"].strip().upper(), str, reveal=False)\n",
+       "solution": "ticker = raw_ticker.strip().upper()\n",
+       "hints": [
+        "<code>.strip()</code> removes the spaces and <code>.upper()</code> capitalises.",
+        "Chain them: <code>raw_ticker.strip().upper()</code>."
+       ]
+      },
+      {
+       "id": "strings.methods.asx",
+       "title": "Count the ASX listings",
+       "prompt": "<p>In <code>tickers</code>, Australian listings end with <code>.AX</code>. Loop through the list and print each Australian ticker <strong>without</strong> its <code>.AX</code> suffix, one per line. Then store how many there were in <code>n_asx</code>.</p>\n<p>With the values shown, the output is <code>BHP</code>, <code>CBA</code>, <code>WES</code> on three lines.</p>",
+       "starter": "",
+       "setup": "tickers = [\"AAPL\", \"BHP.AX\", \"CBA.AX\", \"MSFT\", \"WES.AX\"]",
+       "variants": [
+        "tickers = [\"RIO.AX\", \"AXON\", \"TSLA\"]"
+       ],
+       "check": "want = [t[:-3] for t in given[\"tickers\"] if t.endswith(\".AX\")]\nexpect_output(\"\\n\".join(want), reveal=False)\nexpect_var(\"n_asx\", len(want), int, reveal=False)\n",
+       "solution": "n_asx = 0\nfor t in tickers:\n    if t.endswith(\".AX\"):\n        print(t.replace(\".AX\", \"\"))\n        n_asx += 1\n",
+       "hints": [
+        "<code>t.endswith(\".AX\")</code> is <code>True</code> for the Australian tickers.",
+        "Remove the suffix with <code>t.replace(\".AX\", \"\")</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "index",
+     "title": "Indexing, slicing and length",
+     "text": "<p>A string is a sequence of characters, and each character has a position starting from 0.</p>\n<pre><code>word = \"Python\"\n\nlen(word)     # 6\nword[0]       # 'P'  first character\nword[2]       # 't'  third character\nword[-1]      # 'n'  last character (negative positions count from the end)</code></pre>\n<p>A <strong>slice</strong> takes a run of characters: <code>word[start:end]</code> runs from position <code>start</code> up to but not including <code>end</code>. Leave one side out to go all the way to that end of the string.</p>\n<pre><code>date = \"2021-01-03\"\ndate[:4]      # '2021'\ndate[5:7]     # '01'\ndate[-2:]     # '03'</code></pre>\n<p>You can also loop through a string one character at a time with <code>for char in word:</code>, or by position with <code>for i in range(len(word)):</code>.</p>",
+     "problems": [
+      {
+       "id": "strings.index.ends",
+       "title": "First, last and length",
+       "prompt": "<p>For the given <code>company_name</code>, create <code>first_letter</code>, <code>last_letter</code> and <code>name_length</code>.</p>",
+       "starter": "",
+       "setup": "company_name = \"Wesfarmers\"",
+       "variants": [
+        "company_name = \"Qantas Airways\""
+       ],
+       "check": "c = given[\"company_name\"]\nexpect_var(\"first_letter\", c[0], str, reveal=False)\nexpect_var(\"last_letter\", c[-1], str, reveal=False)\nexpect_var(\"name_length\", len(c), int, reveal=False)\n",
+       "solution": "first_letter = company_name[0]\nlast_letter = company_name[-1]\nname_length = len(company_name)\n",
+       "hints": [
+        "The first character is at position 0 and the last at position -1."
+       ]
+      },
+      {
+       "id": "strings.index.date",
+       "title": "Take a date apart",
+       "prompt": "<p><code>trade_date</code> is a string in the form <code>YYYY-MM-DD</code>. Use slicing to create <code>year</code>, <code>month</code> and <code>day</code> as <strong>integers</strong>.</p>",
+       "starter": "",
+       "setup": "trade_date = \"2024-06-28\"",
+       "variants": [
+        "trade_date = \"1999-12-01\""
+       ],
+       "check": "y, m, d = (int(x) for x in given[\"trade_date\"].split(\"-\"))\nexpect_var(\"year\", y, int, reveal=False)\nexpect_var(\"month\", m, int, reveal=False)\nexpect_var(\"day\", d, int, reveal=False)\n",
+       "solution": "year = int(trade_date[:4])\nmonth = int(trade_date[5:7])\nday = int(trade_date[8:])\n",
+       "hints": [
+        "The year is <code>trade_date[:4]</code>.",
+        "The month is <code>trade_date[5:7]</code>: position 4 is the hyphen.",
+        "Wrap each slice in <code>int()</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "chars",
+     "title": "Classifying characters",
+     "text": "<p>These methods test what kind of characters a string contains. Each returns <code>True</code> or <code>False</code>.</p>\n<pre><code>\"A\".isupper()     # True   upper-case letter\n\"a\".islower()     # True   lower-case letter\n\"a\".isalpha()     # True   a letter\n\"5\".isdigit()     # True   a digit\n\"a5\".isalnum()    # True   letters and digits only\n\" \".isspace()     # True   whitespace</code></pre>\n<p>Combined with a loop over the characters of a string, they let you inspect text one character at a time:</p>\n<pre><code>for char in \"BHP1\":\n    if char.isdigit():\n        print(char, \"is a digit\")</code></pre>",
+     "problems": [
+      {
+       "id": "strings.chars.digits",
+       "title": "Count the digits",
+       "prompt": "<p>Security codes mix letters and digits. Loop through the characters of <code>code_text</code> and count how many are digits (<code>n_digits</code>) and how many are letters (<code>n_letters</code>).</p>",
+       "starter": "",
+       "setup": "code_text = \"AU000000BHP4\"",
+       "variants": [
+        "code_text = \"US-0378331005\""
+       ],
+       "check": "c = given[\"code_text\"]\nexpect_var(\"n_digits\", sum(ch.isdigit() for ch in c), int, reveal=False)\nexpect_var(\"n_letters\", sum(ch.isalpha() for ch in c), int, reveal=False)\n",
+       "solution": "n_digits = 0\nn_letters = 0\nfor char in code_text:\n    if char.isdigit():\n        n_digits += 1\n    elif char.isalpha():\n        n_letters += 1\n",
+       "hints": [
+        "<code>for char in code_text:</code> visits each character in turn.",
+        "Use <code>char.isdigit()</code> and <code>char.isalpha()</code> to decide which counter to increase."
+       ]
+      },
+      {
+       "id": "strings.chars.challenge",
+       "title": "Module challenge: tidy a data row",
+       "prompt": "<p><code>row</code> is a messy line from a data file, with three fields separated by <code>|</code>: a company name, a ticker and a price.</p>\n<p>Produce <code>summary</code>, a clean one-line description in exactly this form:</p>\n<pre><code>BHP Group Ltd (BHP): $45.50</code></pre>\n<ul><li>the name with no surrounding spaces</li><li>the ticker with no surrounding spaces, in upper case</li><li>the price to two decimal places</li></ul>",
+       "starter": "",
+       "setup": "row = \"  BHP Group Ltd | bhp |45.5 \"",
+       "variants": [
+        "row = \"Commonwealth Bank|  Cba|110.256\""
+       ],
+       "check": "n, t, p = given[\"row\"].split(\"|\")\nexpect_var(\"summary\", f\"{n.strip()} ({t.strip().upper()}): ${float(p):.2f}\", str, reveal=False)\n",
+       "solution": "parts = row.split(\"|\")\nname = parts[0].strip()\nticker = parts[1].strip().upper()\nprice = float(parts[2])\nsummary = f\"{name} ({ticker}): ${price:.2f}\"\n",
+       "hints": [
+        "Split on <code>\"|\"</code> to get three pieces.",
+        "Clean each piece with <code>.strip()</code>; <code>float()</code> copes with spaces around a number.",
+        "Assemble the result with an f-string: <code>f\"{name} ({ticker}): ${price:.2f}\"</code>."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "collections",
+   "title": "Lists, tuples, dictionaries and sets",
+   "source": "5_working_with_lists_tuples_dicts_sets.ipynb",
+   "intro": "<p>You met Python's four collection types in the data types module. Here you learn to work with them: reading, changing, adding and removing items, and choosing the right one for the job.</p>",
+   "concepts": [
+    {
+     "id": "list-access",
+     "title": "Reading and changing list items",
+     "text": "<p>Lists are ordered and <strong>mutable</strong>: you can change them after they are created.</p>\n<pre><code>stock_prices = [150.75, 153.30, 149.50, 155.00, 157.25]\n\nprint(stock_prices[0])      # 150.75  first\nprint(stock_prices[-1])     # 157.25  last\n\nstock_prices[1] = 154.00    # replace the second item</code></pre>\n<p>Slicing works on lists just as on strings: <code>stock_prices[:3]</code> is the first three items and <code>stock_prices[-2:]</code> is the last two.</p>",
+     "problems": [
+      {
+       "id": "collections.list-access.correct",
+       "title": "Correct a price",
+       "prompt": "<p>The given list of <code>prices</code> contains an error: the third price should be <code>149.5</code>.</p>\n<p>Correct it in the list, then create <code>first_price</code> and <code>last_price</code> from the corrected list.</p>",
+       "starter": "",
+       "setup": "prices = [150.75, 153.3, 1495.0, 155.0, 157.25]",
+       "variants": [
+        "prices = [10.0, 11.0, 0.0, 12.0]"
+       ],
+       "check": "want = list(given[\"prices\"])\nwant[2] = 149.5\nexpect_var(\"prices\", want, list, reveal=False)\nexpect_var(\"first_price\", want[0], reveal=False)\nexpect_var(\"last_price\", want[-1], reveal=False)\n",
+       "solution": "prices[2] = 149.5\nfirst_price = prices[0]\nlast_price = prices[-1]\n",
+       "hints": [
+        "The third item is at position 2.",
+        "<code>prices[2] = 149.5</code> replaces it. The last item is <code>prices[-1]</code>."
+       ]
+      },
+      {
+       "id": "collections.list-access.recent",
+       "title": "The most recent prices",
+       "prompt": "<p>Create <code>last_three</code>, a list of the final three prices in <code>prices</code>, and <code>period_return</code>, the return from the first of those three prices to the last (the change divided by the starting price).</p>",
+       "starter": "",
+       "setup": "prices = [150.75, 153.3, 149.5, 155.0, 157.25]",
+       "variants": [
+        "prices = [1.0, 2.0, 4.0, 5.0, 8.0, 10.0]"
+       ],
+       "check": "w = given[\"prices\"][-3:]\nexpect_var(\"last_three\", w, list, reveal=False)\nexpect_var(\"period_return\", (w[-1] - w[0]) / w[0], reveal=False)\n",
+       "solution": "last_three = prices[-3:]\nperiod_return = (last_three[-1] - last_three[0]) / last_three[0]\n",
+       "hints": [
+        "<code>prices[-3:]</code> is a slice holding the last three items.",
+        "Return = (end \u2212 start) / start."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "list-change",
+     "title": "Adding and removing list items",
+     "text": "<p>Lists have methods for adding and removing items:</p>\n<pre><code>stock_prices = [150.75, 154.00, 149.50]\n\nstock_prices.append(160.00)     # add to the end\nstock_prices.remove(149.50)     # remove the first item with that value</code></pre>\n<p>Unlike string methods, these change the list itself and return nothing. Write <code>stock_prices.append(160.00)</code> on its own line; do <strong>not</strong> write <code>stock_prices = stock_prices.append(160.00)</code>, which replaces your list with <code>None</code>.</p>\n<p>Some built-in functions that work on any list of numbers:</p>\n<ul><li><code>len(x)</code> number of items</li><li><code>sum(x)</code> total</li><li><code>min(x)</code> and <code>max(x)</code> smallest and largest</li><li><code>sorted(x)</code> a new list in ascending order</li></ul>\n<p>A common pattern is to start with an empty list <code>[]</code> and <code>append</code> to it inside a loop.</p>",
+     "problems": [
+      {
+       "id": "collections.list-change.update",
+       "title": "Update a watchlist",
+       "prompt": "<p>Update the given <code>watchlist</code>: add <code>\"NVDA\"</code> to the end and remove <code>\"MSFT\"</code>.</p>",
+       "starter": "",
+       "setup": "watchlist = [\"AAPL\", \"MSFT\", \"GOOGL\"]",
+       "variants": [
+        "watchlist = [\"MSFT\", \"TSLA\"]"
+       ],
+       "check": "want = [s for s in given[\"watchlist\"] if s != \"MSFT\"] + [\"NVDA\"]\nexpect_var(\"watchlist\", want, list, reveal=False)\n",
+       "solution": "watchlist.append(\"NVDA\")\nwatchlist.remove(\"MSFT\")\n",
+       "hints": [
+        "<code>watchlist.append(\"NVDA\")</code> on a line of its own.",
+        "<code>watchlist.remove(\"MSFT\")</code>"
+       ]
+      },
+      {
+       "id": "collections.list-change.returns",
+       "title": "Build a list of returns",
+       "prompt": "<p>From the given daily <code>prices</code>, build a list called <code>returns</code> holding each day's return on the previous day: <code>(today \u2212 yesterday) / yesterday</code>. It will have one fewer item than <code>prices</code>.</p>\n<p>Then create <code>average_return</code>, the mean of those returns.</p>",
+       "starter": "",
+       "setup": "prices = [100.0, 102.0, 101.0, 104.03]",
+       "variants": [
+        "prices = [50.0, 55.0, 44.0]"
+       ],
+       "check": "p = given[\"prices\"]\nwant = [(p[i] - p[i - 1]) / p[i - 1] for i in range(1, len(p))]\nexpect_var(\"returns\", want, list, reveal=False)\nexpect_var(\"average_return\", sum(want) / len(want), reveal=False)\n",
+       "solution": "returns = []\nfor i in range(1, len(prices)):\n    returns.append((prices[i] - prices[i - 1]) / prices[i - 1])\naverage_return = sum(returns) / len(returns)\n",
+       "hints": [
+        "Start with <code>returns = []</code>.",
+        "Loop <code>for i in range(1, len(prices)):</code> and append each return.",
+        "The mean is <code>sum(returns) / len(returns)</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tuples",
+     "title": "Working with tuples",
+     "text": "<p>Tuples are ordered and <strong>immutable</strong>. You read them like lists, but you cannot change them.</p>\n<pre><code>stock_info = (\"AAPL\", \"Apple Inc.\", 150.75)\n\nprint(stock_info[0])        # AAPL\nstock_info[2] = 151.00      # TypeError: tuples cannot be changed</code></pre>\n<p>That is the point of a tuple: a record that should stay as it is. To \"change\" one you build a new tuple.</p>\n<p>A tuple can be <strong>unpacked</strong> into separate variables in one line:</p>\n<pre><code>symbol, name, price = stock_info</code></pre>\n<p>The number of names on the left must match the number of items in the tuple.</p>",
+     "problems": [
+      {
+       "id": "collections.tuples.unpack",
+       "title": "Unpack a quote",
+       "prompt": "<p><code>quote</code> holds a symbol, a bid price and an ask price. Unpack it into <code>symbol</code>, <code>bid</code> and <code>ask</code>, then create <code>spread</code> (ask minus bid) and <code>mid</code>, the midpoint of the two prices.</p>",
+       "starter": "",
+       "setup": "quote = (\"AAPL\", 150.70, 150.80)",
+       "variants": [
+        "quote = (\"CBA\", 110.0, 110.5)"
+       ],
+       "check": "s, b, a = given[\"quote\"]\nexpect_var(\"symbol\", s, str, reveal=False)\nexpect_var(\"bid\", b, reveal=False)\nexpect_var(\"ask\", a, reveal=False)\nexpect_var(\"spread\", a - b, reveal=False)\nexpect_var(\"mid\", (a + b) / 2, reveal=False)\n",
+       "solution": "symbol, bid, ask = quote\nspread = ask - bid\nmid = (bid + ask) / 2\n",
+       "hints": [
+        "<code>symbol, bid, ask = quote</code> unpacks all three at once.",
+        "The midpoint is the average: <code>(bid + ask) / 2</code>."
+       ]
+      },
+      {
+       "id": "collections.tuples.immutable",
+       "title": "You can't change a tuple",
+       "prompt": "<p>Run this code and read the error: it tries to change the price inside a tuple.</p>\n<p>Fix it by leaving <code>stock_info</code> alone and instead creating a <strong>new tuple</strong> called <code>updated_info</code> with the same symbol and company name, taken from <code>stock_info</code>, and the price <code>151.0</code>.</p>",
+       "starter": "stock_info[2] = 151.0",
+       "setup": "stock_info = (\"AAPL\", \"Apple Inc.\", 150.75)",
+       "variants": [
+        "stock_info = (\"WES\", \"Wesfarmers\", 62.0)"
+       ],
+       "check": "g = given[\"stock_info\"]\nexpect(ns.get(\"stock_info\") == g, \"Leave `stock_info` as it was.\")\nexpect_var(\"updated_info\", (g[0], g[1], 151.0), tuple, reveal=False)\n",
+       "solution": "updated_info = (stock_info[0], stock_info[1], 151.0)\n",
+       "hints": [
+        "Delete the line that causes the error.",
+        "Build a new tuple in round brackets: <code>(stock_info[0], stock_info[1], 151.0)</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dicts",
+     "title": "Working with dictionaries",
+     "text": "<p>Dictionaries are mutable collections of key: value pairs.</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nstock_prices[\"AAPL\"]              # read:    150.75\nstock_prices[\"GOOGL\"] = 2820.00   # modify an existing key\nstock_prices[\"AMZN\"] = 3400.00    # add a new key (same syntax)\ndel stock_prices[\"MSFT\"]          # remove a key</code></pre>\n<p>Looking up a key that isn't there raises a <code>KeyError</code>. Test first with <code>in</code>:</p>\n<pre><code>if \"TSLA\" in stock_prices:\n    print(stock_prices[\"TSLA\"])</code></pre>\n<p><code>len(stock_prices)</code> gives the number of pairs, and <code>for symbol, price in stock_prices.items():</code> loops over them.</p>",
+     "problems": [
+      {
+       "id": "collections.dicts.update",
+       "title": "Update the price board",
+       "prompt": "<p>Make three changes to the given <code>stock_prices</code> dictionary:</p>\n<ul><li>change the price of <code>GOOGL</code> to <code>2820.0</code></li><li>add <code>AMZN</code> at <code>3400.0</code></li><li>remove <code>MSFT</code></li></ul>",
+       "starter": "",
+       "setup": "stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.5, \"MSFT\": 299.0}",
+       "variants": [
+        "stock_prices = {\"MSFT\": 1.0, \"GOOGL\": 2.0}"
+       ],
+       "check": "want = dict(given[\"stock_prices\"])\nwant[\"GOOGL\"] = 2820.0\nwant[\"AMZN\"] = 3400.0\ndel want[\"MSFT\"]\nexpect_var(\"stock_prices\", want, dict, reveal=False)\n",
+       "solution": "stock_prices[\"GOOGL\"] = 2820.0\nstock_prices[\"AMZN\"] = 3400.0\ndel stock_prices[\"MSFT\"]\n",
+       "hints": [
+        "Modifying and adding use the same syntax: <code>stock_prices[key] = value</code>.",
+        "Remove with <code>del stock_prices[\"MSFT\"]</code>."
+       ]
+      },
+      {
+       "id": "collections.dicts.safe",
+       "title": "A safe lookup",
+       "prompt": "<p>Create <code>price</code> holding the price of <code>symbol</code> from <code>stock_prices</code>. If the symbol isn't in the dictionary, set <code>price</code> to <code>None</code> instead of letting the program crash.</p>\n<p>(<code>None</code> is Python's value for \"nothing here\". It is written without quotes.)</p>",
+       "starter": "",
+       "setup": "stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.5}\nsymbol = \"TSLA\"",
+       "variants": [
+        "stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.5}\nsymbol = \"GOOGL\""
+       ],
+       "check": "want = given[\"stock_prices\"].get(given[\"symbol\"])\nexpect(\"price\" in ns, \"I couldn't find a variable called `price`.\")\nexpect(ns[\"price\"] == want and type(ns[\"price\"]) is type(want), \"`price` doesn't have the right value for this symbol.\")\n",
+       "solution": "if symbol in stock_prices:\n    price = stock_prices[symbol]\nelse:\n    price = None\n",
+       "hints": [
+        "Test with <code>if symbol in stock_prices:</code>.",
+        "In the <code>else</code> branch, <code>price = None</code>."
+       ]
+      },
+      {
+       "id": "collections.dicts.top",
+       "title": "The most expensive stock",
+       "prompt": "<p>Loop over <code>stock_prices</code> to find the stock with the highest price. Store its symbol in <code>top_symbol</code> and its price in <code>top_price</code>.</p>",
+       "starter": "",
+       "setup": "stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.5, \"MSFT\": 299.0}",
+       "variants": [
+        "stock_prices = {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0, \"CSL\": 280.0}"
+       ],
+       "check": "d = given[\"stock_prices\"]\nbest = max(d, key=d.get)\nexpect_var(\"top_symbol\", best, str, reveal=False)\nexpect_var(\"top_price\", d[best], reveal=False)\n",
+       "solution": "top_symbol = None\ntop_price = 0\nfor symbol, price in stock_prices.items():\n    if price > top_price:\n        top_symbol = symbol\n        top_price = price\n",
+       "hints": [
+        "Keep track of the best seen so far: start with <code>top_price = 0</code>.",
+        "Inside the loop, if this price beats <code>top_price</code>, update both <code>top_symbol</code> and <code>top_price</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sets",
+     "title": "Working with sets",
+     "text": "<p>Sets hold unique items, with no order.</p>\n<pre><code>stock_symbols = {\"AAPL\", \"GOOGL\", \"MSFT\"}\n\nstock_symbols.add(\"AMZN\")\nstock_symbols.remove(\"MSFT\")</code></pre>\n<p>Sets are the right tool when you care about <em>membership</em>: what is in a group, and how two groups overlap.</p>\n<pre><code>a = {\"AAPL\", \"GOOGL\", \"MSFT\"}\nb = {\"AMZN\", \"GOOGL\", \"MSFT\"}\n\na.union(b)            # in either:        {'AAPL', 'GOOGL', 'MSFT', 'AMZN'}\na.intersection(b)     # in both:          {'GOOGL', 'MSFT'}\na.difference(b)       # in a but not b:   {'AAPL'}</code></pre>\n<p>Use <code>set(some_list)</code> to turn a list into a set first.</p>",
+     "problems": [
+      {
+       "id": "collections.sets.unique",
+       "title": "All the symbols",
+       "prompt": "<p>Two desks each give you a list of the symbols they hold, with repeats. Create <code>all_symbols</code>, a set of every different symbol across both lists.</p>",
+       "starter": "",
+       "setup": "list1 = [\"AAPL\", \"GOOGL\", \"MSFT\", \"AAPL\"]\nlist2 = [\"AMZN\", \"GOOGL\", \"TSLA\", \"MSFT\"]",
+       "variants": [
+        "list1 = [\"BHP\"]\nlist2 = [\"BHP\", \"RIO\", \"RIO\"]"
+       ],
+       "check": "expect_var(\"all_symbols\", set(given[\"list1\"]) | set(given[\"list2\"]), set, reveal=False)\n",
+       "solution": "all_symbols = set(list1).union(set(list2))\n",
+       "hints": [
+        "Convert each list with <code>set(...)</code>.",
+        "<code>set(list1).union(set(list2))</code>"
+       ]
+      },
+      {
+       "id": "collections.sets.overlap",
+       "title": "Compare two portfolios",
+       "prompt": "<p><code>fund_a</code> and <code>fund_b</code> are sets of the symbols held by two funds. Create:</p>\n<ul><li><code>common</code>: symbols held by both funds</li><li><code>only_a</code>: symbols held by fund A but not by fund B</li><li><code>n_total</code>: the number of different symbols held across the two funds</li></ul>",
+       "starter": "",
+       "setup": "fund_a = {\"AAPL\", \"GOOGL\", \"MSFT\", \"NVDA\"}\nfund_b = {\"AMZN\", \"GOOGL\", \"MSFT\", \"TSLA\", \"META\"}",
+       "variants": [
+        "fund_a = {\"BHP\", \"RIO\"}\nfund_b = {\"CBA\"}"
+       ],
+       "check": "a, b = given[\"fund_a\"], given[\"fund_b\"]\nexpect_var(\"common\", a & b, set, reveal=False)\nexpect_var(\"only_a\", a - b, set, reveal=False)\nexpect_var(\"n_total\", len(a | b), int, reveal=False)\n",
+       "solution": "common = fund_a.intersection(fund_b)\nonly_a = fund_a.difference(fund_b)\nn_total = len(fund_a.union(fund_b))\n",
+       "hints": [
+        "Both: <code>intersection</code>. A but not B: <code>difference</code>. Either: <code>union</code>.",
+        "<code>len(...)</code> counts the items in a set."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "challenge",
+     "title": "Module challenge: value a portfolio",
+     "text": "<p>Choosing the right collection is half the work:</p>\n<ul><li><strong>list</strong>: an ordered series that may change, such as prices over time</li><li><strong>tuple</strong>: a fixed record, such as (symbol, shares)</li><li><strong>dictionary</strong>: looking things up by name, such as price by symbol</li><li><strong>set</strong>: unique items and membership</li></ul>\n<p>Real data usually combines them. This challenge uses a list of tuples and two dictionaries.</p>",
+     "problems": [
+      {
+       "id": "collections.challenge.portfolio",
+       "title": "Position values",
+       "prompt": "<p><code>holdings</code> is a list of <code>(symbol, shares)</code> tuples and <code>prices</code> is a dictionary of prices.</p>\n<p>Build <code>position_values</code>, a dictionary mapping each held symbol to the value of that position (shares \u00d7 price), and <code>total_value</code>, the sum of all the position values.</p>\n<p>Finally create <code>largest</code>, the symbol of the position with the greatest value.</p>",
+       "starter": "",
+       "setup": "holdings = [(\"AAPL\", 10), (\"GOOGL\", 2), (\"MSFT\", 5)]\nprices = {\"AAPL\": 150.0, \"GOOGL\": 2800.0, \"MSFT\": 300.0, \"AMZN\": 3400.0}",
+       "variants": [
+        "holdings = [(\"BHP\", 1000), (\"CBA\", 20)]\nprices = {\"CBA\": 110.0, \"BHP\": 45.0}"
+       ],
+       "check": "want = {s: n * given[\"prices\"][s] for s, n in given[\"holdings\"]}\nexpect_var(\"position_values\", want, dict, reveal=False)\nexpect_var(\"total_value\", sum(want.values()), reveal=False)\nexpect_var(\"largest\", max(want, key=want.get), str, reveal=False)\n",
+       "solution": "position_values = {}\nfor symbol, shares in holdings:\n    position_values[symbol] = shares * prices[symbol]\ntotal_value = sum(position_values.values())\nlargest = None\nbest = 0\nfor symbol, value in position_values.items():\n    if value > best:\n        best = value\n        largest = symbol\n",
+       "hints": [
+        "Start with an empty dictionary: <code>position_values = {}</code>.",
+        "<code>for symbol, shares in holdings:</code> unpacks each tuple as it loops.",
+        "Inside the loop: <code>position_values[symbol] = shares * prices[symbol]</code>.",
+        "For <code>largest</code>, loop over <code>position_values.items()</code> keeping track of the biggest value seen so far."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "functions",
+   "title": "Functions",
+   "source": "6_working_with_functions.ipynb",
+   "intro": "<p>A <strong>function</strong> is a reusable block of code that performs one task. Functions let you write a calculation once, give it a name, and use it wherever you need it. Financial models are built out of them: in this module you will write functions to value a bond and price an option.</p>",
+   "concepts": [
+    {
+     "id": "define",
+     "title": "Defining and calling functions",
+     "text": "<p>You define a function with <code>def</code>, and it does nothing until you <strong>call</strong> it.</p>\n<pre><code>def square(x):\n    return x * x\n\nresult = square(5)\nprint(\"The square of 5 is:\", result)</code></pre>\n<ul><li><code>square</code> is the function's name</li><li><code>x</code> is a <strong>parameter</strong>: a variable that receives whatever value is passed in</li><li>the indented block is the body, which runs each time the function is called</li><li><code>return</code> sends a result back to the caller and ends the function</li></ul>\n<p>When you call <code>square(5)</code>, the <strong>argument</strong> <code>5</code> is assigned to the parameter <code>x</code>, the body runs, and the call is replaced by the returned value, <code>25</code>.</p>\n<p>In this module, <strong>Check</strong> calls your functions with a range of different inputs, so make sure they use their parameters rather than fixed numbers.</p>",
+     "problems": [
+      {
+       "id": "functions.define.return",
+       "title": "A return calculator",
+       "prompt": "<p>Define a function <code>simple_return(start_price, end_price)</code> that returns the return on an investment: the change in price divided by the starting price.</p>\n<p>For example, <code>simple_return(100, 110)</code> should return <code>0.1</code>.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_call(\"simple_return\", (100, 110), 0.1)\nexpect_call(\"simple_return\", (80, 60), -0.25)\nexpect_call(\"simple_return\", (50.0, 50.0), 0.0)\n",
+       "solution": "def simple_return(start_price, end_price):\n    return (end_price - start_price) / start_price\n",
+       "hints": [
+        "Start with <code>def simple_return(start_price, end_price):</code>.",
+        "The body is one line: <code>return (end_price - start_price) / start_price</code>."
+       ]
+      },
+      {
+       "id": "functions.define.fv",
+       "title": "Future value",
+       "prompt": "<p>Define a function <code>future_value(principal, rate, years)</code> that returns the value of <code>principal</code> after it has grown at <code>rate</code> a year for <code>years</code> years, compounded annually.</p>\n<p>Then call your function to find the future value of $1,000 at 5% for 10 years, and store the result in <code>fv</code>.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_call(\"future_value\", (1000, 0.05, 10), 1000 * 1.05 ** 10)\nexpect_call(\"future_value\", (250.0, 0.1, 2), 302.5)\nexpect_call(\"future_value\", (99, 0.2, 0), 99.0)\nexpect_var(\"fv\", 1000 * 1.05 ** 10, reveal=False)\n",
+       "solution": "def future_value(principal, rate, years):\n    return principal * (1 + rate) ** years\n\nfv = future_value(1000, 0.05, 10)\n",
+       "hints": [
+        "Future value = principal \u00d7 (1 + rate) to the power of years.",
+        "After the function, on an unindented line: <code>fv = future_value(1000, 0.05, 10)</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "return",
+     "title": "Return versus print",
+     "text": "<p><code>return</code> and <code>print</code> are easily confused, because at the interactive prompt both seem to \"show the answer\". They are quite different.</p>\n<ul><li><code>print(value)</code> displays the value on the screen. The program cannot use it afterwards.</li><li><code>return value</code> hands the value back to the code that called the function, where it can be stored in a variable or used in a further calculation.</li></ul>\n<pre><code>def square_printed(x):\n    print(x * x)\n\ndef square_returned(x):\n    return x * x\n\na = square_printed(5)     # displays 25, but a is None\nb = square_returned(5)    # displays nothing, and b is 25</code></pre>\n<p>A function with no <code>return</code> gives back <code>None</code>. In a model, functions should almost always <strong>return</strong> their results, leaving the caller to decide what to print.</p>",
+     "problems": [
+      {
+       "id": "functions.return.fix",
+       "title": "Fix the function",
+       "prompt": "<p>This function works out the right number but the rest of the program can't use it, so the last line fails. Run it to see the error, then fix the function so that the program prints the after-fee return <code>0.09</code>.</p>",
+       "starter": "def net_return(gross_return, fee):\n    print(gross_return - fee)\n\nresult = net_return(0.10, 0.01)\nprint(round(result, 4))",
+       "setup": "",
+       "variants": [],
+       "check": "expect_call(\"net_return\", (0.10, 0.01), 0.09)\nexpect_call(\"net_return\", (0.5, 0.2), 0.3)\nexpect_output(\"0.09\")\n",
+       "solution": "def net_return(gross_return, fee):\n    return gross_return - fee\n\nresult = net_return(0.10, 0.01)\nprint(round(result, 4))\n",
+       "hints": [
+        "<code>result</code> is <code>None</code>, because the function prints its answer instead of returning it.",
+        "Change <code>print(...)</code> inside the function to <code>return ...</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bond",
+     "title": "A function that values a bond",
+     "text": "<p>The market-standard bond formula gives the present value of a bond's coupons plus the present value of its face value:</p>\n<pre><code>PV = C * (1 - (1 + r)^-n) / r + F / (1 + r)^n</code></pre>\n<ul><li><code>C</code> is the annual coupon payment</li><li><code>r</code> is the discount rate (yield to maturity)</li><li><code>n</code> is the number of years to maturity</li><li><code>F</code> is the face value</li></ul>\n<p>A function is the natural home for a formula like this: write it once, test it, then value any bond with a single call. Remember that \"to the power of\" is <code>**</code> in Python, and that the exponent can be negative: <code>(1 + r) ** -n</code>.</p>",
+     "problems": [
+      {
+       "id": "functions.bond.value",
+       "title": "Bond valuation",
+       "prompt": "<p>Define a function <code>bond_valuation(C, r, n, F)</code> that returns the present value of a bond using the formula above.</p>\n<p>Then use it to value a bond paying a $50 annual coupon for 10 years with a face value of $1,000 at a yield of 6%, storing the result in <code>bond_value</code>.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "def pv(C, r, n, F):\n    return C * (1 - (1 + r) ** -n) / r + F / (1 + r) ** n\nexpect_call(\"bond_valuation\", (50, 0.05, 10, 1000), 1000.0)\nexpect_call(\"bond_valuation\", (50, 0.06, 10, 1000), pv(50, 0.06, 10, 1000))\nexpect_call(\"bond_valuation\", (0, 0.1, 2, 121), 100.0)\nexpect_var(\"bond_value\", pv(50, 0.06, 10, 1000), reveal=False)\n",
+       "solution": "def bond_valuation(C, r, n, F):\n    PV = C * (1 - (1 + r) ** -n) / r + F / (1 + r) ** n\n    return PV\n\nbond_value = bond_valuation(50, 0.06, 10, 1000)\n",
+       "hints": [
+        "Translate the formula a piece at a time: the coupons are <code>C * (1 - (1 + r) ** -n) / r</code>.",
+        "The face value part is <code>F / (1 + r) ** n</code>.",
+        "A bond whose coupon rate equals its yield is worth its face value, which is a handy test: <code>bond_valuation(50, 0.05, 10, 1000)</code> should be 1000."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "defaults",
+     "title": "Default parameter values",
+     "text": "<p>A parameter can be given a <strong>default value</strong>, used when the caller doesn't supply one:</p>\n<pre><code>def bond_valuation(C, n, F, r=0.05):\n    PV = C * (1 - (1 + r)**-n) / r + F / (1 + r)**n\n    return PV\n\nbond_valuation(50, 10, 1000)          # r is 0.05\nbond_valuation(50, 10, 1000, 0.06)    # r is 0.06</code></pre>\n<p>Parameters with defaults must come <strong>after</strong> those without, which is why <code>r</code> has moved to the end of the list.</p>\n<p>A function can even have defaults for every parameter, so that it can be called with no arguments at all:</p>\n<pre><code>def print_message(message=\"Hello, World!\"):\n    print(message)\n\nprint_message()                                  # Hello, World!\nprint_message(\"Welcome to Financial Markets!\")</code></pre>",
+     "problems": [
+      {
+       "id": "functions.defaults.fv",
+       "title": "A default compounding frequency",
+       "prompt": "<p>Define <code>future_value(principal, rate, years, periods_per_year=1)</code>, which returns the future value when interest is compounded <code>periods_per_year</code> times a year:</p>\n<pre><code>principal \u00d7 (1 + rate / periods_per_year) ^ (periods_per_year \u00d7 years)</code></pre>\n<p>Called with three arguments, it should compound annually.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_call(\"future_value\", (1000, 0.05, 10), 1000 * 1.05 ** 10)\nexpect_call(\"future_value\", (1000, 0.12, 1, 12), 1000 * 1.01 ** 12)\nexpect_call(\"future_value\", (200.0, 0.1, 2, 2), 200 * 1.05 ** 4)\n",
+       "solution": "def future_value(principal, rate, years, periods_per_year=1):\n    return principal * (1 + rate / periods_per_year) ** (periods_per_year * years)\n",
+       "hints": [
+        "The default goes in the <code>def</code> line: <code>periods_per_year=1</code>.",
+        "Body: <code>return principal * (1 + rate / periods_per_year) ** (periods_per_year * years)</code>."
+       ]
+      },
+      {
+       "id": "functions.defaults.greet",
+       "title": "With or without arguments",
+       "prompt": "<p>Define a function <code>market_message(market=\"ASX\", status=\"open\")</code> that <strong>returns</strong> a string in the form <code>The ASX is open.</code></p>\n<p>It should work when called with no arguments, with one, or with two.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_call(\"market_message\", (), \"The ASX is open.\")\nexpect_call(\"market_message\", (\"NYSE\",), \"The NYSE is open.\")\nexpect_call(\"market_message\", (\"LSE\", \"closed\"), \"The LSE is closed.\")\n",
+       "solution": "def market_message(market=\"ASX\", status=\"open\"):\n    return f\"The {market} is {status}.\"\n",
+       "hints": [
+        "Give both parameters defaults in the <code>def</code> line.",
+        "Return an f-string: <code>f\"The {market} is {status}.\"</code>"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "args",
+     "title": "Any number of arguments",
+     "text": "<p>Putting a <code>*</code> before a parameter name lets a function accept any number of arguments. Inside the function they arrive as a tuple, conventionally called <code>args</code>.</p>\n<pre><code>def calculate_sum(*args):\n    return sum(args)\n\ncalculate_sum(10, 20)             # 30\ncalculate_sum(5, 15, 25, 35)      # 80</code></pre>\n<p>You can loop over <code>args</code>, take its <code>len()</code>, or pass it to <code>sum()</code>, <code>min()</code> and <code>max()</code>, just like any other tuple. (There is a matching <code>**kwargs</code> for any number of <em>keyword</em> arguments, which you will see in library code.)</p>",
+     "problems": [
+      {
+       "id": "functions.args.average",
+       "title": "Average of any number of returns",
+       "prompt": "<p>Define <code>average_return(*returns)</code> that accepts any number of returns and gives back their arithmetic mean. For example, <code>average_return(0.1, 0.2)</code> should return <code>0.15</code>.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_call(\"average_return\", (0.1, 0.2), 0.15)\nexpect_call(\"average_return\", (0.05, -0.02, 0.03, 0.10), 0.04)\nexpect_call(\"average_return\", (0.07,), 0.07)\n",
+       "solution": "def average_return(*returns):\n    return sum(returns) / len(returns)\n",
+       "hints": [
+        "The <code>def</code> line is <code>def average_return(*returns):</code>.",
+        "Inside, <code>returns</code> is a tuple: use <code>sum(returns) / len(returns)</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "multiple",
+     "title": "Returning more than one value",
+     "text": "<p>A function can return several values by separating them with commas. They come back as a tuple, which the caller can unpack:</p>\n<pre><code>def min_and_max(values):\n    return min(values), max(values)\n\nlow, high = min_and_max([3, 9, 4])</code></pre>\n<p>Notebook 6 uses this to return both the price and the delta of a call option from the Black-Scholes model:</p>\n<pre><code>C  = S * N(d1) - X * e^(-r * T) * N(d2)\nd1 = (log(S / X) + (r + sigma^2 / 2) * T) / (sigma * sqrt(T))\nd2 = d1 - sigma * sqrt(T)</code></pre>\n<p>where <code>N</code> is the cumulative standard normal distribution and the delta of the call is <code>N(d1)</code>. The pieces you need come from two libraries:</p>\n<pre><code>import math\nfrom scipy.stats import norm\n\nmath.log(x)      # natural logarithm\nmath.sqrt(x)     # square root\nmath.exp(x)      # e to the power of x\nnorm.cdf(x)      # N(x)</code></pre>\n<p><code>scipy</code> is a large library, so the first time you run code that imports it the app takes a little while to download it.</p>",
+     "problems": [
+      {
+       "id": "functions.multiple.range",
+       "title": "Low, high and range",
+       "prompt": "<p>Define <code>price_summary(prices)</code> that takes a list of prices and returns three values, in this order: the lowest price, the highest price, and the difference between them.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_call(\"price_summary\", ([150.75, 153.3, 149.5, 155.0],), (149.5, 155.0, 5.5))\nexpect_call(\"price_summary\", ([10.0, 4.0, 7.0],), (4.0, 10.0, 6.0))\n",
+       "solution": "def price_summary(prices):\n    low = min(prices)\n    high = max(prices)\n    return low, high, high - low\n",
+       "hints": [
+        "<code>min(prices)</code> and <code>max(prices)</code> do the searching for you.",
+        "Return all three, separated by commas."
+       ]
+      },
+      {
+       "id": "functions.multiple.bs",
+       "title": "Black-Scholes call price and delta",
+       "prompt": "<p>Define <code>black_scholes_call(S, X, T, r, sigma)</code> that returns two values: the price of a European call option and its delta, using the formulas above.</p>\n<ul><li><code>S</code> current stock price, <code>X</code> strike price</li><li><code>T</code> time to maturity in years, <code>r</code> risk-free rate, <code>sigma</code> volatility</li></ul>\n<p>Then price a call with <code>S = 100</code>, <code>X = 95</code>, <code>T = 1</code>, <code>r = 0.05</code> and <code>sigma = 0.2</code>, unpacking the results into <code>call_price</code> and <code>delta</code>.</p>",
+       "starter": "import math\nfrom scipy.stats import norm",
+       "setup": "",
+       "variants": [],
+       "check": "from statistics import NormalDist\nN = NormalDist().cdf\ndef bs(S, X, T, r, sigma):\n    d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return S * N(d1) - X * math.exp(-r * T) * N(d2), N(d1)\nfor args in [(100, 95, 1, 0.05, 0.2), (50, 60, 0.5, 0.03, 0.35), (120.0, 100.0, 2, 0.0, 0.25)]:\n    got = call(\"black_scholes_call\", *args)\n    expect(isinstance(got, tuple) and len(got) == 2,\n           \"`black_scholes_call` should return two values: the call price and the delta.\")\n    price, delta = bs(*args)\n    label = \", \".join(str(a) for a in args)\n    expect(approx(float(got[0]), price, 1e-5), f\"The call price for `black_scholes_call({label})` should be about {price:.4f}, but yours is {float(got[0]):.4f}.\")\n    expect(approx(float(got[1]), delta, 1e-5), f\"The delta for `black_scholes_call({label})` should be about {delta:.4f}, but yours is {float(got[1]):.4f}.\")\nprice, delta = bs(100, 95, 1, 0.05, 0.2)\nexpect(approx(float(var(\"call_price\")), price, 1e-5), \"`call_price` doesn't hold the price of the option described.\")\nexpect(approx(float(var(\"delta\")), delta, 1e-5), \"`delta` doesn't hold the delta of the option described.\")\n",
+       "solution": "import math\nfrom scipy.stats import norm\n\ndef black_scholes_call(S, X, T, r, sigma):\n    d1 = (math.log(S / X) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    call_price = S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)\n    delta = norm.cdf(d1)\n    return call_price, delta\n\ncall_price, delta = black_scholes_call(100, 95, 1, 0.05, 0.2)\n",
+       "hints": [
+        "Work out <code>d1</code> first, then <code>d2 = d1 - sigma * math.sqrt(T)</code>.",
+        "<code>d1 = (math.log(S / X) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))</code>",
+        "Price: <code>S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)</code>. Delta: <code>norm.cdf(d1)</code>.",
+        "With the values given, the price is about 13.35 and the delta about 0.73."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "keywords",
+     "title": "Keyword arguments",
+     "text": "<p>So far you have passed arguments by <strong>position</strong>: the first argument goes to the first parameter, and so on. You can instead name each argument as you pass it:</p>\n<pre><code>bond_value = bond_valuation(C=50, n=10, F=1000, r=0.06)</code></pre>\n<p>Keyword arguments make a call much easier to read, as you no longer have to remember what the third number means, and they can be given in any order. You will see them constantly when using libraries such as pandas.</p>",
+     "problems": [
+      {
+       "id": "functions.keywords.call",
+       "title": "Call by name",
+       "prompt": "<p>The function <code>loan_payment</code> is defined for you below. Call it using <strong>keyword arguments</strong> to find the monthly payment on a $500,000 loan at an annual rate of 6% over 30 years. Store the result in <code>payment</code>.</p>",
+       "starter": "",
+       "setup": "def loan_payment(principal, annual_rate, years):\n    monthly_rate = annual_rate / 12\n    n = years * 12\n    return principal * monthly_rate / (1 - (1 + monthly_rate) ** -n)",
+       "variants": [],
+       "check": "import ast\nkw = set()\nfor node in ast.walk(ast.parse(code)):\n    if isinstance(node, ast.Call) and getattr(node.func, \"id\", None) == \"loan_payment\":\n        kw |= {k.arg for k in node.keywords}\nexpect(kw, \"Call `loan_payment` using keyword arguments, such as `years=...`.\")\nexpect({\"principal\", \"annual_rate\", \"years\"} <= kw, \"Name all three arguments in your call: `principal=`, `annual_rate=` and `years=`.\")\n\nexpect_var(\"payment\", given[\"loan_payment\"](500000, 0.06, 30), reveal=False)\n",
+       "solution": "payment = loan_payment(principal=500000, annual_rate=0.06, years=30)\n",
+       "hints": [
+        "Name each argument: <code>loan_payment(principal=..., annual_rate=..., years=...)</code>.",
+        "6% is written <code>0.06</code>."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "builtins",
+     "title": "Useful built-in functions",
+     "text": "<p>Python comes with a set of <strong>built-in functions</strong> that are always available, with no import:</p>\n<pre><code>values = [25, 65, 890, 15]\n\nmax(values)            # 890\nmin(values)            # 15\nsum(values)            # 995\nlen(values)            # 4\nabs(-100)              # 100     absolute value\nround(55.5)            # 56\nround(35.56789, 3)     # 35.568  rounded to 3 decimal places\npow(10, 3)             # 1000    same as 10 ** 3</code></pre>\n<p>Before writing a loop, it is worth asking whether a built-in already does the job.</p>",
+     "problems": [
+      {
+       "id": "functions.builtins.stats",
+       "title": "Summarise a year of returns",
+       "prompt": "<p>Define <code>summarise(returns)</code> that takes a list of monthly returns and returns a <strong>dictionary</strong> with these keys:</p>\n<ul><li><code>\"best\"</code>: the highest return</li><li><code>\"worst\"</code>: the lowest return</li><li><code>\"mean\"</code>: the average return, rounded to 4 decimal places</li><li><code>\"largest_move\"</code>: the biggest return in absolute terms, ignoring its sign (so a list containing <code>-0.08</code> and <code>0.05</code> gives <code>0.08</code>)</li></ul>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "for rets in ([0.02, -0.08, 0.05, 0.01], [0.031, 0.012, 0.0456], [-0.01, -0.02]):\n    want = {\"best\": max(rets), \"worst\": min(rets), \"mean\": round(sum(rets) / len(rets), 4),\n            \"largest_move\": max(abs(r) for r in rets)}\n    got = call(\"summarise\", list(rets))\n    expect(isinstance(got, dict), \"`summarise` should return a dictionary.\")\n    for key in want:\n        expect(key in got, f'The dictionary returned by `summarise` is missing the key `\"{key}\"`.')\n        expect(approx(got[key], want[key]), f'For the returns {rets}, `\"{key}\"` should be {want[key]}, but yours is {got[key]!r}.')\n",
+       "solution": "def summarise(returns):\n    largest = 0\n    for r in returns:\n        if abs(r) > largest:\n            largest = abs(r)\n    return {\n        \"best\": max(returns),\n        \"worst\": min(returns),\n        \"mean\": round(sum(returns) / len(returns), 4),\n        \"largest_move\": largest,\n    }\n",
+       "hints": [
+        "Build the dictionary in the <code>return</code> statement, one key per line.",
+        "The mean is <code>round(sum(returns) / len(returns), 4)</code>.",
+        "For the largest move, loop over the returns keeping the biggest <code>abs(r)</code> seen so far."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "isinstance",
+     "title": "Checking types with isinstance",
+     "text": "<p>Functions sometimes receive values they can't handle. <code>isinstance(value, type)</code> tests whether a value is of a given type, so a function can protect itself:</p>\n<pre><code>def distance_from_zero(arg):\n    if isinstance(arg, (int, float)):\n        return abs(arg)\n    print(\"Not Possible\")\n\ndistance_from_zero(-10)       # 10\ndistance_from_zero(\"cat\")     # prints Not Possible, and returns None</code></pre>\n<p>Giving a tuple of types, as in <code>(int, float)</code>, tests for any of them.</p>\n<p>One function can call another, which is how larger models are assembled from small, tested parts.</p>",
+     "problems": [
+      {
+       "id": "functions.isinstance.safe",
+       "title": "A defensive return function",
+       "prompt": "<p>Define <code>safe_return(start_price, end_price)</code> that returns the simple return <code>(end \u2212 start) / start</code>, but returns <code>None</code> instead of crashing when:</p>\n<ul><li>either argument is not a number (an <code>int</code> or a <code>float</code>), or</li><li>the starting price is zero</li></ul>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_call(\"safe_return\", (100, 110), 0.1)\nexpect_call(\"safe_return\", (80.0, 60), -0.25)\nexpect_call(\"safe_return\", (\"100\", 110), None)\nexpect_call(\"safe_return\", (100, None), None)\nexpect_call(\"safe_return\", (0, 110), None)\n",
+       "solution": "def safe_return(start_price, end_price):\n    if not isinstance(start_price, (int, float)) or not isinstance(end_price, (int, float)):\n        return None\n    if start_price == 0:\n        return None\n    return (end_price - start_price) / start_price\n",
+       "hints": [
+        "Test both arguments with <code>isinstance(x, (int, float))</code>.",
+        "Return <code>None</code> early if either test fails, or if <code>start_price == 0</code>.",
+        "Only then do the division."
+       ]
+      },
+      {
+       "id": "functions.isinstance.challenge",
+       "title": "Module challenge: a portfolio report",
+       "prompt": "<p>Bring it all together. Write two functions.</p>\n<p><code>position_value(shares, price)</code> returns the value of one position.</p>\n<p><code>portfolio_report(holdings, prices, currency=\"AUD\")</code> takes a dictionary of holdings (symbol \u2192 shares) and a dictionary of prices (symbol \u2192 price). It returns <strong>two values</strong>:</p>\n<p>1. the total value of the portfolio, as a number 2. a list of strings, one per holding in the order given, each in the form <code>BHP: 100 shares worth AUD 4,550.00</code></p>\n<p><code>portfolio_report</code> should call <code>position_value</code> to do its arithmetic.</p>",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_call(\"position_value\", (100, 45.5), 4550.0)\nexpect_call(\"position_value\", (3, 2.5), 7.5)\ncases = [({\"BHP\": 100, \"CBA\": 20}, {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0}, ()),\n         ({\"AAPL\": 1500}, {\"AAPL\": 150.754}, (\"USD\",))]\nfor holdings, prices, extra in cases:\n    cur = extra[0] if extra else \"AUD\"\n    total = sum(n * prices[s] for s, n in holdings.items())\n    lines = [f\"{s}: {n} shares worth {cur} {n * prices[s]:,.2f}\" for s, n in holdings.items()]\n    got = call(\"portfolio_report\", dict(holdings), dict(prices), *extra)\n    expect(isinstance(got, tuple) and len(got) == 2, \"`portfolio_report` should return two values: the total and the list of lines.\")\n    expect(isinstance(got[0], (int, float)) and approx(got[0], total), f\"The total for the holdings {holdings} should be {total}, but yours is {got[0]!r}.\")\n    expect(isinstance(got[1], list), \"The second value returned should be a list of strings.\")\n    expect(got[1] == lines, \"The report lines aren't quite right.\\nExpected:\\n\" + \"\\n\".join(lines) + \"\\nYours:\\n\" + \"\\n\".join(str(x) for x in got[1]))\ncalls_helper = False\nimport ast\nfor node in ast.walk(ast.parse(code)):\n    if isinstance(node, ast.FunctionDef) and node.name == \"portfolio_report\":\n        calls_helper = any(isinstance(n, ast.Call) and getattr(n.func, \"id\", None) == \"position_value\" for n in ast.walk(node))\nexpect(calls_helper, \"Have `portfolio_report` call `position_value` to work out each position's value.\")\n",
+       "solution": "def position_value(shares, price):\n    return shares * price\n\ndef portfolio_report(holdings, prices, currency=\"AUD\"):\n    total = 0\n    lines = []\n    for symbol, shares in holdings.items():\n        value = position_value(shares, prices[symbol])\n        total += value\n        lines.append(f\"{symbol}: {shares} shares worth {currency} {value:,.2f}\")\n    return total, lines\n",
+       "hints": [
+        "Write and test <code>position_value</code> first.",
+        "In <code>portfolio_report</code>, start with <code>total = 0</code> and <code>lines = []</code>, then loop over <code>holdings.items()</code>.",
+        "Each line is an f-string: <code>f\"{symbol}: {shares} shares worth {currency} {value:,.2f}\"</code>.",
+        "Finish with <code>return total, lines</code>."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

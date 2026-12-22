@@ -1,1 +1,3 @@
 *.html
+!python_basics_app/index.html
+__pycache__/

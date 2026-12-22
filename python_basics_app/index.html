@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Basics for Financial Modelling</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="menu-toggle" class="icon-button" aria-label="Show or hide the list of lessons">☰</button>
+  <a class="brand" href="#/">Python Basics <span>for Financial Modelling</span></a>
+  <div class="topbar-right">
+    <div class="overall" title="Problems solved">
+      <div class="bar"><div id="overall-bar"></div></div>
+      <span id="overall-text"></span>
+    </div>
+    <span id="py-status" class="pill pill-wait">Loading Python…</span>
+    <a class="top-link" href="#/progress">My progress</a>
+  </div>
+</header>
+<div class="layout">
+  <nav id="sidebar" aria-label="Lessons"></nav>
+  <main id="main" tabindex="-1"><p class="loading">Loading lessons…</p></main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
