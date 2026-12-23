@@ -137,7 +137,7 @@
       {
        "id": "start.libraries.vol",
        "title": "Annualising volatility",
-       "prompt": "<p>A share has a daily volatility of 1.2% (<code>0.012</code>). Print its annualised volatility: the daily figure multiplied by the square root of 252, the number of trading days in a year.</p>",
+       "prompt": "<p>A share has a daily volatility of 1.2% (<code>0.012</code>). Print its annualised volatility: the daily figure multiplied by the square root of 252, the number of trading days in a year. Use <code>math.sqrt</code> for the square root.</p>",
        "hints": [
         "The square root is <code>math.sqrt(...)</code>."
        ],
@@ -157,7 +157,7 @@
    "title": "Running Python",
    "source": "1_what_is_python.ipynb",
    "track": "python",
-   "intro": "<p>Python is an <em>interpreted</em> language: it reads your instructions one at a time and carries them out. Notebook 1 shows two ways of running it, at the interactive prompt and from a <code>.py</code> file. This module is about what happens when your code runs, and what to do when it doesn't.</p>",
+   "intro": "<p>Python is an <em>interpreted</em> language: there is nothing to build first; a program called the Python interpreter reads your instructions one at a time and carries them out. Notebook 1 shows two ways of running it, at the interactive prompt and from a <code>.py</code> file. This module is about what happens when your code runs, and what to do when it doesn't.</p>",
    "concepts": [
     {
      "id": "order",
@@ -220,7 +220,7 @@
     {
      "id": "script",
      "title": "Interactive prompt versus script",
-     "text": "<p>Notebook 1 shows two ways to run Python.</p>\n<p>At the <strong>interactive prompt</strong> (<code>&gt;&gt;&gt;</code>) you type one line and Python immediately shows its value:</p>\n<pre><code>&gt;&gt;&gt; 2 + 3\n5</code></pre>\n<p>In a <strong>script</strong>, a <code>.py</code> file run with <code>python example.py</code>, Python runs all the lines but only shows what you explicitly <code>print()</code>. A line such as <code>2 + 3</code> is calculated and then thrown away.</p>\n<p>The code box in this app behaves like a script. So does most of the code you will write in this course.</p>",
+     "text": "<p>Notebook 1 shows two ways to run Python.</p>\n<p>At the <strong>interactive prompt</strong> (<code>&gt;&gt;&gt;</code>) you type one line and Python immediately shows its value:</p>\n<pre><code>&gt;&gt;&gt; 2 + 3\n5</code></pre>\n<p>In a <strong>script</strong>, a <code>.py</code> file run by typing <code>python example.py</code> in the terminal (which has its own module later), Python runs all the lines but only shows what you explicitly <code>print()</code>. A line such as <code>2 + 3</code> is calculated and then thrown away.</p>\n<p>The code box in this app behaves like a script. So does most of the code you will write in this course.</p>",
      "problems": [
       {
        "id": "running.script.silent",
@@ -241,6 +241,7 @@
        "title": "The example.py script",
        "prompt": "<p><code>print()</code> can show several things at once if you separate them with commas; it puts a space between them.</p>\n<p>Complete this script from notebook 1 so that it prints:</p>\n<pre><code>Hello, World!\nThe sum of 2 and 3 is: 5</code></pre>\n<p>Use the variable <code>result</code> in the second <code>print</code>, not the number 5.</p>",
        "hints": [
+        "Add a second <code>print</code> that shows two things, the text and then <code>result</code>, separated by a comma.",
         "<code>print(\"The sum of 2 and 3 is:\", result)</code> prints the text, a space, then the value."
        ],
        "solution": "print(\"Hello, World!\")\n\nresult = 2 + 3\nprint(\"The sum of 2 and 3 is:\", result)\n",
@@ -284,7 +285,7 @@
       {
        "id": "types.variables.update",
        "title": "Use and update variables",
-       "prompt": "<p>You start with some <code>cash</code> and buy <code>shares</code> shares at <code>price</code> each (these are given below).</p>\n<p>Create a variable <code>cost</code> holding the total cost of the purchase, then update <code>cash</code> so that it holds the cash left over.</p>",
+       "prompt": "<p>You start with some cash and buy a number of shares at a certain price. The three amounts are given below as <code>cash</code>, <code>shares</code> and <code>price</code>.</p>\n<p>Create a variable <code>cost</code> holding the total cost of the purchase, then update <code>cash</code> so that it holds the cash left over.</p>",
        "hints": [
         "<code>cost = shares * price</code>",
         "To update: <code>cash = cash - cost</code>."
@@ -296,14 +297,14 @@
        "variants": [
         "cash = 5000\nshares = 10\nprice = 20"
        ],
-       "check": "expect_var(\"cost\", given[\"shares\"] * given[\"price\"], reveal=False)\nexpect_var(\"cash\", given[\"cash\"] - given[\"shares\"] * given[\"price\"], reveal=False)\n"
+       "check": "expect_var(\"cost\", given[\"shares\"] * given[\"price\"])\nexpect_var(\"cash\", given[\"cash\"] - given[\"shares\"] * given[\"price\"])\n"
       }
      ]
     },
     {
      "id": "numbers",
      "title": "Integers and floats",
-     "text": "<p>Python has two main types of number.</p>\n<ul><li>An <strong>integer</strong> (<code>int</code>) is a whole number: <code>1500</code>, <code>-3</code>, <code>0</code>. Use it for things you count, such as a number of shares.</li><li>A <strong>float</strong> is a number with a decimal point: <code>123.45</code>, <code>0.05</code>. Use it for prices, rates and returns.</li></ul>\n<pre><code>shares_traded = 1500      # int\nstock_price = 123.45      # float</code></pre>\n<p><code>type()</code> tells you what type a value is:</p>\n<pre><code>print(type(shares_traded))    # &lt;class 'int'&gt;\nprint(type(stock_price))      # &lt;class 'float'&gt;</code></pre>\n<p>Dividing with <code>/</code> always gives a float, even when the answer is whole: <code>10 / 2</code> is <code>5.0</code>. You can convert between types with <code>int()</code> and <code>float()</code>; <code>int(7.9)</code> is <code>7</code> (it chops, it does not round).</p>\n<p>Don't put commas or dollar signs in numbers: write <code>1500000</code>, or <code>1_500_000</code> if you want it readable.</p>",
+     "text": "<p>Python has two main types of number.</p>\n<ul><li>An <strong>integer</strong> (<code>int</code>) is a whole number: <code>1500</code>, <code>-3</code>, <code>0</code>. Use it for things you count, such as a number of shares.</li><li>A <strong>float</strong> is a number with a decimal point: <code>123.45</code>, <code>0.05</code>. Use it for prices, rates and returns.</li></ul>\n<pre><code>shares_traded = 1500      # int\nstock_price = 123.45      # float</code></pre>\n<p><code>type()</code> tells you what type a value is:</p>\n<pre><code>print(type(shares_traded))    # &lt;class 'int'&gt;\nprint(type(stock_price))      # &lt;class 'float'&gt;</code></pre>\n<p>Dividing with <code>/</code> always gives a float, even when the answer is whole: <code>10 / 2</code> is <code>5.0</code>. You can convert between types with <code>int()</code> and <code>float()</code>; <code>int(7.9)</code> is <code>7</code> (it chops, it does not round).</p>\n<p>Floats are stored in binary, so some decimal results come out a hair off: <code>0.1 + 0.2</code> prints <code>0.30000000000000004</code>. That is normal, not a mistake in your code. Every language has it, and Excel just hides it. Round when you display a number, with <code>round(x, 2)</code>, or with the formatting you'll meet in the strings module.</p>\n<p>Don't put commas or dollar signs in numbers: write <code>1500000</code>, or <code>1_500_000</code> if you want it readable.</p>",
      "problems": [
       {
        "id": "types.numbers.both",
@@ -335,7 +336,7 @@
         "budget = 500\nprice = 60.0",
         "budget = 1000\nprice = 250.0"
        ],
-       "check": "n = int(given[\"budget\"] / given[\"price\"])\nexpect_var(\"max_shares\", n, int, reveal=False)\nexpect_var(\"leftover\", given[\"budget\"] - n * given[\"price\"], reveal=False)\n"
+       "check": "n = int(given[\"budget\"] / given[\"price\"])\nexpect_var(\"max_shares\", n, int)\nexpect_var(\"leftover\", given[\"budget\"] - n * given[\"price\"])\n"
       }
      ]
     },
@@ -372,7 +373,7 @@
        "variants": [
         "price_text = \"20.5\""
        ],
-       "check": "p = float(given[\"price_text\"])\nexpect_var(\"price\", p, float, reveal=False)\nexpect_var(\"doubled\", 2 * p, float, reveal=False)\n"
+       "check": "p = float(given[\"price_text\"])\nexpect_var(\"price\", p, float)\nexpect_var(\"doubled\", 2 * p, float)\n"
       }
      ]
     },
@@ -462,7 +463,7 @@
        "variants": [
         "trades = [\"BHP\", \"BHP\", \"CBA\", \"RIO\", \"WES\", \"CBA\", \"NAB\"]"
        ],
-       "check": "expect_var(\"symbols_traded\", set(given[\"trades\"]), set, reveal=False)\nexpect_var(\"n_symbols\", len(set(given[\"trades\"])), int, reveal=False)\n"
+       "check": "expect_var(\"symbols_traded\", set(given[\"trades\"]), set)\nexpect_var(\"n_symbols\", len(set(given[\"trades\"])), int)\n"
       }
      ]
     },
@@ -487,7 +488,7 @@
         "buy_price = 50.0\nsell_price = 50.0",
         "buy_price = 50.0\nsell_price = 40.0"
        ],
-       "check": "expect_var(\"is_profitable\", given[\"sell_price\"] > given[\"buy_price\"], bool, reveal=False)\nexpect_var(\"broke_even\", given[\"sell_price\"] == given[\"buy_price\"], bool, reveal=False)\n"
+       "check": "expect_var(\"is_profitable\", given[\"sell_price\"] > given[\"buy_price\"], bool)\nexpect_var(\"broke_even\", given[\"sell_price\"] == given[\"buy_price\"], bool)\n"
       }
      ]
     },
@@ -499,7 +500,7 @@
       {
        "id": "types.challenge.trade",
        "title": "One trade, six types",
-       "prompt": "<p>Record a trade using the right type for each piece of information:</p>\n<ul><li><code>symbol</code>: the text <code>CBA</code></li><li><code>quantity</code>: 250, as an integer</li><li><code>price</code>: 110.4, as a float</li><li><code>is_buy</code>: a boolean, true</li><li><code>fills</code>: a list of the three fill quantities 100, 100 and 50</li><li><code>trade</code>: a dictionary with the keys <code>\"symbol\"</code>, <code>\"quantity\"</code> and <code>\"price\"</code>, whose values are the three variables above</li><li><code>value</code>: the quantity multiplied by the price</li></ul>\n<p>Finally, print <code>value</code>.</p>",
+       "prompt": "<p>Record a trade using the right type for each piece of information:</p>\n<ul><li><code>symbol</code>: the text <code>CBA</code></li><li><code>quantity</code>: 250, as an integer</li><li><code>price</code>: 110.4, as a float</li><li><code>is_buy</code>: a boolean, <code>True</code></li><li><code>fills</code>: a list of the three fill quantities, 100, 100 and 50 (a large order is often <em>filled</em>, that is executed, in several parcels)</li><li><code>trade</code>: a dictionary with the keys <code>\"symbol\"</code>, <code>\"quantity\"</code> and <code>\"price\"</code>, whose values are the three variables above</li><li><code>value</code>: the quantity multiplied by the price</li></ul>\n<p>Finally, print <code>value</code>.</p>",
        "hints": [
         "Work through the list one line at a time, pressing Check to see which variable to fix next.",
         "The dictionary can use the variables as its values: <code>{\"symbol\": symbol, ...}</code>."
@@ -525,7 +526,7 @@
     {
      "id": "if",
      "title": "If statements",
-     "text": "<p>An <code>if</code> statement runs a block of code only when a condition is true. <code>else</code> gives the alternative.</p>\n<pre><code>stock_price = 150.75\nthreshold = 100.00\n\nif stock_price &gt; threshold:\n    print(\"The stock price is above the threshold.\")\nelse:\n    print(\"The stock price is below the threshold.\")</code></pre>\n<p>Two details matter a great deal:</p>\n<ul><li>the <code>if</code> and <code>else</code> lines end with a <strong>colon</strong></li><li>the lines that belong to them are <strong>indented</strong> by four spaces. Indentation is how Python knows which lines are inside the block.</li></ul>\n<p>The <code>else</code> part is optional.</p>",
+     "text": "<p>An <code>if</code> statement runs a block of code only when a condition is true. <code>else</code> gives the alternative.</p>\n<pre><code>stock_price = 150.75\nthreshold = 100.00\n\nif stock_price &gt; threshold:\n    print(\"The stock price is above the threshold.\")\nelse:\n    print(\"The stock price is below the threshold.\")</code></pre>\n<p>Two details matter a great deal:</p>\n<ul><li>the <code>if</code> and <code>else</code> lines end with a <strong>colon</strong></li><li>the lines that belong to them are <strong>indented</strong> by four spaces. Indentation is how Python knows which lines are inside the block.</li></ul>\n<p>The editor indents for you after a colon. To leave the block, press Backspace once at the start of a new line to get back to the margin, and carry on typing there.</p>\n<p>The <code>else</code> part is optional. When there are more than two cases, <code>elif</code> (\"else if\") adds further conditions in between:</p>\n<pre><code>if change &gt; 0:\n    print(\"up\")\nelif change &lt; 0:\n    print(\"down\")\nelse:\n    print(\"unchanged\")</code></pre>",
      "problems": [
       {
        "id": "control.if.threshold",
@@ -542,7 +543,7 @@
        "variants": [
         "stock_price = 80.0\nthreshold = 100.0"
        ],
-       "check": "expect_uses(\"If\", \"Use an `if` statement.\")\nexpect_output(\"Above\" if given[\"stock_price\"] > given[\"threshold\"] else \"Below\", reveal=False)\n"
+       "check": "expect_uses(\"If\", \"Use an `if` statement.\")\nexpect_output(\"Above\" if given[\"stock_price\"] > given[\"threshold\"] else \"Below\")\n"
       },
       {
        "id": "control.if.signal",
@@ -559,7 +560,7 @@
         "current_price = 55.0\ntarget_price = 50.0",
         "current_price = 50.0\ntarget_price = 50.0"
        ],
-       "check": "expect_var(\"signal\", \"BUY\" if given[\"current_price\"] < given[\"target_price\"] else \"HOLD\", str, reveal=False)\n"
+       "check": "expect_var(\"signal\", \"BUY\" if given[\"current_price\"] < given[\"target_price\"] else \"HOLD\", str)\n"
       }
      ]
     },
@@ -582,7 +583,7 @@
        "variants": [
         "prices = [10.0, 20.5]"
        ],
-       "check": "expect_uses(\"For\", \"Use a `for` loop.\")\nexpect_output(\"\\n\".join(str(p) for p in given[\"prices\"]), reveal=False)\n"
+       "check": "expect_uses(\"For\", \"Use a `for` loop.\")\nexpect_output(\"\\n\".join(str(p) for p in given[\"prices\"]))\n"
       },
       {
        "id": "control.for-list.sum",
@@ -599,7 +600,7 @@
        "variants": [
         "dividends = [1.5, 2.5, 3.0]"
        ],
-       "check": "expect_uses(\"For\", \"Use a `for` loop to add up the dividends.\")\nexpect(not calls(\"sum\"), \"Practise the loop here rather than using `sum()`.\")\nexpect_var(\"total\", sum(given[\"dividends\"]), reveal=False)\n"
+       "check": "expect_uses(\"For\", \"Use a `for` loop to add up the dividends.\")\nexpect(not calls(\"sum\"), \"Practise the loop here rather than using `sum()`.\")\nexpect_var(\"total\", sum(given[\"dividends\"]))\n"
       }
      ]
     },
@@ -623,7 +624,7 @@
        "variants": [
         "stock_prices = {\"BHP\": 45.5, \"CBA\": 110.25}"
        ],
-       "check": "expect_uses(\"For\", \"Use a `for` loop.\")\nexpect_output(\"\\n\".join(f\"{s} {p}\" for s, p in given[\"stock_prices\"].items()), reveal=False)\n"
+       "check": "expect_uses(\"For\", \"Use a `for` loop.\")\nexpect_output(\"\\n\".join(f\"{s} {p}\" for s, p in given[\"stock_prices\"].items()))\n"
       },
       {
        "id": "control.for-dict.value",
@@ -640,7 +641,7 @@
        "variants": [
         "holdings = {\"BHP\": 100, \"CBA\": 20}\nprices = {\"CBA\": 110.0, \"BHP\": 45.0, \"WES\": 60.0}"
        ],
-       "check": "expect_var(\"portfolio_value\", sum(n * given[\"prices\"][s] for s, n in given[\"holdings\"].items()), reveal=False)\n"
+       "check": "expect_var(\"portfolio_value\", sum(n * given[\"prices\"][s] for s, n in given[\"holdings\"].items()))\n"
       }
      ]
     },
@@ -652,7 +653,7 @@
       {
        "id": "control.range.compound",
        "title": "Year by year",
-       "prompt": "<p>An account starts with <code>balance</code> and earns <code>rate</code> interest each year. Use a <code>for</code> loop with <code>range()</code> to print the balance at the end of each of the first <code>years</code> years, one per line.</p>\n<p>With the values shown, the first two lines of output are <code>1050.0</code> and <code>1102.5</code>.</p>",
+       "prompt": "<p>An account starts with <code>balance</code> and earns <code>rate</code> interest each year. Use a <code>for</code> loop with <code>range()</code> to print the balance at the end of each year, one per line, for the number of years given as <code>years</code>.</p>\n<p>With the values shown, the first two lines of output are <code>1050.0</code> and <code>1102.5</code>.</p>",
        "hints": [
         "<code>for year in range(years):</code> runs the block <code>years</code> times.",
         "Inside the loop, update the balance and then print it."
@@ -690,7 +691,7 @@
         "principal = 500.0\nrate = 0.2",
         "principal = 80.0\nrate = 1.0"
        ],
-       "check": "expect_uses(\"While\", \"Use a `while` loop.\")\nb, n = given[\"principal\"], 0\nwhile b < 2 * given[\"principal\"]:\n    b *= 1 + given[\"rate\"]\n    n += 1\nexpect_var(\"years\", n, int, reveal=False)\n"
+       "check": "expect_uses(\"While\", \"Use a `while` loop.\")\nb, n = given[\"principal\"], 0\nwhile b < 2 * given[\"principal\"]:\n    b *= 1 + given[\"rate\"]\n    n += 1\nexpect_var(\"years\", n, int)\n"
       },
       {
        "id": "control.while.drawdown",
@@ -708,7 +709,7 @@
         "savings = 1000.0\nrate = 0.0\nwithdrawal = 300.0",
         "savings = 50.0\nrate = 0.1\nwithdrawal = 100.0"
        ],
-       "check": "expect_uses(\"While\", \"Use a `while` loop.\")\ns, n = given[\"savings\"] * (1 + given[\"rate\"]), 0\nwhile s >= given[\"withdrawal\"]:\n    s = (s - given[\"withdrawal\"]) * (1 + given[\"rate\"])\n    n += 1\nexpect_var(\"n_withdrawals\", n, int, reveal=False)\n"
+       "check": "expect_uses(\"While\", \"Use a `while` loop.\")\ns, n = given[\"savings\"] * (1 + given[\"rate\"]), 0\nwhile s >= given[\"withdrawal\"]:\n    s = (s - given[\"withdrawal\"]) * (1 + given[\"rate\"])\n    n += 1\nexpect_var(\"n_withdrawals\", n, int)\n"
       }
      ]
     },
@@ -733,7 +734,7 @@
         "trade_sizes = [5, 6, 7]\nlimit = 1",
         "trade_sizes = [5, 6, 7]\nlimit = 7"
        ],
-       "check": "expect_var(\"n_large\", sum(1 for s in given[\"trade_sizes\"] if s > given[\"limit\"]), int, reveal=False)\n"
+       "check": "expect_var(\"n_large\", sum(1 for s in given[\"trade_sizes\"] if s > given[\"limit\"]), int)\n"
       },
       {
        "id": "control.nested.challenge",
@@ -752,7 +753,7 @@
         "prices = [10.0, 9.0, 8.0, 8.0]",
         "prices = [5.0, 6.0]"
        ],
-       "check": "p = given[\"prices\"]\nexpect_var(\"up_days\", sum(1 for i in range(1, len(p)) if p[i] > p[i - 1]), int, reveal=False)\nexpect_var(\"down_days\", sum(1 for i in range(1, len(p)) if p[i] < p[i - 1]), int, reveal=False)\n"
+       "check": "p = given[\"prices\"]\nexpect_var(\"up_days\", sum(1 for i in range(1, len(p)) if p[i] > p[i - 1]), int)\nexpect_var(\"down_days\", sum(1 for i in range(1, len(p)) if p[i] < p[i - 1]), int)\n"
       }
      ]
     }
@@ -763,7 +764,7 @@
    "title": "Working with strings",
    "source": "4_string_operations.ipynb",
    "track": "python",
-   "intro": "<p>Financial data is full of text: tickers, company names, dates, headlines, lines of a CSV file. This module covers building strings, searching them, taking them apart and cleaning them up.</p>",
+   "intro": "<p>Financial data is full of text: tickers, company names, dates, headlines, lines of a CSV file (a plain-text spreadsheet: one row per line, with commas between the values). This module covers building strings, searching them, taking them apart and cleaning them up.</p>",
    "concepts": [
     {
      "id": "concat",
@@ -784,7 +785,7 @@
        "variants": [
         "company_name = \"BHP Group\"\nstock_symbol = \"BHP\""
        ],
-       "check": "expect_var(\"full_name\", given[\"company_name\"] + \" (\" + given[\"stock_symbol\"] + \")\", str, reveal=False)\n"
+       "check": "expect_var(\"full_name\", given[\"company_name\"] + \" (\" + given[\"stock_symbol\"] + \")\", str)\n"
       },
       {
        "id": "strings.concat.number",
@@ -801,14 +802,14 @@
        "variants": [
         "stock_symbol = \"CBA\"\nshares = 15"
        ],
-       "check": "expect_var(\"label\", given[\"stock_symbol\"] + \" x \" + str(given[\"shares\"]), str, reveal=False)\n"
+       "check": "expect_var(\"label\", given[\"stock_symbol\"] + \" x \" + str(given[\"shares\"]), str)\n"
       }
      ]
     },
     {
      "id": "fstrings",
      "title": "Formatting with f-strings",
-     "text": "<p>An <strong>f-string</strong> is the easiest way to build a string from variables. Put an <code>f</code> before the opening quote, and write variables (or any calculation) inside curly brackets:</p>\n<pre><code>company_name = \"Apple Inc.\"\nstock_price = 150.75\n\nmessage = f\"The price of {company_name} is ${stock_price}\"</code></pre>\n<p>After a colon inside the brackets you can say how a number should be formatted:</p>\n<ul><li><code>{x:.2f}</code> two decimal places: <code>150.75</code></li><li><code>{x:,.2f}</code> two decimal places with thousands separators: <code>1,234,567.50</code></li><li><code>{x:.1%}</code> as a percentage with one decimal place: <code>0.0525</code> becomes <code>5.2%</code></li></ul>\n<pre><code>print(f\"Value: ${1234567.5:,.2f}\")     # Value: $1,234,567.50</code></pre>\n<p>You will use f-strings constantly to present results.</p>",
+     "text": "<p>An <strong>f-string</strong> is the easiest way to build a string from variables. Put an <code>f</code> before the opening quote, and write variables (or any calculation) inside curly brackets:</p>\n<pre><code>company_name = \"Apple Inc.\"\nstock_price = 150.75\n\nmessage = f\"The price of {company_name} is ${stock_price}\"</code></pre>\n<p>After a colon inside the brackets you can say how a number should be formatted:</p>\n<ul><li><code>{x:.2f}</code> two decimal places: <code>150.75</code></li><li><code>{x:,.2f}</code> two decimal places with thousands separators: <code>1,234,567.50</code></li><li><code>{x:.1%}</code> as a percentage with one decimal place: <code>0.0532</code> becomes <code>5.3%</code></li></ul>\n<pre><code>print(f\"Value: ${1234567.5:,.2f}\")     # Value: $1,234,567.50</code></pre>\n<p>You will use f-strings constantly to present results.</p>",
      "problems": [
       {
        "id": "strings.fstrings.message",
@@ -825,7 +826,7 @@
        "variants": [
         "stock_symbol = \"RIO\"\nclose_price = 121.456"
        ],
-       "check": "expect_var(\"message\", f\"{given['stock_symbol']} closed at ${given['close_price']:.2f}\", str, reveal=False)\n"
+       "check": "expect_var(\"message\", f\"{given['stock_symbol']} closed at ${given['close_price']:.2f}\", str)\n"
       },
       {
        "id": "strings.fstrings.report",
@@ -842,7 +843,7 @@
        "variants": [
         "portfolio_value = 98765.432\nportfolio_return = -0.125"
        ],
-       "check": "expect_output(f\"Portfolio: ${given['portfolio_value']:,.2f} (return {given['portfolio_return']:.1%})\", reveal=False)\n"
+       "check": "expect_output(f\"Portfolio: ${given['portfolio_value']:,.2f} (return {given['portfolio_return']:.1%})\")\n"
       }
      ]
     },
@@ -865,7 +866,7 @@
        "variants": [
         "watchlist = \"BHP, RIO\""
        ],
-       "check": "want = given[\"watchlist\"].split(\", \")\nexpect_var(\"symbol_list\", want, list, reveal=False)\nexpect_var(\"n_symbols\", len(want), int, reveal=False)\n"
+       "check": "want = given[\"watchlist\"].split(\", \")\nexpect_var(\"symbol_list\", want, list)\nexpect_var(\"n_symbols\", len(want), int)\n"
       },
       {
        "id": "strings.split.csv",
@@ -882,7 +883,7 @@
        "variants": [
         "line = \"WES,62.5,1000\""
        ],
-       "check": "s, p, q = given[\"line\"].split(\",\")\nexpect_var(\"symbol\", s, str, reveal=False)\nexpect_var(\"price\", float(p), float, reveal=False)\nexpect_var(\"quantity\", int(q), int, reveal=False)\nexpect_var(\"trade_value\", float(p) * int(q), reveal=False)\n"
+       "check": "s, p, q = given[\"line\"].split(\",\")\nexpect_var(\"symbol\", s, str)\nexpect_var(\"price\", float(p), float)\nexpect_var(\"quantity\", int(q), int)\nexpect_var(\"trade_value\", float(p) * int(q))\n"
       }
      ]
     },
@@ -907,7 +908,7 @@
         "headline = \"Banks fall as rates hold\"\nkeyword = \"Apple\"",
         "headline = \"Rio Tinto lifts dividend\"\nkeyword = \"Rio\""
        ],
-       "check": "expect_var(\"mentioned\", given[\"keyword\"] in given[\"headline\"], bool, reveal=False)\nexpect_var(\"position\", given[\"headline\"].find(given[\"keyword\"]), int, reveal=False)\n"
+       "check": "expect_var(\"mentioned\", given[\"keyword\"] in given[\"headline\"], bool)\nexpect_var(\"position\", given[\"headline\"].find(given[\"keyword\"]), int)\n"
       }
      ]
     },
@@ -934,7 +935,7 @@
         "rating = \"sell\"",
         "rating = \"outperform\""
        ],
-       "check": "table = {\"buy\": \"Increase position\", \"strong buy\": \"Increase position\", \"hold\": \"No change\", \"sell\": \"Reduce position\"}\nexpect_var(\"action\", table.get(given[\"rating\"], \"Review manually\"), str, reveal=False)\n"
+       "check": "table = {\"buy\": \"Increase position\", \"strong buy\": \"Increase position\", \"hold\": \"No change\", \"sell\": \"Reduce position\"}\nexpect_var(\"action\", table.get(given[\"rating\"], \"Review manually\"), str)\n"
       },
       {
        "id": "strings.elif.direction",
@@ -951,7 +952,7 @@
         "yesterday = 50.0\ntoday = 49.0",
         "yesterday = 7.0\ntoday = 7.0"
        ],
-       "check": "t, y = given[\"today\"], given[\"yesterday\"]\nexpect_output(\"up\" if t > y else \"down\" if t < y else \"unchanged\", reveal=False)\n"
+       "check": "t, y = given[\"today\"], given[\"yesterday\"]\nexpect_output(\"up\" if t > y else \"down\" if t < y else \"unchanged\")\n"
       }
      ]
     },
@@ -975,7 +976,7 @@
        "variants": [
         "raw_ticker = \"Msft   \""
        ],
-       "check": "expect_var(\"ticker\", given[\"raw_ticker\"].strip().upper(), str, reveal=False)\n"
+       "check": "expect_var(\"ticker\", given[\"raw_ticker\"].strip().upper(), str)\n"
       },
       {
        "id": "strings.methods.asx",
@@ -992,7 +993,7 @@
        "variants": [
         "tickers = [\"RIO.AX\", \"AXON\", \"TSLA\"]"
        ],
-       "check": "want = [t[:-3] for t in given[\"tickers\"] if t.endswith(\".AX\")]\nexpect_output(\"\\n\".join(want), reveal=False)\nexpect_var(\"n_asx\", len(want), int, reveal=False)\n"
+       "check": "want = [t[:-3] for t in given[\"tickers\"] if t.endswith(\".AX\")]\nexpect_output(\"\\n\".join(want))\nexpect_var(\"n_asx\", len(want), int)\n"
       }
      ]
     },
@@ -1015,7 +1016,7 @@
        "variants": [
         "company_name = \"Qantas Airways\""
        ],
-       "check": "c = given[\"company_name\"]\nexpect_var(\"first_letter\", c[0], str, reveal=False)\nexpect_var(\"last_letter\", c[-1], str, reveal=False)\nexpect_var(\"name_length\", len(c), int, reveal=False)\n"
+       "check": "c = given[\"company_name\"]\nexpect_var(\"first_letter\", c[0], str)\nexpect_var(\"last_letter\", c[-1], str)\nexpect_var(\"name_length\", len(c), int)\n"
       },
       {
        "id": "strings.index.date",
@@ -1033,7 +1034,7 @@
        "variants": [
         "trade_date = \"1999-12-01\""
        ],
-       "check": "y, m, d = (int(x) for x in given[\"trade_date\"].split(\"-\"))\nexpect_var(\"year\", y, int, reveal=False)\nexpect_var(\"month\", m, int, reveal=False)\nexpect_var(\"day\", d, int, reveal=False)\n"
+       "check": "expect(not calls(\"split\"), \"`split` would work, but this problem is practising slicing: use `trade_date[:4]` and so on.\")\ny, m, d = (int(x) for x in given[\"trade_date\"].split(\"-\"))\nexpect_var(\"year\", y, int)\nexpect_var(\"month\", m, int)\nexpect_var(\"day\", d, int)\n"
       }
      ]
     },
@@ -1057,7 +1058,7 @@
        "variants": [
         "code_text = \"US-0378331005\""
        ],
-       "check": "c = given[\"code_text\"]\nexpect_var(\"n_digits\", sum(ch.isdigit() for ch in c), int, reveal=False)\nexpect_var(\"n_letters\", sum(ch.isalpha() for ch in c), int, reveal=False)\n"
+       "check": "c = given[\"code_text\"]\nexpect_var(\"n_digits\", sum(ch.isdigit() for ch in c), int)\nexpect_var(\"n_letters\", sum(ch.isalpha() for ch in c), int)\n"
       },
       {
        "id": "strings.chars.challenge",
@@ -1075,7 +1076,7 @@
        "variants": [
         "row = \"Commonwealth Bank|  Cba|110.256\""
        ],
-       "check": "n, t, p = given[\"row\"].split(\"|\")\nexpect_var(\"summary\", f\"{n.strip()} ({t.strip().upper()}): ${float(p):.2f}\", str, reveal=False)\n"
+       "check": "n, t, p = given[\"row\"].split(\"|\")\nexpect_var(\"summary\", f\"{n.strip()} ({t.strip().upper()}): ${float(p):.2f}\", str)\n"
       }
      ]
     }
@@ -1108,7 +1109,7 @@
        "variants": [
         "prices = [10.0, 11.0, 0.0, 12.0]"
        ],
-       "check": "want = list(given[\"prices\"])\nwant[2] = 149.5\nexpect_var(\"prices\", want, list, reveal=False)\nexpect_var(\"first_price\", want[0], reveal=False)\nexpect_var(\"last_price\", want[-1], reveal=False)\n"
+       "check": "want = list(given[\"prices\"])\nwant[2] = 149.5\nexpect_var(\"prices\", want, list)\nexpect_var(\"first_price\", want[0])\nexpect_var(\"last_price\", want[-1])\n"
       },
       {
        "id": "collections.list-access.recent",
@@ -1125,7 +1126,7 @@
        "variants": [
         "prices = [1.0, 2.0, 4.0, 5.0, 8.0, 10.0]"
        ],
-       "check": "w = given[\"prices\"][-3:]\nexpect_var(\"last_three\", w, list, reveal=False)\nexpect_var(\"period_return\", (w[-1] - w[0]) / w[0], reveal=False)\n"
+       "check": "w = given[\"prices\"][-3:]\nexpect_var(\"last_three\", w, list)\nexpect_var(\"period_return\", (w[-1] - w[0]) / w[0])\n"
       }
      ]
     },
@@ -1149,7 +1150,7 @@
        "variants": [
         "watchlist = [\"MSFT\", \"TSLA\"]"
        ],
-       "check": "want = [s for s in given[\"watchlist\"] if s != \"MSFT\"] + [\"NVDA\"]\nexpect_var(\"watchlist\", want, list, reveal=False)\n"
+       "check": "want = [s for s in given[\"watchlist\"] if s != \"MSFT\"] + [\"NVDA\"]\nexpect_var(\"watchlist\", want, list)\n"
       },
       {
        "id": "collections.list-change.returns",
@@ -1167,19 +1168,19 @@
        "variants": [
         "prices = [50.0, 55.0, 44.0]"
        ],
-       "check": "p = given[\"prices\"]\nwant = [(p[i] - p[i - 1]) / p[i - 1] for i in range(1, len(p))]\nexpect_var(\"returns\", want, list, reveal=False)\nexpect_var(\"average_return\", sum(want) / len(want), reveal=False)\n"
+       "check": "p = given[\"prices\"]\nwant = [(p[i] - p[i - 1]) / p[i - 1] for i in range(1, len(p))]\nexpect_var(\"returns\", want, list)\nexpect_var(\"average_return\", sum(want) / len(want))\n"
       }
      ]
     },
     {
      "id": "tuples",
      "title": "Working with tuples",
-     "text": "<p>Tuples are ordered and <strong>immutable</strong>. You read them like lists, but you cannot change them.</p>\n<pre><code>stock_info = (\"AAPL\", \"Apple Inc.\", 150.75)\n\nprint(stock_info[0])        # AAPL\nstock_info[2] = 151.00      # TypeError: tuples cannot be changed</code></pre>\n<p>That is the point of a tuple: a record that should stay as it is. To \"change\" one you build a new tuple.</p>\n<p>A tuple can be <strong>unpacked</strong> into separate variables in one line:</p>\n<pre><code>symbol, name, price = stock_info</code></pre>\n<p>The number of names on the left must match the number of items in the tuple.</p>",
+     "text": "<p>Tuples are ordered and <strong>immutable</strong>. You read them like lists, but you cannot change them.</p>\n<pre><code>stock_info = (\"AAPL\", \"Apple Inc.\", 150.75)\n\nprint(stock_info[0])        # AAPL\nstock_info[2] = 151.00      # TypeError: tuples cannot be changed</code></pre>\n<p>That is the point of a tuple: a record that should stay as it is. To \"change\" one you build a new tuple.</p>\n<p>A tuple can be <strong>unpacked</strong> into separate variables in one line:</p>\n<pre><code>symbol, name, price = stock_info</code></pre>\n<p>The number of names on the left must match the number of items in the tuple.</p>\n<p>A list of tuples is a common way to hold records, and a <code>for</code> loop can unpack each one as it goes:</p>\n<pre><code>holdings = [(\"AAPL\", 10), (\"MSFT\", 5)]\n\nfor symbol, shares in holdings:\n    print(symbol, shares)</code></pre>",
      "problems": [
       {
        "id": "collections.tuples.unpack",
        "title": "Unpack a quote",
-       "prompt": "<p><code>quote</code> holds a symbol, a bid price and an ask price. Unpack it into <code>symbol</code>, <code>bid</code> and <code>ask</code>, then create <code>spread</code> (ask minus bid) and <code>mid</code>, the midpoint of the two prices.</p>",
+       "prompt": "<p><code>quote</code> holds a symbol, a bid price (what buyers are offering) and an ask price (what sellers are asking). Unpack it into <code>symbol</code>, <code>bid</code> and <code>ask</code>, then create <code>spread</code> (ask minus bid) and <code>mid</code>, the midpoint of the two prices.</p>",
        "hints": [
         "<code>symbol, bid, ask = quote</code> unpacks all three at once.",
         "The midpoint is the average: <code>(bid + ask) / 2</code>."
@@ -1191,7 +1192,7 @@
        "variants": [
         "quote = (\"CBA\", 110.0, 110.5)"
        ],
-       "check": "s, b, a = given[\"quote\"]\nexpect_var(\"symbol\", s, str, reveal=False)\nexpect_var(\"bid\", b, reveal=False)\nexpect_var(\"ask\", a, reveal=False)\nexpect_var(\"spread\", a - b, reveal=False)\nexpect_var(\"mid\", (a + b) / 2, reveal=False)\n"
+       "check": "s, b, a = given[\"quote\"]\nexpect_var(\"symbol\", s, str)\nexpect_var(\"bid\", b)\nexpect_var(\"ask\", a)\nexpect_var(\"spread\", a - b)\nexpect_var(\"mid\", (a + b) / 2)\n"
       },
       {
        "id": "collections.tuples.immutable",
@@ -1208,14 +1209,14 @@
        "variants": [
         "stock_info = (\"WES\", \"Wesfarmers\", 62.0)"
        ],
-       "check": "g = given[\"stock_info\"]\nexpect(ns.get(\"stock_info\") == g, \"Leave `stock_info` as it was.\")\nexpect_var(\"updated_info\", (g[0], g[1], 151.0), tuple, reveal=False)\n"
+       "check": "g = given[\"stock_info\"]\nexpect(ns.get(\"stock_info\") == g, \"Leave `stock_info` as it was.\")\nexpect_var(\"updated_info\", (g[0], g[1], 151.0), tuple)\n"
       }
      ]
     },
     {
      "id": "dicts",
      "title": "Working with dictionaries",
-     "text": "<p>Dictionaries are mutable collections of key: value pairs.</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nstock_prices[\"AAPL\"]              # read:    150.75\nstock_prices[\"GOOGL\"] = 2820.00   # modify an existing key\nstock_prices[\"AMZN\"] = 3400.00    # add a new key (same syntax)\ndel stock_prices[\"MSFT\"]          # remove a key</code></pre>\n<p>Looking up a key that isn't there raises a <code>KeyError</code>. Test first with <code>in</code>:</p>\n<pre><code>if \"TSLA\" in stock_prices:\n    print(stock_prices[\"TSLA\"])</code></pre>\n<p><code>len(stock_prices)</code> gives the number of pairs, and <code>for symbol, price in stock_prices.items():</code> loops over them.</p>",
+     "text": "<p>Dictionaries are mutable collections of key: value pairs.</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nstock_prices[\"AAPL\"]              # read:    150.75\nstock_prices[\"GOOGL\"] = 2820.00   # modify an existing key\nstock_prices[\"AMZN\"] = 3400.00    # add a new key (same syntax)\ndel stock_prices[\"MSFT\"]          # remove a key</code></pre>\n<p>Looking up a key that isn't there raises a <code>KeyError</code>. Test first with <code>in</code>:</p>\n<pre><code>if \"TSLA\" in stock_prices:\n    print(stock_prices[\"TSLA\"])</code></pre>\n<p><code>len(stock_prices)</code> gives the number of pairs, and <code>for symbol, price in stock_prices.items():</code> loops over them. <code>stock_prices.keys()</code> and <code>stock_prices.values()</code> give just the keys or just the values, so <code>sum(stock_prices.values())</code> adds up all the prices.</p>",
      "problems": [
       {
        "id": "collections.dicts.update",
@@ -1232,7 +1233,7 @@
        "variants": [
         "stock_prices = {\"MSFT\": 1.0, \"GOOGL\": 2.0}"
        ],
-       "check": "want = dict(given[\"stock_prices\"])\nwant[\"GOOGL\"] = 2820.0\nwant[\"AMZN\"] = 3400.0\ndel want[\"MSFT\"]\nexpect_var(\"stock_prices\", want, dict, reveal=False)\n"
+       "check": "want = dict(given[\"stock_prices\"])\nwant[\"GOOGL\"] = 2820.0\nwant[\"AMZN\"] = 3400.0\ndel want[\"MSFT\"]\nexpect_var(\"stock_prices\", want, dict)\n"
       },
       {
        "id": "collections.dicts.safe",
@@ -1266,7 +1267,7 @@
        "variants": [
         "stock_prices = {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0, \"CSL\": 280.0}"
        ],
-       "check": "d = given[\"stock_prices\"]\nbest = max(d, key=d.get)\nexpect_var(\"top_symbol\", best, str, reveal=False)\nexpect_var(\"top_price\", d[best], reveal=False)\n"
+       "check": "d = given[\"stock_prices\"]\nbest = max(d, key=d.get)\nexpect_var(\"top_symbol\", best, str)\nexpect_var(\"top_price\", d[best])\n"
       }
      ]
     },
@@ -1278,7 +1279,7 @@
       {
        "id": "collections.sets.unique",
        "title": "All the symbols",
-       "prompt": "<p>Two desks each give you a list of the symbols they hold, with repeats. Create <code>all_symbols</code>, a set of every different symbol across both lists.</p>",
+       "prompt": "<p>Two trading desks (teams of traders) each give you a list of the symbols they hold, with repeats. Create <code>all_symbols</code>, a set of every different symbol across both lists.</p>",
        "hints": [
         "Convert each list with <code>set(...)</code>.",
         "<code>set(list1).union(set(list2))</code>"
@@ -1290,7 +1291,7 @@
        "variants": [
         "list1 = [\"BHP\"]\nlist2 = [\"BHP\", \"RIO\", \"RIO\"]"
        ],
-       "check": "expect_var(\"all_symbols\", set(given[\"list1\"]) | set(given[\"list2\"]), set, reveal=False)\n"
+       "check": "expect_var(\"all_symbols\", set(given[\"list1\"]) | set(given[\"list2\"]), set)\n"
       },
       {
        "id": "collections.sets.overlap",
@@ -1307,7 +1308,7 @@
        "variants": [
         "fund_a = {\"BHP\", \"RIO\"}\nfund_b = {\"CBA\"}"
        ],
-       "check": "a, b = given[\"fund_a\"], given[\"fund_b\"]\nexpect_var(\"common\", a & b, set, reveal=False)\nexpect_var(\"only_a\", a - b, set, reveal=False)\nexpect_var(\"n_total\", len(a | b), int, reveal=False)\n"
+       "check": "a, b = given[\"fund_a\"], given[\"fund_b\"]\nexpect_var(\"common\", a & b, set)\nexpect_var(\"only_a\", a - b, set)\nexpect_var(\"n_total\", len(a | b), int)\n"
       }
      ]
     },
@@ -1333,7 +1334,7 @@
        "variants": [
         "holdings = [(\"BHP\", 1000), (\"CBA\", 20)]\nprices = {\"CBA\": 110.0, \"BHP\": 45.0}"
        ],
-       "check": "want = {s: n * given[\"prices\"][s] for s, n in given[\"holdings\"]}\nexpect_var(\"position_values\", want, dict, reveal=False)\nexpect_var(\"total_value\", sum(want.values()), reveal=False)\nexpect_var(\"largest\", max(want, key=want.get), str, reveal=False)\n"
+       "check": "want = {s: n * given[\"prices\"][s] for s, n in given[\"holdings\"]}\nexpect_var(\"position_values\", want, dict)\nexpect_var(\"total_value\", sum(want.values()))\nexpect_var(\"largest\", max(want, key=want.get), str)\n"
       }
      ]
     }
@@ -1379,14 +1380,14 @@
        "starter": "",
        "setup": "",
        "variants": [],
-       "check": "expect_call(\"future_value\", (1000, 0.05, 10), 1000 * 1.05 ** 10)\nexpect_call(\"future_value\", (250.0, 0.1, 2), 302.5)\nexpect_call(\"future_value\", (99, 0.2, 0), 99.0)\nexpect_var(\"fv\", 1000 * 1.05 ** 10, reveal=False)\n"
+       "check": "expect_call(\"future_value\", (1000, 0.05, 10), 1000 * 1.05 ** 10)\nexpect_call(\"future_value\", (250.0, 0.1, 2), 302.5)\nexpect_call(\"future_value\", (99, 0.2, 0), 99.0)\nexpect_var(\"fv\", 1000 * 1.05 ** 10)\n"
       }
      ]
     },
     {
      "id": "return",
      "title": "Return versus print",
-     "text": "<p><code>return</code> and <code>print</code> are easily confused, because at the interactive prompt both seem to \"show the answer\". They are quite different.</p>\n<ul><li><code>print(value)</code> displays the value on the screen. The program cannot use it afterwards.</li><li><code>return value</code> hands the value back to the code that called the function, where it can be stored in a variable or used in a further calculation.</li></ul>\n<pre><code>def square_printed(x):\n    print(x * x)\n\ndef square_returned(x):\n    return x * x\n\na = square_printed(5)     # displays 25, but a is None\nb = square_returned(5)    # displays nothing, and b is 25</code></pre>\n<p>A function with no <code>return</code> gives back <code>None</code>. In a model, functions should almost always <strong>return</strong> their results, leaving the caller to decide what to print.</p>",
+     "text": "<p><code>return</code> and <code>print</code> are easily confused, because at the interactive prompt both seem to \"show the answer\". They are quite different.</p>\n<ul><li><code>print(value)</code> displays the value on the screen. The program cannot use it afterwards.</li><li><code>return value</code> hands the value back to the code that called the function, where it can be stored in a variable or used in a further calculation.</li></ul>\n<pre><code>def square_printed(x):\n    print(x * x)\n\ndef square_returned(x):\n    return x * x\n\na = square_printed(5)     # displays 25, but a is None\nb = square_returned(5)    # displays nothing, and b is 25</code></pre>\n<p>A function with no <code>return</code> gives back <code>None</code>. In a model, functions should almost always <strong>return</strong> their results, leaving the caller to decide what to print.</p>\n<p>(The next problem uses <code>round(x, 4)</code>, which rounds a number to 4 decimal places.)</p>",
      "problems": [
       {
        "id": "functions.return.fix",
@@ -1408,7 +1409,7 @@
     {
      "id": "bond",
      "title": "A function that values a bond",
-     "text": "<p>The market-standard bond formula gives the present value of a bond's coupons plus the present value of its face value:</p>\n<pre><code>PV = C * (1 - (1 + r)^-n) / r + F / (1 + r)^n</code></pre>\n<ul><li><code>C</code> is the annual coupon payment</li><li><code>r</code> is the discount rate (yield to maturity)</li><li><code>n</code> is the number of years to maturity</li><li><code>F</code> is the face value</li></ul>\n<p>A function is the natural home for a formula like this: write it once, test it, then value any bond with a single call. Remember that \"to the power of\" is <code>**</code> in Python, and that the exponent can be negative: <code>(1 + r) ** -n</code>.</p>",
+     "text": "<p>The market-standard bond formula gives the present value of a bond's coupons plus the present value of its face value:</p>\n<pre><code>PV = C * (1 - (1 + r) ** -n) / r + F / (1 + r) ** n</code></pre>\n<ul><li><code>C</code> is the annual coupon payment (the fixed interest the bond pays each year)</li><li><code>r</code> is the discount rate (the yield to maturity: the return investors currently require)</li><li><code>n</code> is the number of years to maturity</li><li><code>F</code> is the face value (the lump sum repaid when the bond matures)</li></ul>\n<p>A function is the natural home for a formula like this: write it once, test it, then value any bond with a single call. Remember that \"to the power of\" is <code>**</code> in Python, and that the exponent can be negative: <code>(1 + r) ** -n</code>.</p>",
      "problems": [
       {
        "id": "functions.bond.value",
@@ -1424,7 +1425,7 @@
        "starter": "",
        "setup": "",
        "variants": [],
-       "check": "def pv(C, r, n, F):\n    return C * (1 - (1 + r) ** -n) / r + F / (1 + r) ** n\nexpect_call(\"bond_valuation\", (50, 0.05, 10, 1000), 1000.0)\nexpect_call(\"bond_valuation\", (50, 0.06, 10, 1000), pv(50, 0.06, 10, 1000))\nexpect_call(\"bond_valuation\", (0, 0.1, 2, 121), 100.0)\nexpect_var(\"bond_value\", pv(50, 0.06, 10, 1000), reveal=False)\n"
+       "check": "def pv(C, r, n, F):\n    return C * (1 - (1 + r) ** -n) / r + F / (1 + r) ** n\nexpect_call(\"bond_valuation\", (50, 0.05, 10, 1000), 1000.0)\nexpect_call(\"bond_valuation\", (50, 0.06, 10, 1000), pv(50, 0.06, 10, 1000))\nexpect_call(\"bond_valuation\", (0, 0.1, 2, 121), 100.0)\nexpect_var(\"bond_value\", pv(50, 0.06, 10, 1000))\n"
       }
      ]
     },
@@ -1436,7 +1437,7 @@
       {
        "id": "functions.defaults.fv",
        "title": "A default compounding frequency",
-       "prompt": "<p>Define <code>future_value(principal, rate, years, periods_per_year=1)</code>, which returns the future value when interest is compounded <code>periods_per_year</code> times a year:</p>\n<pre><code>principal \u00d7 (1 + rate / periods_per_year) ^ (periods_per_year \u00d7 years)</code></pre>\n<p>Called with three arguments, it should compound annually.</p>",
+       "prompt": "<p>Define <code>future_value(principal, rate, years, periods_per_year=1)</code>, which returns the future value when interest is compounded <code>periods_per_year</code> times a year:</p>\n<pre><code>principal * (1 + rate / periods_per_year) ** (periods_per_year * years)</code></pre>\n<p>Called with three arguments, it should compound annually.</p>",
        "hints": [
         "The default goes in the <code>def</code> line: <code>periods_per_year=1</code>.",
         "Body: <code>return principal * (1 + rate / periods_per_year) ** (periods_per_year * years)</code>."
@@ -1468,7 +1469,7 @@
     {
      "id": "args",
      "title": "Any number of arguments",
-     "text": "<p>Putting a <code>*</code> before a parameter name lets a function accept any number of arguments. Inside the function they arrive as a tuple, conventionally called <code>args</code>.</p>\n<pre><code>def calculate_sum(*args):\n    return sum(args)\n\ncalculate_sum(10, 20)             # 30\ncalculate_sum(5, 15, 25, 35)      # 80</code></pre>\n<p>You can loop over <code>args</code>, take its <code>len()</code>, or pass it to <code>sum()</code>, <code>min()</code> and <code>max()</code>, just like any other tuple. (There is a matching <code>**kwargs</code> for any number of <em>keyword</em> arguments, which you will see in library code.)</p>",
+     "text": "<p>Putting a <code>*</code> before a parameter name lets a function accept any number of arguments. Inside the function they arrive as a tuple, conventionally called <code>args</code>.</p>\n<pre><code>def calculate_sum(*args):\n    return sum(args)\n\ncalculate_sum(10, 20)             # 30\ncalculate_sum(5, 15, 25, 35)      # 80</code></pre>\n<p>You can loop over <code>args</code>, take its <code>len()</code>, or pass it to <code>sum()</code>, <code>min()</code> and <code>max()</code>, just like any other tuple. (There is a matching <code>**kwargs</code> for arguments passed by name, which you will see in library code; you don't need it here.)</p>",
      "problems": [
       {
        "id": "functions.args.average",
@@ -1490,7 +1491,7 @@
     {
      "id": "multiple",
      "title": "Returning more than one value",
-     "text": "<p>A function can return several values by separating them with commas. They come back as a tuple, which the caller can unpack:</p>\n<pre><code>def min_and_max(values):\n    return min(values), max(values)\n\nlow, high = min_and_max([3, 9, 4])</code></pre>\n<p>Notebook 6 uses this to return both the price and the delta of a call option from the Black-Scholes model:</p>\n<pre><code>C  = S * N(d1) - X * e^(-r * T) * N(d2)\nd1 = (log(S / X) + (r + sigma^2 / 2) * T) / (sigma * sqrt(T))\nd2 = d1 - sigma * sqrt(T)</code></pre>\n<p>where <code>N</code> is the cumulative standard normal distribution and the delta of the call is <code>N(d1)</code>. The pieces you need come from two libraries:</p>\n<pre><code>import math\nfrom scipy.stats import norm\n\nmath.log(x)      # natural logarithm\nmath.sqrt(x)     # square root\nmath.exp(x)      # e to the power of x\nnorm.cdf(x)      # N(x)</code></pre>\n<p><code>scipy</code> is a large library, so the first time you run code that imports it the app takes a little while to download it.</p>",
+     "text": "<p>A function can return several values by separating them with commas. They come back as a tuple, which the caller can unpack:</p>\n<pre><code>def min_and_max(values):\n    return min(values), max(values)\n\nlow, high = min_and_max([3, 9, 4])</code></pre>\n<p>Notebook 6 uses this for the Black-Scholes model, the standard formula for pricing an <strong>option</strong>: a contract giving the right to buy a share (a <em>call</em>) at a fixed <em>strike</em> price on a future date. The model gives the option's price and its <strong>delta</strong>, how much that price moves when the share price moves by $1. You don't need to follow the maths to write the function: treat the formula as a recipe. In Python it is:</p>\n<pre><code>d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))\nd2 = d1 - sigma * math.sqrt(T)\nprice = S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)\ndelta = norm.cdf(d1)</code></pre>\n<p><code>norm.cdf(x)</code> is the cumulative standard normal distribution, written <code>N(x)</code> in textbooks: the probability that a standard normal variable is below <code>x</code>. The pieces come from two libraries:</p>\n<pre><code>import math\nfrom scipy.stats import norm\n\nmath.log(x)      # natural logarithm\nmath.sqrt(x)     # square root\nmath.exp(x)      # e to the power of x\nnorm.cdf(x)      # N(x)</code></pre>\n<p><code>scipy</code> is a large library, so the first time you run code that imports it the app takes a little while to download it.</p>",
      "problems": [
       {
        "id": "functions.multiple.range",
@@ -1509,8 +1510,8 @@
       },
       {
        "id": "functions.multiple.bs",
-       "title": "Black-Scholes call price and delta",
-       "prompt": "<p>Define <code>black_scholes_call(S, X, T, r, sigma)</code> that returns two values: the price of a European call option and its delta, using the formulas above.</p>\n<ul><li><code>S</code> current stock price, <code>X</code> strike price</li><li><code>T</code> time to maturity in years, <code>r</code> risk-free rate, <code>sigma</code> volatility</li></ul>\n<p>Then price a call with <code>S = 100</code>, <code>X = 95</code>, <code>T = 1</code>, <code>r = 0.05</code> and <code>sigma = 0.2</code>, unpacking the results into <code>call_price</code> and <code>delta</code>.</p>",
+       "title": "Black-Scholes call price and delta (a stretch)",
+       "prompt": "<p>This one has more finance in it than the rest of the module. The formula is given above, so copy it in and put your attention on the function: its parameters, returning two values, and unpacking them.</p>\n<p>Define <code>black_scholes_call(S, X, T, r, sigma)</code> that returns two values: the price of a call option and its delta, using the formulas above.</p>\n<ul><li><code>S</code> current stock price, <code>X</code> strike price</li><li><code>T</code> time to maturity in years, <code>r</code> risk-free rate, <code>sigma</code> volatility</li></ul>\n<p>Then price a call with <code>S = 100</code>, <code>X = 95</code>, <code>T = 1</code>, <code>r = 0.05</code> and <code>sigma = 0.2</code>, unpacking the results into <code>call_price</code> and <code>delta</code>.</p>",
        "hints": [
         "Work out <code>d1</code> first, then <code>d2 = d1 - sigma * math.sqrt(T)</code>.",
         "<code>d1 = (math.log(S / X) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))</code>",
@@ -1544,7 +1545,7 @@
        "starter": "",
        "setup": "def loan_payment(principal, annual_rate, years):\n    monthly_rate = annual_rate / 12\n    n = years * 12\n    return principal * monthly_rate / (1 - (1 + monthly_rate) ** -n)",
        "variants": [],
-       "check": "import ast\nkw = set()\nfor node in ast.walk(ast.parse(code)):\n    if isinstance(node, ast.Call) and getattr(node.func, \"id\", None) == \"loan_payment\":\n        kw |= {k.arg for k in node.keywords}\nexpect(kw, \"Call `loan_payment` using keyword arguments, such as `years=...`.\")\nexpect({\"principal\", \"annual_rate\", \"years\"} <= kw, \"Name all three arguments in your call: `principal=`, `annual_rate=` and `years=`.\")\n\nexpect_var(\"payment\", given[\"loan_payment\"](500000, 0.06, 30), reveal=False)\n"
+       "check": "import ast\nkw = set()\nfor node in ast.walk(ast.parse(code)):\n    if isinstance(node, ast.Call) and getattr(node.func, \"id\", None) == \"loan_payment\":\n        kw |= {k.arg for k in node.keywords}\nexpect(kw, \"Call `loan_payment` using keyword arguments, such as `years=...`.\")\nexpect({\"principal\", \"annual_rate\", \"years\"} <= kw, \"Name all three arguments in your call: `principal=`, `annual_rate=` and `years=`.\")\n\nexpect_var(\"payment\", given[\"loan_payment\"](500000, 0.06, 30))\n"
       }
      ]
     },
@@ -1618,7 +1619,7 @@
    "title": "The terminal",
    "source": "1_what_is_python.ipynb",
    "track": "tools",
-   "intro": "<p>The <strong>terminal</strong> is a window where you control the computer by typing commands rather than clicking. It looks austere, but it is fast, precise and repeatable, and it is how you will run Python scripts and use git throughout the course.</p>\n<p>The terminal here behaves like the one in GitHub Codespaces (a Linux terminal running a shell called <em>bash</em>). It works on a practice folder that lives only in this page, so you cannot break anything: experiment freely, and press <strong>Reset</strong> to start a problem again.</p>",
+   "intro": "<p>The <strong>terminal</strong> is a window where you control the computer by typing commands rather than clicking. It looks austere, but it is fast, precise and repeatable, and it is how you will run Python scripts and use git throughout the course.</p>\n<p>The terminal here behaves like the one in GitHub Codespaces, the online version of the VS Code editor you will use in the course. It is a Linux terminal running <em>bash</em>, the program that reads your commands. It works on a practice folder that lives only in this page, so you cannot break anything: experiment freely, and press <strong>Reset</strong> to start a problem again.</p>",
    "concepts": [
     {
      "id": "where",
@@ -1668,7 +1669,7 @@
       {
        "id": "terminal.where.hidden",
        "title": "Find the hidden file",
-       "prompt": "<p>This folder contains a hidden file. List the folder again, this time showing hidden files too.</p>",
+       "prompt": "<p>This folder contains a hidden file: one whose name starts with a dot, which plain <code>ls</code> leaves out. (The Files panel on the left shows it, as VS Code would.) List the folder again with the option that shows hidden files too.</p>",
        "hints": [
         "The option that shows hidden files is <code>-a</code>."
        ],
@@ -2115,7 +2116,7 @@
     {
      "id": "deleting",
      "title": "Deleting, with no undo",
-     "text": "<ul><li><code>rm notes.txt</code> (<em>remove</em>) deletes a file</li><li><code>rm -r scratch</code> deletes a folder and everything inside it</li><li><code>rm a.txt b.txt c.txt</code> deletes several things at once: <code>rm</code> takes as many names as you give it</li></ul>\n<p><strong>There is no recycle bin and no undo.</strong> What <code>rm</code> deletes is gone, immediately and without a confirmation. Two habits will save you one day:</p>\n<ul><li>run <code>ls</code> first, so you can see exactly what you are about to delete</li><li>read the command once more before pressing Enter, especially with <code>-r</code></li></ul>\n<p><strong>Wildcards.</strong> A <code>*</code> in a name stands for \"anything here\". So <code>*.tmp</code> means every name in the folder that ends in <code>.tmp</code>, and <code>part*</code> means every name that starts with <code>part</code>. The terminal swaps the pattern for the matching names <em>before</em> the command runs, so <code>rm *.tmp</code> is exactly the same as typing out every <code>.tmp</code> file by hand. Wildcards work with any command, not just <code>rm</code>: <code>ls *.csv</code> lists only the csv files.</p>\n<p>Because a wildcard can match more than you meant, the <code>ls</code>-first habit matters most here: run <code>ls *.tmp</code>, check that the list is exactly what you expect, and only then run <code>rm *.tmp</code>.</p>\n<p>(In this practice terminal, <strong>Reset</strong> brings everything back. A real terminal has no such button, which is one of the reasons to keep your work under version control with git.)</p>",
+     "text": "<ul><li><code>rm notes.txt</code> (<em>remove</em>) deletes a file</li><li><code>rm -r scratch</code> deletes a folder and everything inside it</li><li><code>rm a.txt b.txt c.txt</code> deletes several things at once: <code>rm</code> takes as many names as you give it</li></ul>\n<p><strong>There is no recycle bin and no undo.</strong> What <code>rm</code> deletes is gone, immediately and without a confirmation. Two habits will save you one day:</p>\n<ul><li>run <code>ls</code> first, so you can see exactly what you are about to delete</li><li>read the command once more before pressing Enter, especially with <code>-r</code></li></ul>\n<p><strong>Wildcards.</strong> A <code>*</code> in a name stands for \"anything here\". So <code>*.tmp</code> means every name in the folder that ends in <code>.tmp</code>, and <code>part*</code> means every name that starts with <code>part</code>. The terminal swaps the pattern for the matching names <em>before</em> the command runs, so <code>rm *.tmp</code> is exactly the same as typing out every <code>.tmp</code> file by hand. Wildcards work with any command, not just <code>rm</code>: <code>ls *.csv</code> lists only the csv files.</p>\n<p>Because a wildcard can match more than you meant, the <code>ls</code>-first habit matters most here: run <code>ls *.tmp</code>, check that the list is exactly what you expect, and only then run <code>rm *.tmp</code>.</p>\n<p>(In this practice terminal, <strong>Reset</strong> brings everything back. A real terminal has no such button, which is one of the reasons to keep your work in git, which remembers every saved version of your files. Git is the next module.)</p>",
      "problems": [
       {
        "id": "terminal.deleting.tidy",
@@ -2321,7 +2322,7 @@
     {
      "id": "faster",
      "title": "Working faster",
-     "text": "<p>Nobody types every command in full. Three habits make the terminal quick:</p>\n<ul><li><strong>Tab completion.</strong> Type the first few letters of a command, file or folder and press <strong>Tab</strong>: the terminal completes the name for you. If several names match, it completes as far as it can and shows the choices. This is faster, and it prevents typos: if Tab completes nothing, the name you have in mind probably doesn't exist.</li><li><strong>History.</strong> Press the <strong>up arrow</strong> to bring back your previous command, and again for the one before. Edit it if you need to, then press Enter.</li><li>**<code>clear</code>** wipes the screen when it gets cluttered. Nothing is deleted.</li></ul>",
+     "text": "<p>Nobody types every command in full. Three habits make the terminal quick:</p>\n<ul><li><strong>Tab completion.</strong> Type the first few letters of a command, file or folder and press <strong>Tab</strong>: the terminal completes the name for you. If several names match, it completes as far as it can and shows the choices. This is faster, and it prevents typos: if Tab completes nothing, the name you have in mind probably doesn't exist.</li><li><strong>History.</strong> Press the <strong>up arrow</strong> to bring back your previous command, and again for the one before. Edit it if you need to, then press Enter.</li><li><strong><code>clear</code></strong> wipes the screen when it gets cluttered. Nothing is deleted.</li></ul>",
      "problems": [
       {
        "id": "terminal.faster.tab",
@@ -2642,7 +2643,7 @@
    "title": "Git",
    "source": "git_via_terminal/git_cheat_sheet.md",
    "track": "tools",
-   "intro": "<p><strong>Git</strong> records the history of a project as a series of snapshots, so you can see what changed, go back to an earlier version, and work alongside other people without overwriting each other. <strong>GitHub</strong> is a website that stores git repositories so they can be shared.</p>\n<p>Each problem here has a practice repository with real git inside it. Beside the terminal is a picture of the repository: its commits and branches, and which files are changed or staged. Watch it as you type.</p>",
+   "intro": "<p><strong>Git</strong> records the history of a project as a series of snapshots, so you can see what changed, go back to an earlier version, and work alongside other people without overwriting each other. <strong>GitHub</strong> is a website that stores git repositories so they can be shared.</p>\n<p>Each problem here has a practice repository with real git inside it. Beside the terminal is a picture of the repository: its commits and branches, and which files are changed or staged. Each of those words is explained over the next few lessons; for now, just watch the picture change as you type.</p>",
    "concepts": [
     {
      "id": "repo",
@@ -2730,6 +2731,9 @@
          "README.md"
         ],
         [
+         "message_meaningful"
+        ],
+        [
          "clean"
         ]
        ],
@@ -2806,6 +2810,9 @@
          }
         ],
         [
+         "message_meaningful"
+        ],
+        [
          "untracked",
          "scratch.txt"
         ]
@@ -2817,12 +2824,12 @@
     {
      "id": "cycle",
      "title": "The change cycle",
-     "text": "<p>Day-to-day work with git is one short loop:</p>\n<ol><li><strong>edit</strong> your files</li><li><code>git status</code> to see which files changed</li><li><code>git diff</code> to see exactly what changed, line by line</li><li><code>git add</code> the changes you want</li><li><code>git commit -m \"...\"</code> with a message</li></ol>\n<p>In <code>git diff</code>, lines starting with <code>-</code> (red) were removed and lines starting with <code>+</code> (green) were added. A line like <code>@@ -1,3 +1,5 @@</code> marks where in the file a change is: the old version's lines 1 to 3 (3 lines from line 1) became the new version's lines 1 to 5. The unchanged lines shown around a change are there for context. A file changed in several places has several of these sections.</p>\n<p><code>git diff</code> shows changes you have <strong>not yet staged</strong>; once staged, see them with <code>git diff --staged</code>.</p>\n<p>To edit a file here, click it in the Files panel. Your edits are saved automatically.</p>\n<p>Commit small and often. A commit that does one thing, with a message that says what, is easy to understand and easy to undo.</p>",
+     "text": "<p>Day-to-day work with git is one short loop:</p>\n<ol><li><strong>edit</strong> your files</li><li><code>git status</code> to see which files changed</li><li><code>git diff</code> to see exactly what changed, line by line</li><li><code>git add</code> the changes you want</li><li><code>git commit -m \"...\"</code> with a message</li></ol>\n<p>In <code>git diff</code>, lines starting with <code>-</code> (red) were removed and lines starting with <code>+</code> (green) were added. The first few lines (<code>diff --git</code>, <code>---</code>, <code>+++</code>) just name the file and its old and new versions. A line like <code>@@ -1,3 +1,5 @@</code> marks where in the file a change is: the old version's lines 1 to 3 (3 lines from line 1) became the new version's lines 1 to 5. The unchanged lines shown around a change are there for context. A file changed in several places has several of these sections.</p>\n<p><code>git diff</code> shows changes you have <strong>not yet staged</strong>; once staged, see them with <code>git diff --staged</code>.</p>\n<p>To edit a file here, click it in the Files panel. Your edits are saved automatically.</p>\n<p>Commit small and often. A commit that does one thing, with a message that says what, is easy to understand and easy to undo.</p>",
      "problems": [
       {
        "id": "git.cycle.edit",
        "title": "Edit, review, commit",
-       "prompt": "<p>Open <code>README.md</code> in the editor and add this line at the end:</p>\n<pre><code>## Portfolio Tools</code></pre>\n<p>Use <code>git diff</code> to review your change, then stage and commit it.</p>",
+       "prompt": "<p>Open <code>README.md</code> in the editor and add this line at the end:</p>\n<pre><code>## How to use</code></pre>\n<p>Use <code>git diff</code> to review your change, then stage and commit it.</p>",
        "hints": [
         "Click <code>README.md</code> in the Files panel, and type the new line at the end.",
         "Run <code>git diff</code> before staging: once a change is staged, plain <code>git diff</code> no longer shows it.",
@@ -2832,11 +2839,11 @@
         [
          "write",
          "portfolio-tools/README.md",
-         "# Portfolio Tools\n\nSmall Python tools for analysing a share portfolio.\n\n## Portfolio Tools\n"
+         "# Portfolio Tools\n\nSmall Python tools for analysing a share portfolio.\n\n## How to use\n"
         ],
         "git diff",
         "git add README.md",
-        "git commit -m \"Add Portfolio Tools heading\""
+        "git commit -m \"Add How to use heading\""
        ],
        "kind": "workspace",
        "scenario": {
@@ -2868,7 +2875,7 @@
         [
          "file_contains",
          "~/portfolio-tools/README.md",
-         "## Portfolio Tools"
+         "## How to use"
         ],
         [
          "ran",
@@ -2878,7 +2885,7 @@
         [
          "committed_contains",
          "README.md",
-         "## Portfolio Tools"
+         "## How to use"
         ],
         [
          "clean"
@@ -2956,18 +2963,18 @@
     {
      "id": "log",
      "title": "Reading history",
-     "text": "<p><code>git log</code> lists the commits on the current branch, newest first. Each entry shows:</p>\n<ul><li>the commit's <strong>ID</strong>, a long string of letters and digits that uniquely identifies it</li><li>the author and date</li><li>the commit message</li></ul>\n<p><code>git log --oneline</code> gives a compact version: a shortened ID and the first line of each message. The label <code>(HEAD -&gt; main)</code> marks the commit you are currently on.</p>\n<p>A history of clear messages is a record of how and why a project came to be the way it is.</p>",
+     "text": "<p><code>git log</code> lists the commits on the current branch, newest first. Each entry shows:</p>\n<ul><li>the commit's <strong>ID</strong>, a long string of letters and digits that uniquely identifies it</li><li>the author and date</li><li>the commit message</li></ul>\n<p><code>git log --oneline</code> gives a compact version: a shortened ID and the first line of each message. The label <code>(HEAD -&gt; main)</code> marks the commit you are currently on: <code>HEAD</code> is git's name for \"where you are now\", and <code>main</code> is the branch you are on (branches come later).</p>\n<p>A history of clear messages is a record of how and why a project came to be the way it is.</p>",
      "problems": [
       {
        "id": "git.log.read",
        "title": "A message in the history",
-       "prompt": "<p>One of the commit messages in this repository's history contains an instruction that was never carried out.</p>\n<p>Read the history, do what the message asks, and commit the result.</p>",
+       "prompt": "<p>One of the commit messages in this repository's history contains an instruction that was never carried out. It is in the body of the message, below the first line, so neither the picture nor <code>git log --oneline</code> shows it.</p>\n<p>Read the full history, do what the message asks, and commit the result.</p>",
        "hints": [
-        "<code>git log --oneline</code> shows one line per commit.",
+        "Plain <code>git log</code> shows each commit's whole message; <code>--oneline</code> shows only the first line.",
         "Create the file with <code>touch</code>, then stage and commit it."
        ],
        "solution": [
-        "git log --oneline",
+        "git log",
         "touch CHANGELOG.md",
         "git add CHANGELOG.md",
         "git commit -m \"Add CHANGELOG\""
@@ -3000,7 +3007,7 @@
           "def price_range(prices):\n    return max(prices) - min(prices)\n"
          ],
          "git add .",
-         "git commit -m \"TODO next: add an empty file called CHANGELOG.md\"",
+         "git commit -m \"Add risk tools\n\nTODO next: add an empty file called CHANGELOG.md\"",
          [
           "write",
           "portfolio-tools/fees.py",
@@ -3017,7 +3024,7 @@
          "committed",
          "CHANGELOG.md",
          {
-          "msg": "Not yet. Read the commit messages with `git log --oneline`, do what one of them asks, and commit it."
+          "msg": "Not yet. Read the full commit messages with `git log`, do what one of them asks, and commit it."
          }
         ],
         [
@@ -3169,7 +3176,7 @@
     {
      "id": "ignore",
      "title": "Ignoring files",
-     "text": "<p>Some files should never be committed: passwords and API keys, large data downloads, and files your tools generate automatically. A file called <code>.gitignore</code> tells git to act as if they aren't there.</p>\n<p>Each line of <code>.gitignore</code> is a pattern:</p>\n<pre><code>.env            a particular file\noutput/         a whole folder\n*.log           every file ending in .log</code></pre>\n<p>Ignored files stay in your folder but no longer appear in <code>git status</code>, and <code>git add .</code> skips them. The <code>.gitignore</code> file itself <em>is</em> committed, so everyone working on the project ignores the same things.</p>\n<p>Take this seriously with secrets: once a password has been committed and pushed to GitHub, it is in the history, and deleting the file later does not remove it.</p>",
+     "text": "<p>Some files should never be committed: passwords and API keys, large data downloads, and files your tools generate automatically. A file called <code>.gitignore</code> tells git to act as if they aren't there.</p>\n<p>Each line of <code>.gitignore</code> is a pattern:</p>\n<pre><code>.env            a particular file\noutput/         a whole folder\n*.log           every file ending in .log</code></pre>\n<p>To create the file here, run <code>touch .gitignore</code>, then click it in the Files panel and type the patterns in. (Names starting with a dot are hidden from plain <code>ls</code>, but the panel shows them.)</p>\n<p>Ignored files stay in your folder but no longer appear in <code>git status</code>, and <code>git add .</code> skips them. The <code>.gitignore</code> file itself <em>is</em> committed, so everyone working on the project ignores the same things.</p>\n<p>Take this seriously with secrets: once a password has been committed and pushed to GitHub, it is in the history, and deleting the file later does not remove it.</p>",
      "problems": [
       {
        "id": "git.ignore.gitignore",
@@ -3315,7 +3322,7 @@
       {
        "id": "git.branches.work",
        "title": "Work on a branch",
-       "prompt": "<p>You are on a new branch, <code>risk-tools</code>, and there is an untracked file <code>risk.py</code>.</p>\n<p>Commit <code>risk.py</code> on this branch, then switch back to <code>main</code>. Look at the Files panel as you switch: what happens to <code>risk.py</code>?</p>",
+       "prompt": "<p>You are on a new branch, <code>risk-tools</code>, and there is an untracked file <code>risk.py</code>.</p>\n<p>Commit <code>risk.py</code> on this branch, then switch back to <code>main</code>. Watch the Files panel as you switch: <code>risk.py</code> vanishes. It isn't lost: it is committed on <code>risk-tools</code>, and would come back if you switched to that branch again. Finish on <code>main</code>.</p>",
        "hints": [
         "Stage and commit as usual; the commit goes onto the branch you are on.",
         "Then <code>git switch main</code>."
@@ -3704,7 +3711,7 @@
     {
      "id": "remote",
      "title": "Working with a remote",
-     "text": "<p>So far everything has happened in one repository on your own machine. A <strong>remote</strong> is another copy of the repository, usually on GitHub, that you and your teammates share. By convention it is called <code>origin</code>.</p>\n<pre><code>git clone &lt;url&gt;     download a repository from GitHub, with its whole history\ngit push            send your new commits up to GitHub\ngit pull            bring down commits that others have pushed, and merge them in</code></pre>\n<p>Commits are made locally first. Nothing reaches GitHub until you <code>git push</code>. <code>git status</code> tells you when your branch is <em>ahead of</em> <code>origin/main</code> (you have commits to push) or <em>behind</em> it (there are commits to pull).</p>\n<p>If a teammate has pushed since you last pulled, your <code>git push</code> is <strong>rejected</strong>. Nothing is wrong: run <code>git pull</code> to bring their work in, then push again.</p>\n<p>The picture now has a second panel showing the repository on GitHub. This is a pretend GitHub that lives in this page; pull requests and forks come later, with the real thing.</p>",
+     "text": "<p>So far everything has happened in one repository on your own machine. A <strong>remote</strong> is another copy of the repository, usually on GitHub, that you and your teammates share. By convention it is called <code>origin</code>.</p>\n<pre><code>git clone &lt;url&gt;     download a repository from GitHub, with its whole history\ngit push            send your new commits up to GitHub\ngit pull            bring down commits that others have pushed, and merge them in</code></pre>\n<p>A clone already knows where it came from. A repository you started yourself with <code>git init</code> has to be connected to GitHub once: <code>git remote add origin &lt;url&gt;</code> records the address, and the first <code>git push -u origin main</code> sends the branch up and remembers the link (<code>-u</code>), so that plain <code>git push</code> works from then on.</p>\n<p>Commits are made locally first. Nothing reaches GitHub until you <code>git push</code>. <code>git status</code> tells you when your branch is <em>ahead of</em> <code>origin/main</code> (you have commits to push) or <em>behind</em> it (there are commits to pull).</p>\n<p>If a teammate has pushed since you last pulled, your <code>git push</code> is <strong>rejected</strong>. Nothing is wrong: run <code>git pull</code> to bring their work in, then push again.</p>\n<p>The picture now has a second panel showing the repository on GitHub. This is a pretend GitHub that lives in this page; pull requests and forks come later, with the real thing.</p>",
      "problems": [
       {
        "id": "git.remote.clone",

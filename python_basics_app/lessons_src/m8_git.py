@@ -38,7 +38,8 @@ other. **GitHub** is a website that stores git repositories so they can be share
 
 Each problem here has a practice repository with real git inside it. Beside the terminal is a
 picture of the repository: its commits and branches, and which files are changed or staged.
-Watch it as you type.
+Each of those words is explained over the next few lessons; for now, just watch the picture
+change as you type.
 """,
     concepts=[
         concept("repo", "What a repository is", """
@@ -106,7 +107,7 @@ message.
 Run `git status` before and after each step to see how the file's state changes.
 """,
                  setup=repo(W("README.md", README)), cwd=f"~/{P}", repo=f"~/{P}",
-                 checks=[["commits", 1], ["committed", "README.md"], ["clean"]],
+                 checks=[["commits", 1], ["committed", "README.md"], ["message_meaningful"], ["clean"]],
                  solution=["git add README.md", 'git commit -m "Add README"'],
                  hints=["`git add README.md` stages the file.", 'Then `git commit -m "Add README"`. The quotes are needed.']),
             task("choose", "Choose what goes in", """
@@ -119,7 +120,7 @@ Leave `scratch.txt` out: it is a personal note that doesn't belong in the projec
                  checks=[["committed", "returns.py"], ["committed", "risk.py"],
                          ["not_committed", "scratch.txt", {"msg": "`scratch.txt` should not have been committed. Press Reset and try again, staging only the two Python files."}],
                          ["commits", 2, "HEAD", {"msg": "Commit both Python files together, in a single new commit. Press Reset and try again."}],
-                         ["untracked", "scratch.txt"]],
+                         ["message_meaningful"], ["untracked", "scratch.txt"]],
                  solution=["git add returns.py risk.py", 'git commit -m "Add returns and risk tools"'],
                  hints=["Name the files you want: `git add returns.py risk.py`.", "`git add .` would stage `scratch.txt` as well, so don't use it here."]),
         ]),
@@ -133,7 +134,8 @@ Day-to-day work with git is one short loop:
 5. `git commit -m "..."` with a message
 
 In `git diff`, lines starting with `-` (red) were removed and lines starting with `+` (green)
-were added. A line like `@@ -1,3 +1,5 @@` marks where in the file a change is: the old
+were added. The first few lines (`diff --git`, `---`, `+++`) just name the file and its old
+and new versions. A line like `@@ -1,3 +1,5 @@` marks where in the file a change is: the old
 version's lines 1 to 3 (3 lines from line 1) became the new version's lines 1 to 5. The
 unchanged lines shown around a change are there for context. A file changed in several
 places has several of these sections.
@@ -150,15 +152,15 @@ to understand and easy to undo.
 Open `README.md` in the editor and add this line at the end:
 
 ```
-## Portfolio Tools
+## How to use
 ```
 
 Use `git diff` to review your change, then stage and commit it.
 """,
                  setup=repo(*FIRST, *SECOND), cwd=f"~/{P}", repo=f"~/{P}",
-                 checks=[["file_contains", f"~/{P}/README.md", "## Portfolio Tools"], ["ran", r"^git\s+diff\b", "reviewed your change with `git diff`"],
-                         ["committed_contains", "README.md", "## Portfolio Tools"], ["clean"]],
-                 solution=[W("README.md", README + "\n## Portfolio Tools\n"), "git diff", "git add README.md", 'git commit -m "Add Portfolio Tools heading"'],
+                 checks=[["file_contains", f"~/{P}/README.md", "## How to use"], ["ran", r"^git\s+diff\b", "reviewed your change with `git diff`"],
+                         ["committed_contains", "README.md", "## How to use"], ["clean"]],
+                 solution=[W("README.md", README + "\n## How to use\n"), "git diff", "git add README.md", 'git commit -m "Add How to use heading"'],
                  hints=["Click `README.md` in the Files panel, and type the new line at the end.",
                         "Run `git diff` before staging: once a change is staged, plain `git diff` no longer shows it.",
                         "`git add README.md`, then `git commit -m \"...\"`."]),
@@ -184,23 +186,26 @@ Fix it in the editor, and commit the fix with a message that includes the word `
 - the commit message
 
 `git log --oneline` gives a compact version: a shortened ID and the first line of each
-message. The label `(HEAD -> main)` marks the commit you are currently on.
+message. The label `(HEAD -> main)` marks the commit you are currently on: `HEAD` is git's
+name for "where you are now", and `main` is the branch you are on (branches come later).
 
 A history of clear messages is a record of how and why a project came to be the way it is.
 """, [
             task("read", "A message in the history", """
 One of the commit messages in this repository's history contains an instruction that was
-never carried out.
+never carried out. It is in the body of the message, below the first line, so neither the
+picture nor `git log --oneline` shows it.
 
-Read the history, do what the message asks, and commit the result.
+Read the full history, do what the message asks, and commit the result.
 """,
-                 setup=repo(*FIRST, *SECOND, *commit("TODO next: add an empty file called CHANGELOG.md", risk__py=RISK),
+                 setup=repo(*FIRST, *SECOND, *commit("Add risk tools\n\nTODO next: add an empty file called CHANGELOG.md", risk__py=RISK),
                             *commit("Add fee calculation", fees__py=FEES)),
                  cwd=f"~/{P}", repo=f"~/{P}",
-                 checks=[["committed", "CHANGELOG.md", {"msg": "Not yet. Read the commit messages with `git log --oneline`, do what one of them asks, and commit it."}],
+                 checks=[["committed", "CHANGELOG.md", {"msg": "Not yet. Read the full commit messages with `git log`, do what one of them asks, and commit it."}],
                          ["clean"]],
-                 solution=["git log --oneline", "touch CHANGELOG.md", "git add CHANGELOG.md", 'git commit -m "Add CHANGELOG"'],
-                 hints=["`git log --oneline` shows one line per commit.", "Create the file with `touch`, then stage and commit it."]),
+                 solution=["git log", "touch CHANGELOG.md", "git add CHANGELOG.md", 'git commit -m "Add CHANGELOG"'],
+                 hints=["Plain `git log` shows each commit's whole message; `--oneline` shows only the first line.",
+                        "Create the file with `touch`, then stage and commit it."]),
         ]),
         concept("undo", "Undoing changes", """
 Git makes it safe to experiment, because you can always return to the last commit.
@@ -247,6 +252,10 @@ Each line of `.gitignore` is a pattern:
 output/         a whole folder
 *.log           every file ending in .log
 ```
+
+To create the file here, run `touch .gitignore`, then click it in the Files panel and type
+the patterns in. (Names starting with a dot are hidden from plain `ls`, but the panel shows
+them.)
 
 Ignored files stay in your folder but no longer appear in `git status`, and `git add .` skips
 them. The `.gitignore` file itself *is* committed, so everyone working on the project ignores
@@ -299,8 +308,9 @@ Create a new branch called `risk-tools` and switch to it.
             task("work", "Work on a branch", """
 You are on a new branch, `risk-tools`, and there is an untracked file `risk.py`.
 
-Commit `risk.py` on this branch, then switch back to `main`. Look at the Files panel as you
-switch: what happens to `risk.py`?
+Commit `risk.py` on this branch, then switch back to `main`. Watch the Files panel as you
+switch: `risk.py` vanishes. It isn't lost: it is committed on `risk-tools`, and would come
+back if you switched to that branch again. Finish on `main`.
 """,
                  setup=repo(*FIRST, *SECOND, "git switch -c risk-tools", W("risk.py", RISK)), cwd=f"~/{P}", repo=f"~/{P}",
                  checks=[["commits", 3, "risk-tools", {"msg": "Commit `risk.py` while you are on the `risk-tools` branch."}],
@@ -429,6 +439,11 @@ git clone <url>     download a repository from GitHub, with its whole history
 git push            send your new commits up to GitHub
 git pull            bring down commits that others have pushed, and merge them in
 ```
+
+A clone already knows where it came from. A repository you started yourself with `git init`
+has to be connected to GitHub once: `git remote add origin <url>` records the address, and
+the first `git push -u origin main` sends the branch up and remembers the link (`-u`), so
+that plain `git push` works from then on.
 
 Commits are made locally first. Nothing reaches GitHub until you `git push`. `git status`
 tells you when your branch is *ahead of* `origin/main` (you have commits to push) or *behind*

@@ -130,10 +130,12 @@
     }
 
     // Ctrl+C
+    // Ctrl+C. At the Python prompt it interrupts the line but stays in Python, as real Python
+    // does (the lesson teaches exit() for leaving); everywhere else it returns to the shell.
     interrupt() {
       const mode = this.mode;
       this.events.push({ type: "interrupt", mode });
-      this.mode = null;
+      if (mode !== "python") this.mode = null;
       this.pending = "";
       return mode;
     }
@@ -146,7 +148,8 @@
         this.print(line);   // cat with no file simply repeats what you type
       } else if (this.mode === "python") {
         if (/^\s*(exit|quit)\(\)\s*$/.test(line)) { this.mode = null; this.events.push({ type: "left-python" }); }
-        else if (line.trim()) this.print("(This practice prompt only understands exit(). In a real terminal, Python would run your line.)", "note");
+        else if (/^\s*(exit|quit)\s*$/.test(line)) this.print("Use exit() to exit", "note");   // what real Python says
+        else if (line.trim()) await this.pythonLine(line);
       } else {
         if (this.mode === "quote") { line = this.pending + "\n" + line; this.mode = null; }
         const parsed = tokenize(line);
@@ -243,6 +246,12 @@
             this.print(`${name} is a real command, but it isn't available in this practice terminal.`, "note");
           } else {
             this.print(`bash: ${name}: command not found`, "err");
+            const glued = name.match(/^(ls|cd|rm|cp|mv|cat|mkdir|rmdir|touch|head|tail|git|python)(?=[-.]|\w*$)/);
+            if (name !== name.toLowerCase() && SHELL_COMMANDS.includes(name.toLowerCase())) {
+              this.print(`Commands are lower-case: try ${name.toLowerCase()}.`, "note");
+            } else if (glued && glued[1] !== name) {
+              this.print(`Put a space between the command and what follows it: ${glued[1]} ${name.slice(glued[1].length)}`, "note");
+            }
           }
           return false;
       }
@@ -488,9 +497,22 @@
         ? await this.runPython(this.fs.readFileSync(path, "utf8"), this)
         : { stdout: "", error: null };
       if (result.stdout) this.print(result.stdout.replace(/\n$/, ""));
-      if (result.error) { this.print(result.error.text, "err"); return false; }
+      if (result.error) { this.print(this.realErrno(result.error.text), "err"); return false; }
       this.events.push({ type: "python", path });
       return true;
+    }
+
+    // Python in the browser numbers its file errors differently from a real machine.
+    realErrno(text) { return text.replace("[Errno 44] No such file", "[Errno 2] No such file"); }
+
+    // A line typed at the practice >>> prompt. Single expressions are evaluated, as they would
+    // be in real Python; anything else gets a note, since the prompt keeps no state between lines.
+    async pythonLine(line) {
+      if (!this.runPython) { this.print("(In a real terminal, Python would run your line.)", "note"); return; }
+      const code = `_r = eval(${JSON.stringify(line.trim())})\nif _r is not None: print(repr(_r))`;
+      const result = await this.runPython(code, this);
+      if (result.error) this.print("(This practice prompt only evaluates simple expressions such as 2 + 3. In a real terminal, Python would run your line. Type exit() to leave.)", "note");
+      else if (result.stdout) this.print(result.stdout.replace(/\n$/, ""));
     }
 
     // ------------------------------------------------------------ git: helpers
@@ -914,7 +936,7 @@
       if (/[\s~^:?*\[\\]|\.\./.test(name) || name.startsWith("-")) { this.print(`fatal: '${name}' is not a valid branch name`, "err"); return false; }
       if (flag === "-d" || flag === "-D" || flag === "--delete") {
         if (!branches.includes(name)) { this.print(`error: branch '${name}' not found`, "err"); return false; }
-        if (name === current) { this.print(`error: cannot delete branch '${name}' used by worktree at '${dir}'`, "err"); return false; }
+        if (name === current) { this.print(`error: cannot delete branch '${name}': you are on it. Switch to another branch first, for example git switch main.`, "err"); return false; }
         const tip = await this.oid(dir, `refs/heads/${name}`);
         if (flag !== "-D" && !(await this.isAncestor(dir, tip, await this.oid(dir, "HEAD")))) {
           this.print(`error: the branch '${name}' is not fully merged\nhint: If you are sure you want to delete it, run 'git branch -D ${name}'`, "err");
@@ -1383,6 +1405,19 @@
           if (!head) return "There are no commits yet.";
           const { commit } = await this.git.readCommit(this.g(dir, { oid: head }));
           return new RegExp(pattern, "i").test(commit.message) ? null : `The latest commit message should ${what}.`;
+        }),
+        // Rejects the throwaway messages the lesson warns against. Deliberately lenient: anything
+        // that looks like a short sentence about the change passes.
+        message_meaningful: () => needRepo(async () => {
+          const head = await this.oid(dir, "HEAD");
+          if (!head) return "There are no commits yet.";
+          const { commit } = await this.git.readCommit(this.g(dir, { oid: head }));
+          const text = commit.message.trim();
+          const throwaway = /^(stuff|things|test|testing|update|updated|updates|change|changes|changed|commit|done|fix|fixed|wip|asdf|x+|a|hello|first|initial|new|edit|edits|file|files|msg|message|blah|foo|bar|ok|yes|idk|whatever)$/i;
+          if (text.length < 6 || throwaway.test(text) || !/[a-z]/i.test(text)) {
+            return `Your commit message is "${text}". Write one that tells a teammate what the commit does, such as "Add README". Press Reset and commit again.`;
+          }
+          return null;
         }),
         merged: (name) => needRepo(async () => {
           const tip = await this.oid(dir, `refs/heads/${name}`), head = await this.oid(dir, "HEAD");

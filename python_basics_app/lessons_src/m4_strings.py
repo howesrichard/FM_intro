@@ -3,7 +3,8 @@ from _dsl import module, concept, problem
 MODULE = module(
     "strings", "Working with strings", "4_string_operations.ipynb",
     """
-Financial data is full of text: tickers, company names, dates, headlines, lines of a CSV file.
+Financial data is full of text: tickers, company names, dates, headlines, lines of a CSV file
+(a plain-text spreadsheet: one row per line, with commas between the values).
 This module covers building strings, searching them, taking them apart and cleaning them up.
 """,
     [
@@ -32,7 +33,7 @@ With the values shown it should be `Apple Inc. (AAPL)`.
                     variants=['company_name = "BHP Group"\nstock_symbol = "BHP"'],
                     solution='full_name = company_name + " (" + stock_symbol + ")"',
                     check="""
-expect_var("full_name", given["company_name"] + " (" + given["stock_symbol"] + ")", str, reveal=False)
+expect_var("full_name", given["company_name"] + " (" + given["stock_symbol"] + ")", str)
 """,
                     hints=['You need four `+` signs joining five pieces: the name, `" ("`, the symbol and `")"`.'],
                     wrong=['full_name = "Apple Inc. (AAPL)"', 'full_name = company_name + "(" + stock_symbol + ")"']),
@@ -44,7 +45,7 @@ Create `label` by joining the given `stock_symbol`, the text `" x "` and the giv
                     variants=['stock_symbol = "CBA"\nshares = 15'],
                     solution='label = stock_symbol + " x " + str(shares)',
                     check="""
-expect_var("label", given["stock_symbol"] + " x " + str(given["shares"]), str, reveal=False)
+expect_var("label", given["stock_symbol"] + " x " + str(given["shares"]), str)
 """,
                     hints=["Joining a string to an integer raises a `TypeError`.", "Convert the number with `str(shares)`."]),
         ]),
@@ -63,7 +64,7 @@ After a colon inside the brackets you can say how a number should be formatted:
 
 - `{x:.2f}` two decimal places: `150.75`
 - `{x:,.2f}` two decimal places with thousands separators: `1,234,567.50`
-- `{x:.1%}` as a percentage with one decimal place: `0.0525` becomes `5.2%`
+- `{x:.1%}` as a percentage with one decimal place: `0.0532` becomes `5.3%`
 
 ```
 print(f"Value: ${1234567.5:,.2f}")     # Value: $1,234,567.50
@@ -83,7 +84,7 @@ AAPL closed at $150.80
                     variants=['stock_symbol = "RIO"\nclose_price = 121.456'],
                     solution='message = f"{stock_symbol} closed at ${close_price:.2f}"',
                     check="""
-expect_var("message", f"{given['stock_symbol']} closed at ${given['close_price']:.2f}", str, reveal=False)
+expect_var("message", f"{given['stock_symbol']} closed at ${given['close_price']:.2f}", str)
 """,
                     hints=['Start with `f"{stock_symbol} closed at ..."`.', "Two decimal places is `{close_price:.2f}`. The dollar sign is ordinary text in front of the bracket."]),
             problem("report", "A one-line report", """
@@ -98,7 +99,7 @@ Portfolio: $1,250,000.00 (return 8.4%)
                     variants=["portfolio_value = 98765.432\nportfolio_return = -0.125"],
                     solution='print(f"Portfolio: ${portfolio_value:,.2f} (return {portfolio_return:.1%})")',
                     check="""
-expect_output(f"Portfolio: ${given['portfolio_value']:,.2f} (return {given['portfolio_return']:.1%})", reveal=False)
+expect_output(f"Portfolio: ${given['portfolio_value']:,.2f} (return {given['portfolio_return']:.1%})")
 """,
                     hints=["Thousands separators and two decimals: `{portfolio_value:,.2f}`.", "Percentage with one decimal: `{portfolio_return:.1%}`."]),
         ]),
@@ -125,8 +126,8 @@ number of symbols in `n_symbols`.
                     solution='symbol_list = watchlist.split(", ")\nn_symbols = len(symbol_list)',
                     check="""
 want = given["watchlist"].split(", ")
-expect_var("symbol_list", want, list, reveal=False)
-expect_var("n_symbols", len(want), int, reveal=False)
+expect_var("symbol_list", want, list)
+expect_var("n_symbols", len(want), int)
 """,
                     hints=['The separator is a comma followed by a space: `", "`.'],
                     wrong=['symbol_list = watchlist.split(",")\nn_symbols = len(symbol_list)']),
@@ -141,10 +142,10 @@ Split it, then create `symbol` (a string), `price` (a float), `quantity` (an int
                     solution='parts = line.split(",")\nsymbol = parts[0]\nprice = float(parts[1])\nquantity = int(parts[2])\ntrade_value = price * quantity',
                     check="""
 s, p, q = given["line"].split(",")
-expect_var("symbol", s, str, reveal=False)
-expect_var("price", float(p), float, reveal=False)
-expect_var("quantity", int(q), int, reveal=False)
-expect_var("trade_value", float(p) * int(q), reveal=False)
+expect_var("symbol", s, str)
+expect_var("price", float(p), float)
+expect_var("quantity", int(q), int)
+expect_var("trade_value", float(p) * int(q))
 """,
                     hints=['`parts = line.split(",")` gives a list of three strings.', "`parts[0]` is the symbol; convert `parts[1]` with `float()` and `parts[2]` with `int()`."]),
         ]),
@@ -178,8 +179,8 @@ Given a news `headline` and a `keyword`, create:
                     variants=['headline = "Banks fall as rates hold"\nkeyword = "Apple"', 'headline = "Rio Tinto lifts dividend"\nkeyword = "Rio"'],
                     solution="mentioned = keyword in headline\nposition = headline.find(keyword)",
                     check="""
-expect_var("mentioned", given["keyword"] in given["headline"], bool, reveal=False)
-expect_var("position", given["headline"].find(given["keyword"]), int, reveal=False)
+expect_var("mentioned", given["keyword"] in given["headline"], bool)
+expect_var("position", given["headline"].find(given["keyword"]), int)
 """,
                     hints=["`keyword in headline` is already a boolean; store it directly.", "`headline.find(keyword)`"]),
         ]),
@@ -215,7 +216,7 @@ A broker's `rating` is a string. Create `action` according to this table:
                              'elif rating == "sell":\n    action = "Reduce position"\nelse:\n    action = "Review manually"',
                     check="""
 table = {"buy": "Increase position", "strong buy": "Increase position", "hold": "No change", "sell": "Reduce position"}
-expect_var("action", table.get(given["rating"], "Review manually"), str, reveal=False)
+expect_var("action", table.get(given["rating"], "Review manually"), str)
 """,
                     hints=['Start with `if rating == "buy" or rating == "strong buy":`.', "Use `elif` for hold and sell, and a final `else` for everything else."]),
             problem("direction", "Up, down or unchanged", """
@@ -226,7 +227,7 @@ Given yesterday's and today's closing prices, print `up`, `down` or `unchanged`.
                     solution='if today > yesterday:\n    print("up")\nelif today < yesterday:\n    print("down")\nelse:\n    print("unchanged")',
                     check="""
 t, y = given["today"], given["yesterday"]
-expect_output("up" if t > y else "down" if t < y else "unchanged", reveal=False)
+expect_output("up" if t > y else "down" if t < y else "unchanged")
 """,
                     hints=["Three outcomes need `if`, `elif` and `else`."]),
         ]),
@@ -260,7 +261,7 @@ version of `raw_ticker` with no spaces at either end and all letters in upper ca
                     variants=['raw_ticker = "Msft   "'],
                     solution="ticker = raw_ticker.strip().upper()",
                     check="""
-expect_var("ticker", given["raw_ticker"].strip().upper(), str, reveal=False)
+expect_var("ticker", given["raw_ticker"].strip().upper(), str)
 """,
                     hints=["`.strip()` removes the spaces and `.upper()` capitalises.", "Chain them: `raw_ticker.strip().upper()`."]),
             problem("asx", "Count the ASX listings", """
@@ -275,8 +276,8 @@ With the values shown, the output is `BHP`, `CBA`, `WES` on three lines.
                     solution='n_asx = 0\nfor t in tickers:\n    if t.endswith(".AX"):\n        print(t.replace(".AX", ""))\n        n_asx += 1',
                     check="""
 want = [t[:-3] for t in given["tickers"] if t.endswith(".AX")]
-expect_output("\\n".join(want), reveal=False)
-expect_var("n_asx", len(want), int, reveal=False)
+expect_output("\\n".join(want))
+expect_var("n_asx", len(want), int)
 """,
                     hints=['`t.endswith(".AX")` is `True` for the Australian tickers.', 'Remove the suffix with `t.replace(".AX", "")`.'],
                     wrong=['n_asx = 0\nfor t in tickers:\n    if "AX" in t:\n        print(t.replace(".AX", ""))\n        n_asx += 1']),
@@ -314,9 +315,9 @@ For the given `company_name`, create `first_letter`, `last_letter` and `name_len
                     solution="first_letter = company_name[0]\nlast_letter = company_name[-1]\nname_length = len(company_name)",
                     check="""
 c = given["company_name"]
-expect_var("first_letter", c[0], str, reveal=False)
-expect_var("last_letter", c[-1], str, reveal=False)
-expect_var("name_length", len(c), int, reveal=False)
+expect_var("first_letter", c[0], str)
+expect_var("last_letter", c[-1], str)
+expect_var("name_length", len(c), int)
 """,
                     hints=["The first character is at position 0 and the last at position -1."]),
             problem("date", "Take a date apart", """
@@ -327,10 +328,11 @@ expect_var("name_length", len(c), int, reveal=False)
                     variants=['trade_date = "1999-12-01"'],
                     solution="year = int(trade_date[:4])\nmonth = int(trade_date[5:7])\nday = int(trade_date[8:])",
                     check="""
+expect(not calls("split"), "`split` would work, but this problem is practising slicing: use `trade_date[:4]` and so on.")
 y, m, d = (int(x) for x in given["trade_date"].split("-"))
-expect_var("year", y, int, reveal=False)
-expect_var("month", m, int, reveal=False)
-expect_var("day", d, int, reveal=False)
+expect_var("year", y, int)
+expect_var("month", m, int)
+expect_var("day", d, int)
 """,
                     hints=["The year is `trade_date[:4]`.", "The month is `trade_date[5:7]`: position 4 is the hyphen.", "Wrap each slice in `int()`."]),
         ]),
@@ -364,8 +366,8 @@ how many are digits (`n_digits`) and how many are letters (`n_letters`).
                     solution="n_digits = 0\nn_letters = 0\nfor char in code_text:\n    if char.isdigit():\n        n_digits += 1\n    elif char.isalpha():\n        n_letters += 1",
                     check="""
 c = given["code_text"]
-expect_var("n_digits", sum(ch.isdigit() for ch in c), int, reveal=False)
-expect_var("n_letters", sum(ch.isalpha() for ch in c), int, reveal=False)
+expect_var("n_digits", sum(ch.isdigit() for ch in c), int)
+expect_var("n_letters", sum(ch.isalpha() for ch in c), int)
 """,
                     hints=["`for char in code_text:` visits each character in turn.", "Use `char.isdigit()` and `char.isalpha()` to decide which counter to increase."]),
             problem("challenge", "Module challenge: tidy a data row", """
@@ -388,7 +390,7 @@ BHP Group Ltd (BHP): $45.50
                              'summary = f"{name} ({ticker}): ${price:.2f}"',
                     check="""
 n, t, p = given["row"].split("|")
-expect_var("summary", f"{n.strip()} ({t.strip().upper()}): ${float(p):.2f}", str, reveal=False)
+expect_var("summary", f"{n.strip()} ({t.strip().upper()}): ${float(p):.2f}", str)
 """,
                     hints=['Split on `"|"` to get three pieces.', "Clean each piece with `.strip()`; `float()` copes with spaces around a number.",
                            'Assemble the result with an f-string: `f"{name} ({ticker}): ${price:.2f}"`.']),

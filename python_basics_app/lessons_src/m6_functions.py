@@ -67,7 +67,7 @@ result in `fv`.
 expect_call("future_value", (1000, 0.05, 10), 1000 * 1.05 ** 10)
 expect_call("future_value", (250.0, 0.1, 2), 302.5)
 expect_call("future_value", (99, 0.2, 0), 99.0)
-expect_var("fv", 1000 * 1.05 ** 10, reveal=False)
+expect_var("fv", 1000 * 1.05 ** 10)
 """,
                     hints=["Future value = principal × (1 + rate) to the power of years.", "After the function, on an unindented line: `fv = future_value(1000, 0.05, 10)`."]),
         ]),
@@ -92,6 +92,8 @@ b = square_returned(5)    # displays nothing, and b is 25
 
 A function with no `return` gives back `None`. In a model, functions should almost always
 **return** their results, leaving the caller to decide what to print.
+
+(The next problem uses `round(x, 4)`, which rounds a number to 4 decimal places.)
 """, [
             problem("fix", "Fix the function", """
 This function works out the right number but the rest of the program can't use it, so the
@@ -112,13 +114,13 @@ The market-standard bond formula gives the present value of a bond's coupons plu
 value of its face value:
 
 ```
-PV = C * (1 - (1 + r)^-n) / r + F / (1 + r)^n
+PV = C * (1 - (1 + r) ** -n) / r + F / (1 + r) ** n
 ```
 
-- `C` is the annual coupon payment
-- `r` is the discount rate (yield to maturity)
+- `C` is the annual coupon payment (the fixed interest the bond pays each year)
+- `r` is the discount rate (the yield to maturity: the return investors currently require)
 - `n` is the number of years to maturity
-- `F` is the face value
+- `F` is the face value (the lump sum repaid when the bond matures)
 
 A function is the natural home for a formula like this: write it once, test it, then value
 any bond with a single call. Remember that "to the power of" is `**` in Python, and that the
@@ -138,7 +140,7 @@ def pv(C, r, n, F):
 expect_call("bond_valuation", (50, 0.05, 10, 1000), 1000.0)
 expect_call("bond_valuation", (50, 0.06, 10, 1000), pv(50, 0.06, 10, 1000))
 expect_call("bond_valuation", (0, 0.1, 2, 121), 100.0)
-expect_var("bond_value", pv(50, 0.06, 10, 1000), reveal=False)
+expect_var("bond_value", pv(50, 0.06, 10, 1000))
 """,
                     hints=["Translate the formula a piece at a time: the coupons are `C * (1 - (1 + r) ** -n) / r`.",
                            "The face value part is `F / (1 + r) ** n`.",
@@ -175,7 +177,7 @@ Define `future_value(principal, rate, years, periods_per_year=1)`, which returns
 value when interest is compounded `periods_per_year` times a year:
 
 ```
-principal × (1 + rate / periods_per_year) ^ (periods_per_year × years)
+principal * (1 + rate / periods_per_year) ** (periods_per_year * years)
 ```
 
 Called with three arguments, it should compound annually.
@@ -215,8 +217,8 @@ calculate_sum(5, 15, 25, 35)      # 80
 ```
 
 You can loop over `args`, take its `len()`, or pass it to `sum()`, `min()` and `max()`, just
-like any other tuple. (There is a matching `**kwargs` for any number of *keyword* arguments,
-which you will see in library code.)
+like any other tuple. (There is a matching `**kwargs` for arguments passed by name, which you
+will see in library code; you don't need it here.)
 """, [
             problem("average", "Average of any number of returns", """
 Define `average_return(*returns)` that accepts any number of returns and gives back their
@@ -241,17 +243,21 @@ def min_and_max(values):
 low, high = min_and_max([3, 9, 4])
 ```
 
-Notebook 6 uses this to return both the price and the delta of a call option from the
-Black-Scholes model:
+Notebook 6 uses this for the Black-Scholes model, the standard formula for pricing an
+**option**: a contract giving the right to buy a share (a *call*) at a fixed *strike* price on
+a future date. The model gives the option's price and its **delta**, how much that price moves
+when the share price moves by $1. You don't need to follow the maths to write the function:
+treat the formula as a recipe. In Python it is:
 
 ```
-C  = S * N(d1) - X * e^(-r * T) * N(d2)
-d1 = (log(S / X) + (r + sigma^2 / 2) * T) / (sigma * sqrt(T))
-d2 = d1 - sigma * sqrt(T)
+d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))
+d2 = d1 - sigma * math.sqrt(T)
+price = S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)
+delta = norm.cdf(d1)
 ```
 
-where `N` is the cumulative standard normal distribution and the delta of the call is `N(d1)`.
-The pieces you need come from two libraries:
+`norm.cdf(x)` is the cumulative standard normal distribution, written `N(x)` in textbooks: the
+probability that a standard normal variable is below `x`. The pieces come from two libraries:
 
 ```
 import math
@@ -276,9 +282,13 @@ expect_call("price_summary", ([150.75, 153.3, 149.5, 155.0],), (149.5, 155.0, 5.
 expect_call("price_summary", ([10.0, 4.0, 7.0],), (4.0, 10.0, 6.0))
 """,
                     hints=["`min(prices)` and `max(prices)` do the searching for you.", "Return all three, separated by commas."]),
-            problem("bs", "Black-Scholes call price and delta", """
-Define `black_scholes_call(S, X, T, r, sigma)` that returns two values: the price of a
-European call option and its delta, using the formulas above.
+            problem("bs", "Black-Scholes call price and delta (a stretch)", """
+This one has more finance in it than the rest of the module. The formula is given above, so
+copy it in and put your attention on the function: its parameters, returning two values, and
+unpacking them.
+
+Define `black_scholes_call(S, X, T, r, sigma)` that returns two values: the price of a call
+option and its delta, using the formulas above.
 
 - `S` current stock price, `X` strike price
 - `T` time to maturity in years, `r` risk-free rate, `sigma` volatility
@@ -336,7 +346,7 @@ result in `payment`.
                           "    return principal * monthly_rate / (1 - (1 + monthly_rate) ** -n)",
                     solution="payment = loan_payment(principal=500000, annual_rate=0.06, years=30)",
                     check=_KW_CHECK + """
-expect_var("payment", given["loan_payment"](500000, 0.06, 30), reveal=False)
+expect_var("payment", given["loan_payment"](500000, 0.06, 30))
 """,
                     hints=["Name each argument: `loan_payment(principal=..., annual_rate=..., years=...)`.", "6% is written `0.06`."],
                     wrong=["payment = loan_payment(500000, 0.06, 30)", "payment = loan_payment(principal=500000, annual_rate=6, years=30)"]),

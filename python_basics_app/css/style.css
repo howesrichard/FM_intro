@@ -150,7 +150,7 @@ button.ws-file:hover { background: var(--accent-soft); }
 .ws-open { background: var(--accent-soft); }
 .ws-editor { border-bottom: 1px solid var(--line); }
 .ws-editor-name { font-family: var(--mono); text-transform: none; letter-spacing: 0; color: var(--ink); }
-.ws-editor-host .CodeMirror-scroll { min-height: 90px; max-height: 260px; }
+.ws-editor-host .CodeMirror-scroll { min-height: 170px; max-height: 360px; }
 .ws-editor-host textarea { display: block; width: 100%; min-height: 120px; border: 0; padding: 10px; font-family: var(--mono); font-size: 0.875rem; outline: none; resize: vertical; }
 .ws-term { flex: 1; min-height: 240px; max-height: 380px; overflow-y: auto; background: #101a26; color: #e6edf3; padding: 10px 12px; font-family: var(--mono); font-size: 0.84rem; line-height: 1.5; cursor: text; }
 .ws-screen { white-space: pre-wrap; word-break: break-word; tab-size: 8; }

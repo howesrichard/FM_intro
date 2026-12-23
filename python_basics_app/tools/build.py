@@ -16,17 +16,19 @@ sys.path.insert(0, str(SRC))
 
 
 def _inline(text):
-    parts = re.split(r"(`[^`]+`)", text)
-    out = []
-    for part in parts:
-        if len(part) > 1 and part.startswith("`") and part.endswith("`"):
-            out.append("<code>" + html.escape(part[1:-1], quote=False) + "</code>")
-        else:
-            part = html.escape(part, quote=False)
-            part = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", part)
-            part = re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])", r"<em>\1</em>", part)
-            out.append(part)
-    return "".join(out)
+    # Code spans are set aside first so that * inside them is left alone, then bold and italic
+    # are applied to the whole line, so that **`code`** works, and the spans are put back.
+    spans = []
+
+    def keep(match):
+        spans.append("<code>" + html.escape(match.group(1), quote=False) + "</code>")
+        return f"\x00{len(spans) - 1}\x00"
+
+    text = re.sub(r"`([^`]+)`", keep, text)
+    text = html.escape(text, quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])", r"<em>\1</em>", text)
+    return re.sub(r"\x00(\d+)\x00", lambda m: spans[int(m.group(1))], text)
 
 
 def markdown(text):

@@ -15,7 +15,7 @@ What the student is asked to do, in markdown.
             variants=["cash = 5000\nshares = 10\nprice = 20"],
             solution="cost = shares * price\ncash = cash - cost",
             check="""
-expect_var("cost", given["shares"] * given["price"], reveal=False)
+expect_var("cost", given["shares"] * given["price"])
 """,
             hints=["`cost = shares * price`"],
             wrong=["cost = 6000\ncash = 4000"]),
@@ -49,8 +49,8 @@ A check passes if it finishes without a failure. These names are available:
 | `code` | The student's source code |
 | `expect(condition, message)` | Fail with `message` unless `condition` is true |
 | `var(name, types=None)` | Fetch a variable, failing helpfully if it is missing or the wrong type |
-| `expect_var(name, expected, types=None, reveal=True)` | The variable must equal `expected`. With `reveal=False` the message doesn't give the answer away. Floats are compared with a small tolerance. |
-| `expect_output(text, reveal=True)` | The printed output must match, ignoring trailing spaces and blank lines at the ends |
+| `expect_var(name, expected, types=None)` | The variable must equal `expected`; the message shows both values. Floats are compared with a small tolerance. |
+| `expect_output(text)` | The printed output must match, ignoring trailing spaces and blank lines at the ends; the message shows both |
 | `expect_in_output(text)` | The output must contain `text` |
 | `expect_printed_number(x)` | Some printed line must be, or end with, a number close to `x` |
 | `out_lines()` | The non-blank printed lines |
@@ -121,6 +121,7 @@ The checks available, with paths relative to the home folder unless noted:
 | `committed` / `not_committed`, path | The file is in the latest commit (path relative to `repo`) |
 | `committed_contains` / `committed_lacks`, path, text | About the committed version of the file |
 | `message_matches`, pattern, description | The latest commit message matches |
+| `message_meaningful` | The latest commit message isn't a throwaway such as `stuff` |
 | `merged` / `not_merged`, branch | Whether the branch's work is in the current branch |
 | `merge_commit` | The latest commit has two parents |
 | `no_markers`, path | The file has no conflict markers |

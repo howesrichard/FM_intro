@@ -130,11 +130,14 @@ const Workspace = (() => {
       screen.append(copy, text + suffix + "\n");
     }
 
+    // Lines entered while a command is still running (a slow `python`, say) wait their turn,
+    // as they would in a real terminal, instead of being lost or glued to the next line.
+    const waiting = [];
     async function submit(text) {
-      if (busy) return;
+      input.value = "";
+      if (busy) { waiting.push(text); return; }
       busy = true;
       echo(text);
-      input.value = "";
       if (text.trim()) typed.push(text);
       historyIndex = -1;
       const result = await shell.exec(text);
@@ -142,12 +145,14 @@ const Workspace = (() => {
       write(result.segments);
       busy = false;
       await refresh();
+      if (waiting.length) submit(waiting.shift());
     }
     function interrupt() {
       if (busy) return;
       echo(input.value, "^C");
       input.value = "";
-      shell.interrupt();
+      const mode = shell.interrupt();
+      if (mode === "python") screen.append("KeyboardInterrupt\n");   // real Python stays at >>>
       showPrompt();
     }
 

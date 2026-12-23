@@ -33,9 +33,9 @@ Correct it in the list, then create `first_price` and `last_price` from the corr
                     check="""
 want = list(given["prices"])
 want[2] = 149.5
-expect_var("prices", want, list, reveal=False)
-expect_var("first_price", want[0], reveal=False)
-expect_var("last_price", want[-1], reveal=False)
+expect_var("prices", want, list)
+expect_var("first_price", want[0])
+expect_var("last_price", want[-1])
 """,
                     hints=["The third item is at position 2.", "`prices[2] = 149.5` replaces it. The last item is `prices[-1]`."]),
             problem("recent", "The most recent prices", """
@@ -47,8 +47,8 @@ return from the first of those three prices to the last (the change divided by t
                     solution="last_three = prices[-3:]\nperiod_return = (last_three[-1] - last_three[0]) / last_three[0]",
                     check="""
 w = given["prices"][-3:]
-expect_var("last_three", w, list, reveal=False)
-expect_var("period_return", (w[-1] - w[0]) / w[0], reveal=False)
+expect_var("last_three", w, list)
+expect_var("period_return", (w[-1] - w[0]) / w[0])
 """,
                     hints=["`prices[-3:]` is a slice holding the last three items.", "Return = (end − start) / start."]),
         ]),
@@ -83,7 +83,7 @@ Update the given `watchlist`: add `"NVDA"` to the end and remove `"MSFT"`.
                     solution='watchlist.append("NVDA")\nwatchlist.remove("MSFT")',
                     check="""
 want = [s for s in given["watchlist"] if s != "MSFT"] + ["NVDA"]
-expect_var("watchlist", want, list, reveal=False)
+expect_var("watchlist", want, list)
 """,
                     hints=['`watchlist.append("NVDA")` on a line of its own.', '`watchlist.remove("MSFT")`'],
                     wrong=['watchlist = watchlist.append("NVDA")']),
@@ -100,8 +100,8 @@ Then create `average_return`, the mean of those returns.
                     check="""
 p = given["prices"]
 want = [(p[i] - p[i - 1]) / p[i - 1] for i in range(1, len(p))]
-expect_var("returns", want, list, reveal=False)
-expect_var("average_return", sum(want) / len(want), reveal=False)
+expect_var("returns", want, list)
+expect_var("average_return", sum(want) / len(want))
 """,
                     hints=["Start with `returns = []`.", "Loop `for i in range(1, len(prices)):` and append each return.",
                            "The mean is `sum(returns) / len(returns)`."]),
@@ -126,9 +126,20 @@ symbol, name, price = stock_info
 ```
 
 The number of names on the left must match the number of items in the tuple.
+
+A list of tuples is a common way to hold records, and a `for` loop can unpack each one as it
+goes:
+
+```
+holdings = [("AAPL", 10), ("MSFT", 5)]
+
+for symbol, shares in holdings:
+    print(symbol, shares)
+```
 """, [
             problem("unpack", "Unpack a quote", """
-`quote` holds a symbol, a bid price and an ask price. Unpack it into `symbol`, `bid` and
+`quote` holds a symbol, a bid price (what buyers are offering) and an ask price (what sellers
+are asking). Unpack it into `symbol`, `bid` and
 `ask`, then create `spread` (ask minus bid) and `mid`, the midpoint of the two prices.
 """,
                     setup='quote = ("AAPL", 150.70, 150.80)',
@@ -136,11 +147,11 @@ The number of names on the left must match the number of items in the tuple.
                     solution="symbol, bid, ask = quote\nspread = ask - bid\nmid = (bid + ask) / 2",
                     check="""
 s, b, a = given["quote"]
-expect_var("symbol", s, str, reveal=False)
-expect_var("bid", b, reveal=False)
-expect_var("ask", a, reveal=False)
-expect_var("spread", a - b, reveal=False)
-expect_var("mid", (a + b) / 2, reveal=False)
+expect_var("symbol", s, str)
+expect_var("bid", b)
+expect_var("ask", a)
+expect_var("spread", a - b)
+expect_var("mid", (a + b) / 2)
 """,
                     hints=["`symbol, bid, ask = quote` unpacks all three at once.", "The midpoint is the average: `(bid + ask) / 2`."]),
             problem("immutable", "You can't change a tuple", """
@@ -156,7 +167,7 @@ with the same symbol and company name, taken from `stock_info`, and the price `1
                     check="""
 g = given["stock_info"]
 expect(ns.get("stock_info") == g, "Leave `stock_info` as it was.")
-expect_var("updated_info", (g[0], g[1], 151.0), tuple, reveal=False)
+expect_var("updated_info", (g[0], g[1], 151.0), tuple)
 """,
                     hints=["Delete the line that causes the error.", "Build a new tuple in round brackets: `(stock_info[0], stock_info[1], 151.0)`."]),
         ]),
@@ -180,7 +191,8 @@ if "TSLA" in stock_prices:
 ```
 
 `len(stock_prices)` gives the number of pairs, and `for symbol, price in stock_prices.items():`
-loops over them.
+loops over them. `stock_prices.keys()` and `stock_prices.values()` give just the keys or just
+the values, so `sum(stock_prices.values())` adds up all the prices.
 """, [
             problem("update", "Update the price board", """
 Make three changes to the given `stock_prices` dictionary:
@@ -197,7 +209,7 @@ want = dict(given["stock_prices"])
 want["GOOGL"] = 2820.0
 want["AMZN"] = 3400.0
 del want["MSFT"]
-expect_var("stock_prices", want, dict, reveal=False)
+expect_var("stock_prices", want, dict)
 """,
                     hints=["Modifying and adding use the same syntax: `stock_prices[key] = value`.", 'Remove with `del stock_prices["MSFT"]`.']),
             problem("safe", "A safe lookup", """
@@ -227,8 +239,8 @@ Loop over `stock_prices` to find the stock with the highest price. Store its sym
                     check="""
 d = given["stock_prices"]
 best = max(d, key=d.get)
-expect_var("top_symbol", best, str, reveal=False)
-expect_var("top_price", d[best], reveal=False)
+expect_var("top_symbol", best, str)
+expect_var("top_price", d[best])
 """,
                     hints=["Keep track of the best seen so far: start with `top_price = 0`.",
                            "Inside the loop, if this price beats `top_price`, update both `top_symbol` and `top_price`."]),
@@ -258,14 +270,15 @@ a.difference(b)       # in a but not b:   {'AAPL'}
 Use `set(some_list)` to turn a list into a set first.
 """, [
             problem("unique", "All the symbols", """
-Two desks each give you a list of the symbols they hold, with repeats. Create `all_symbols`,
+Two trading desks (teams of traders) each give you a list of the symbols they hold, with
+repeats. Create `all_symbols`,
 a set of every different symbol across both lists.
 """,
                     setup='list1 = ["AAPL", "GOOGL", "MSFT", "AAPL"]\nlist2 = ["AMZN", "GOOGL", "TSLA", "MSFT"]',
                     variants=['list1 = ["BHP"]\nlist2 = ["BHP", "RIO", "RIO"]'],
                     solution="all_symbols = set(list1).union(set(list2))",
                     check="""
-expect_var("all_symbols", set(given["list1"]) | set(given["list2"]), set, reveal=False)
+expect_var("all_symbols", set(given["list1"]) | set(given["list2"]), set)
 """,
                     hints=["Convert each list with `set(...)`.", "`set(list1).union(set(list2))`"]),
             problem("overlap", "Compare two portfolios", """
@@ -280,9 +293,9 @@ expect_var("all_symbols", set(given["list1"]) | set(given["list2"]), set, reveal
                     solution="common = fund_a.intersection(fund_b)\nonly_a = fund_a.difference(fund_b)\nn_total = len(fund_a.union(fund_b))",
                     check="""
 a, b = given["fund_a"], given["fund_b"]
-expect_var("common", a & b, set, reveal=False)
-expect_var("only_a", a - b, set, reveal=False)
-expect_var("n_total", len(a | b), int, reveal=False)
+expect_var("common", a & b, set)
+expect_var("only_a", a - b, set)
+expect_var("n_total", len(a | b), int)
 """,
                     hints=["Both: `intersection`. A but not B: `difference`. Either: `union`.", "`len(...)` counts the items in a set."]),
         ]),
@@ -311,9 +324,9 @@ Finally create `largest`, the symbol of the position with the greatest value.
                              "for symbol, value in position_values.items():\n    if value > best:\n        best = value\n        largest = symbol",
                     check="""
 want = {s: n * given["prices"][s] for s, n in given["holdings"]}
-expect_var("position_values", want, dict, reveal=False)
-expect_var("total_value", sum(want.values()), reveal=False)
-expect_var("largest", max(want, key=want.get), str, reveal=False)
+expect_var("position_values", want, dict)
+expect_var("total_value", sum(want.values()))
+expect_var("largest", max(want, key=want.get), str)
 """,
                     hints=["Start with an empty dictionary: `position_values = {}`.",
                            "`for symbol, shares in holdings:` unpacks each tuple as it loops.",

@@ -137,7 +137,8 @@ expect_printed_number(math.log(1.05))
                     wrong=["print(0.04879016416943205)"]),
             problem("vol", "Annualising volatility", """
 A share has a daily volatility of 1.2% (`0.012`). Print its annualised volatility: the daily
-figure multiplied by the square root of 252, the number of trading days in a year.
+figure multiplied by the square root of 252, the number of trading days in a year. Use
+`math.sqrt` for the square root.
 """,
                     solution="import math\nprint(0.012 * math.sqrt(252))",
                     check="""

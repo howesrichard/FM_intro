@@ -28,7 +28,20 @@ Two details matter a great deal:
 - the lines that belong to them are **indented** by four spaces. Indentation is how Python
   knows which lines are inside the block.
 
-The `else` part is optional.
+The editor indents for you after a colon. To leave the block, press Backspace once at the
+start of a new line to get back to the margin, and carry on typing there.
+
+The `else` part is optional. When there are more than two cases, `elif` ("else if") adds
+further conditions in between:
+
+```
+if change > 0:
+    print("up")
+elif change < 0:
+    print("down")
+else:
+    print("unchanged")
+```
 """, [
             problem("threshold", "Above or below?", """
 Using the given `stock_price` and `threshold`, print `Above` if the price is greater than the
@@ -39,7 +52,7 @@ threshold, and `Below` otherwise.
                     solution='if stock_price > threshold:\n    print("Above")\nelse:\n    print("Below")',
                     check="""
 expect_uses("If", "Use an `if` statement.")
-expect_output("Above" if given["stock_price"] > given["threshold"] else "Below", reveal=False)
+expect_output("Above" if given["stock_price"] > given["threshold"] else "Below")
 """,
                     hints=["Start with `if stock_price > threshold:` and don't forget the colon.",
                            "Indent the `print` lines by four spaces."],
@@ -52,7 +65,7 @@ An analyst has a `target_price` for a share. Create a variable `signal` that hol
                     variants=["current_price = 55.0\ntarget_price = 50.0", "current_price = 50.0\ntarget_price = 50.0"],
                     solution='if current_price < target_price:\n    signal = "BUY"\nelse:\n    signal = "HOLD"',
                     check="""
-expect_var("signal", "BUY" if given["current_price"] < given["target_price"] else "HOLD", str, reveal=False)
+expect_var("signal", "BUY" if given["current_price"] < given["target_price"] else "HOLD", str)
 """,
                     hints=["You can assign to a variable inside each branch of the `if`."],
                     wrong=['signal = "BUY"']),
@@ -87,7 +100,7 @@ Loop over the given `prices` and print each one on its own line.
                     solution="for price in prices:\n    print(price)",
                     check="""
 expect_uses("For", "Use a `for` loop.")
-expect_output("\\n".join(str(p) for p in given["prices"]), reveal=False)
+expect_output("\\n".join(str(p) for p in given["prices"]))
 """,
                     hints=["`for price in prices:` then an indented `print(price)`."]),
             problem("sum", "Total dividends", """
@@ -102,7 +115,7 @@ variable called `total`.
                     check="""
 expect_uses("For", "Use a `for` loop to add up the dividends.")
 expect(not calls("sum"), "Practise the loop here rather than using `sum()`.")
-expect_var("total", sum(given["dividends"]), reveal=False)
+expect_var("total", sum(given["dividends"]))
 """,
                     hints=["Create `total = 0` before the loop.", "Inside the loop, add the current item: `total += d`."]),
         ]),
@@ -132,7 +145,7 @@ AAPL 150.75
                     solution="for symbol, price in stock_prices.items():\n    print(symbol, price)",
                     check="""
 expect_uses("For", "Use a `for` loop.")
-expect_output("\\n".join(f"{s} {p}" for s, p in given["stock_prices"].items()), reveal=False)
+expect_output("\\n".join(f"{s} {p}" for s, p in given["stock_prices"].items()))
 """,
                     hints=["`for symbol, price in stock_prices.items():`", "`print(symbol, price)` prints both with a space between."]),
             problem("value", "Value a portfolio", """
@@ -143,7 +156,7 @@ its price. Create `portfolio_value`, the total value of the portfolio.
                     variants=['holdings = {"BHP": 100, "CBA": 20}\nprices = {"CBA": 110.0, "BHP": 45.0, "WES": 60.0}'],
                     solution="portfolio_value = 0\nfor symbol, shares in holdings.items():\n    portfolio_value += shares * prices[symbol]",
                     check="""
-expect_var("portfolio_value", sum(n * given["prices"][s] for s, n in given["holdings"].items()), reveal=False)
+expect_var("portfolio_value", sum(n * given["prices"][s] for s, n in given["holdings"].items()))
 """,
                     hints=["Loop over `holdings.items()` to get each symbol and its number of shares.",
                            "Inside the loop, look the price up with `prices[symbol]`."]),
@@ -163,7 +176,8 @@ in a list, which is useful when you need to compare an item with its neighbour.
 """, [
             problem("compound", "Year by year", """
 An account starts with `balance` and earns `rate` interest each year. Use a `for` loop with
-`range()` to print the balance at the end of each of the first `years` years, one per line.
+`range()` to print the balance at the end of each year, one per line, for the number of years
+given as `years`.
 
 With the values shown, the first two lines of output are `1050.0` and `1102.5`.
 """,
@@ -228,7 +242,7 @@ b, n = given["principal"], 0
 while b < 2 * given["principal"]:
     b *= 1 + given["rate"]
     n += 1
-expect_var("years", n, int, reveal=False)
+expect_var("years", n, int)
 """,
                     hints=["Start with `balance = principal` and `years = 0`.",
                            "Keep looping `while balance < 2 * principal:`.",
@@ -250,7 +264,7 @@ s, n = given["savings"] * (1 + given["rate"]), 0
 while s >= given["withdrawal"]:
     s = (s - given["withdrawal"]) * (1 + given["rate"])
     n += 1
-expect_var("n_withdrawals", n, int, reveal=False)
+expect_var("n_withdrawals", n, int)
 """,
                     hints=["Each year: add interest first, then withdraw if there is enough.",
                            "One approach: add the first year's interest before the loop, then loop `while savings >= withdrawal:`, "
@@ -284,7 +298,7 @@ trades of more than `limit` shares.
                     variants=["trade_sizes = [5, 6, 7]\nlimit = 1", "trade_sizes = [5, 6, 7]\nlimit = 7"],
                     solution="n_large = 0\nfor size in trade_sizes:\n    if size > limit:\n        n_large += 1",
                     check="""
-expect_var("n_large", sum(1 for s in given["trade_sizes"] if s > given["limit"]), int, reveal=False)
+expect_var("n_large", sum(1 for s in given["trade_sizes"] if s > given["limit"]), int)
 """,
                     hints=["Start a counter at zero.", "Loop over the trades; inside the loop, `if size > limit:` add 1 to the counter."]),
             problem("challenge", "Module challenge: up days and down days", """
@@ -300,8 +314,8 @@ The first day has no previous day, so it isn't counted.
                              "    if prices[i] < prices[i - 1]:\n        down_days += 1",
                     check="""
 p = given["prices"]
-expect_var("up_days", sum(1 for i in range(1, len(p)) if p[i] > p[i - 1]), int, reveal=False)
-expect_var("down_days", sum(1 for i in range(1, len(p)) if p[i] < p[i - 1]), int, reveal=False)
+expect_var("up_days", sum(1 for i in range(1, len(p)) if p[i] > p[i - 1]), int)
+expect_var("down_days", sum(1 for i in range(1, len(p)) if p[i] < p[i - 1]), int)
 """,
                     hints=["Loop over positions rather than items: `for i in range(1, len(prices)):`.",
                            "Today's price is `prices[i]` and yesterday's is `prices[i - 1]`.",

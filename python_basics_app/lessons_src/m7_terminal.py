@@ -24,8 +24,9 @@ The **terminal** is a window where you control the computer by typing commands r
 clicking. It looks austere, but it is fast, precise and repeatable, and it is how you will run
 Python scripts and use git throughout the course.
 
-The terminal here behaves like the one in GitHub Codespaces (a Linux terminal running a shell
-called *bash*). It works on a practice folder that lives only in this page, so you cannot
+The terminal here behaves like the one in GitHub Codespaces, the online version of the VS Code
+editor you will use in the course. It is a Linux terminal running *bash*, the program that
+reads your commands. It works on a practice folder that lives only in this page, so you cannot
 break anything: experiment freely, and press **Reset** to start a problem again.
 """,
     concepts=[
@@ -58,7 +59,9 @@ Find out which folder you are in with `pwd`, then list its contents with `ls`.
                  solution=["pwd", "ls"],
                  hints=["Type `pwd` and press Enter, then `ls` and press Enter."]),
             task("hidden", "Find the hidden file", """
-This folder contains a hidden file. List the folder again, this time showing hidden files too.
+This folder contains a hidden file: one whose name starts with a dot, which plain `ls` leaves
+out. (The Files panel on the left shows it, as VS Code would.) List the folder again with the
+option that shows hidden files too.
 """,
                  files=files(), cwd="~/finma",
                  checks=[["ran", r"^ls\s+-\w*a", "listed the folder with the `-a` option"]],
@@ -228,7 +231,8 @@ Because a wildcard can match more than you meant, the `ls`-first habit matters m
 `ls *.tmp`, check that the list is exactly what you expect, and only then run `rm *.tmp`.
 
 (In this practice terminal, **Reset** brings everything back. A real terminal has no such button,
-which is one of the reasons to keep your work under version control with git.)
+which is one of the reasons to keep your work in git, which remembers every saved version of
+your files. Git is the next module.)
 """, [
             task("tidy", "Tidy up", """
 Delete the file `old_notes.txt` and the whole `scratch` folder. Leave everything else alone.

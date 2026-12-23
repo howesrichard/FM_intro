@@ -14,18 +14,20 @@ import contextlib
 import io
 import json
 import math
+import re
 
 STUDENT_FILE = "<your code>"
 MAX_OUTPUT = 20000
 
 HINTS = {
     "NameError": "Python doesn't recognise a name. Check the spelling and capitalisation, "
-                 "and that the variable is created before the line that uses it. "
+                 "and that the name is given a value before the line that uses it. "
                  "Text needs quotes around it.",
     "SyntaxError": "Python couldn't understand this line. Look for a missing bracket, quote, "
-                   "comma or colon on this line or the one before it.",
-    "IndentationError": "The spacing at the start of a line is wrong. Lines inside an `if`, `for`, "
-                        "`while` or `def` must be indented by the same amount (4 spaces).",
+                   "comma or colon on this line or the one before it. Text needs quotes around it.",
+    "IndentationError": "The spacing at the start of a line is wrong. Lines inside a block (after a "
+                        "line ending in a colon) must all be indented by the same amount, 4 spaces. "
+                        "To leave the block, delete the indent (Backspace) before typing the next line.",
     "TypeError": "A value of the wrong type was used, for example adding a string to a number, "
                  "or calling a function with the wrong number of arguments.",
     "ZeroDivisionError": "Something was divided by zero.",
@@ -76,10 +78,45 @@ def _format_error(exc, code):
             tb = tb.tb_next
         msg = str(exc)
         parts.append(f"{name}: {msg}" if msg else name)
-    hint = HINTS.get(name)
+    hint = _specific_hint(exc, name, code) or HINTS.get(name)
     if name == "TabError":
         hint = HINTS["IndentationError"]
     return {"type": name, "text": "\n".join(parts), "hint": hint}
+
+
+_LIBRARIES = {"math", "random", "statistics", "datetime", "json", "csv", "os", "scipy", "numpy", "pandas", "np", "pd"}
+
+
+def _specific_hint(exc, name, code):
+    """A hint matched to the common beginner mistakes behind an error, or None for the generic one."""
+    msg = str(exc)
+    if name == "NameError":
+        found = re.search(r"name '(\w+)' is not defined", msg)
+        word = found.group(1) if found else ""
+        if word in ("np", "pd"):
+            return f"`{word}` is the usual short name for a library: it needs `import numpy as np` or `import pandas as pd` first."
+        if word in _LIBRARIES:
+            return f"`{word}` is a library: put `import {word}` at the top of your code before using it."
+        if word.lower() in ("true", "false", "none"):
+            right = {"true": "True", "false": "False", "none": "None"}[word.lower()]
+            return f"Python spells it with a capital letter: `{right}`."
+        if re.search(rf"print\s*\([^\"'()]*\b{re.escape(word)}\b", code):
+            return (f"Python read `{word}` as the name of a variable. If you meant it as text, "
+                    f"put quotes around the whole text: `print(\"...\")`.")
+    elif name == "TypeError":
+        if "^" in msg:
+            return "In Python `^` is not \"to the power of\". Use `**`: `2 ** 3` is 8."
+        if "NoneType" in msg:
+            return ("One of the values here is `None`, which is what a function gives back when it has no "
+                    "`return`. Check that the function returns its answer rather than printing it.")
+    elif name == "ValueError" and "values to unpack" in msg:
+        if re.search(r"for\s+\w+\s*,\s*\w+\s+in\b", code):
+            return ("A loop with two names, `for key, value in ...`, needs pairs to unpack. Looping over a "
+                    "dictionary gives only its keys: add `.items()` to get key and value together.")
+        return "The number of names on the left doesn't match the number of values on the right."
+    elif name == "SyntaxError" and "comma" in msg and re.search(r"print\s*\([^\"']*\)?\s*$", (exc.text or "").strip()):
+        return "If this is text you want to show, it needs quotes around the whole of it: `print(\"Hello, world!\")`."
+    return None
 
 
 def execute(code, setup=""):
@@ -167,32 +204,28 @@ class _Checker:
                           f"{type(value).__name__} ({_show(value, 60)}).")
         return value
 
-    def expect_var(self, name, expected, types=None, reveal=True, tol=1e-6):
+    def expect_var(self, name, expected, types=None, tol=1e-6):
+        """Expected values are always shown: a student who can see the difference between
+        their value and the right one learns the point faster than one left guessing."""
         if types is None and not isinstance(expected, (int, float)):
             types = type(expected)
         value = self.var(name, types)
         ok = approx(value, expected, tol) if not isinstance(expected, (int, float)) or isinstance(expected, bool) \
             else (isinstance(value, (int, float)) and not isinstance(value, bool) and approx(value, expected, tol))
         if not ok:
-            if reveal:
-                self.fail(f"`{name}` should be {_show(expected)}, but it is {_show(value)}.")
-            self.fail(f"`{name}` doesn't have the right value (yours is {_show(value)}). "
-                      f"Re-read the question and check your working.")
+            self.fail(f"`{name}` should be {_show(expected)}, but it is {_show(value)}.")
 
     # -- printed output ---------------------------------------------------
     def out_lines(self):
         return [ln.strip() for ln in self.out.splitlines() if ln.strip()]
 
-    def expect_output(self, expected, reveal=True):
+    def expect_output(self, expected):
         expected = str(expected)
         if not self.out.strip():
             self.fail("Your code didn't print anything. Use `print(...)` to show your answer.")
         if _norm_output(self.out) != _norm_output(expected):
-            if reveal:
-                self.fail("The printed output isn't quite right.\nExpected:\n"
-                          f"{_norm_output(expected)}\nYours:\n{_norm_output(self.out)}")
-            self.fail("The printed output isn't right for these values. "
-                      "Check the wording, spacing and number formatting asked for.")
+            self.fail("The printed output isn't quite right.\nExpected:\n"
+                      f"{_norm_output(expected)}\nYours:\n{_norm_output(self.out)}")
 
     def expect_in_output(self, text, msg=None):
         if str(text) not in self.out:
@@ -329,6 +362,36 @@ def run(code, setup="", files=None):
     return {"stdout": out, "error": error}
 
 
+def _has_literals(code):
+    """True if the code contains a number other than the small ones that appear in ordinary
+    code (0, 1, 2, 100 and the like), which suggests a value was typed in from the question."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return False
+    return any(isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool)
+               and n.value not in (0, 1, 2, 3, 4, 10, 100, 1000, 0.5) for n in ast.walk(tree))
+
+
+# Code patterns that run without error but never do what the student meant. Explained in front
+# of the check's own message when a check fails.
+_TRAPS = [
+    (r"==\s*(\"[^\"]*\"|'[^']*')\s+or\s+(\"[^\"]*\"|'[^']*')",
+     "`x == \"a\" or \"b\"` doesn't do what it looks like. Python reads it as `(x == \"a\") or \"b\"`, "
+     "and a non-empty string counts as true, so the condition is always true. Write `x == \"a\" or x == \"b\"`."),
+    (r"\b(\w+)\s*=\s*\1\.(append|sort|reverse|extend|insert|remove|clear|update)\(",
+     "`items = items.append(...)` replaces your list with `None`: `append` changes the list in place and "
+     "returns nothing. Call it on its own line, without the `=`."),
+]
+
+
+def _with_traps(code, message):
+    for pattern, explanation in _TRAPS:
+        if re.search(pattern, code):
+            return explanation + "\n\n" + message
+    return message
+
+
 def check(code, setup="", check="", variants=()):
     """Run the code and its checks: first with the given values shown to the student, then with
     each alternative set of given values (which catches typed-in answers)."""
@@ -338,15 +401,17 @@ def check(code, setup="", check="", variants=()):
         result["feedback"] = "Your code stopped with an error. Fix that first, then check again."
         return result
     if failure:
-        result["feedback"] = failure
+        result["feedback"] = _with_traps(code, failure)
         return result
     for alt in variants:
         _, _, alt_error, alt_failure = _run_check(code, alt, check)
         if alt_error or alt_failure:
             detail = alt_error["text"] if alt_error else alt_failure
-            result["feedback"] = ("Your code gives the right answer for the values shown, but not when "
-                                  "I change the given values. Use the variables in your calculation "
-                                  "rather than typing their values in.\n" + detail)
+            result["feedback"] = _with_traps(code, (
+                "Your code works for the values shown, but I also check it with other given values. "
+                "With these:\n" + alt.strip() + "\n\nit doesn't:\n" + detail +
+                ("\n\nIf you typed the numbers from the question into your code, use the variables instead."
+                 if _has_literals(code) else "")))
             return result
     result["passed"] = True
     result["feedback"] = "Correct!"

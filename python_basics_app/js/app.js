@@ -14,7 +14,7 @@ const el = (tag, attrs = {}, ...children) => {
     else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
     else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
   }
-  for (const child of children.flat()) {
+  for (const child of children.flat(Infinity)) {
     if (child != null && child !== false) node.append(child);
   }
   return node;
@@ -175,6 +175,13 @@ function makeEditor(host, value, onChange, onRun) {
       extraKeys: {
         Tab: (ed) => (ed.somethingSelected() ? ed.indentSelection("add") : ed.replaceSelection("    ", "end")),
         "Shift-Tab": (ed) => ed.indentSelection("subtract"),
+        // Backspace in the indentation removes a whole level, so leaving a block takes one press.
+        Backspace: (ed) => {
+          const cur = ed.getCursor();
+          const before = ed.getLine(cur.line).slice(0, cur.ch);
+          if (ed.somethingSelected() || !before.length || before.trim() || before.length % 4) return CodeMirror.Pass;
+          ed.replaceRange("", { line: cur.line, ch: cur.ch - 4 }, cur);
+        },
         "Ctrl-Enter": onRun, "Cmd-Enter": onRun,
       },
     });
@@ -320,7 +327,7 @@ function renderCodeProblem(problem, number, onSolved) {
     el("div", { class: "actions" },
       el("button", { class: "btn", "data-runs": true, disabled: !!runner.job, onclick: run }, "▶ Run"),
       el("button", { class: "btn primary", "data-runs": true, disabled: !!runner.job, onclick: check }, "Check answer"),
-      el("span", { class: "kbd" }, "Ctrl+Enter runs"),
+      el("span", { class: "kbd" }, (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘" : "Ctrl") + "+Enter runs"),
       el("span", { class: "spacer" }),
       el("button", { class: "btn quiet", onclick: () => {
         if (editor.get() === problem.starter || confirm("Replace your code with the starting code for this problem?")) {
@@ -405,7 +412,8 @@ function renderWorkspaceProblem(problem, number, onSolved) {
       el("button", { class: "btn primary", onclick: check }, "Check answer"),
       el("span", { class: "spacer" }),
       el("button", { class: "btn quiet", onclick: () => {
-        if (confirm("Start this problem again? The files and repository go back to how they began.")) {
+        if (confirm(problem.repo ? "Start this problem again? The files and repository go back to how they began."
+                                 : "Start this problem again? The files go back to how they began.")) {
           feedback.replaceChildren();
           workspace.reset();
         }

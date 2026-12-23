@@ -40,7 +40,8 @@ expect_output("1500")
                     hints=["The pattern is `name = value`.", "Then `print(shares_traded)`: no quotes, because you want the variable's value, not the word."],
                     wrong=['shares_traded = 1500\nprint("shares_traded")']),
             problem("update", "Use and update variables", """
-You start with some `cash` and buy `shares` shares at `price` each (these are given below).
+You start with some cash and buy a number of shares at a certain price. The three amounts are
+given below as `cash`, `shares` and `price`.
 
 Create a variable `cost` holding the total cost of the purchase, then update `cash` so that it
 holds the cash left over.
@@ -49,8 +50,8 @@ holds the cash left over.
                     variants=["cash = 5000\nshares = 10\nprice = 20"],
                     solution="cost = shares * price\ncash = cash - cost",
                     check="""
-expect_var("cost", given["shares"] * given["price"], reveal=False)
-expect_var("cash", given["cash"] - given["shares"] * given["price"], reveal=False)
+expect_var("cost", given["shares"] * given["price"])
+expect_var("cash", given["cash"] - given["shares"] * given["price"])
 """,
                     hints=["`cost = shares * price`", "To update: `cash = cash - cost`."],
                     wrong=["cost = 6000\ncash = 4000"]),
@@ -78,6 +79,11 @@ print(type(stock_price))      # <class 'float'>
 Dividing with `/` always gives a float, even when the answer is whole: `10 / 2` is `5.0`.
 You can convert between types with `int()` and `float()`; `int(7.9)` is `7` (it chops, it
 does not round).
+
+Floats are stored in binary, so some decimal results come out a hair off: `0.1 + 0.2` prints
+`0.30000000000000004`. That is normal, not a mistake in your code. Every language has it, and
+Excel just hides it. Round when you display a number, with `round(x, 2)`, or with the
+formatting you'll meet in the strings module.
 
 Don't put commas or dollar signs in numbers: write `1500000`, or `1_500_000` if you want it readable.
 """, [
@@ -107,8 +113,8 @@ Create `max_shares`, an **integer** holding the largest number of whole shares y
                     solution="max_shares = int(budget / price)\nleftover = budget - max_shares * price",
                     check="""
 n = int(given["budget"] / given["price"])
-expect_var("max_shares", n, int, reveal=False)
-expect_var("leftover", given["budget"] - n * given["price"], reveal=False)
+expect_var("max_shares", n, int)
+expect_var("leftover", given["budget"] - n * given["price"])
 """,
                     hints=["`budget / price` gives a float such as 81.004...", "`int(...)` chops a float down to a whole number."]),
         ]),
@@ -148,8 +154,8 @@ Create `price`, a float with the same value, and `doubled`, which is twice that 
                     solution="price = float(price_text)\ndoubled = price * 2",
                     check="""
 p = float(given["price_text"])
-expect_var("price", p, float, reveal=False)
-expect_var("doubled", 2 * p, float, reveal=False)
+expect_var("price", p, float)
+expect_var("doubled", 2 * p, float)
 """,
                     hints=["`float(price_text)` converts the text to a number."],
                     wrong=["price = price_text\ndoubled = price * 2"]),
@@ -274,8 +280,8 @@ different symbols there are.
                     variants=['trades = ["BHP", "BHP", "CBA", "RIO", "WES", "CBA", "NAB"]'],
                     solution="symbols_traded = set(trades)\nn_symbols = len(symbols_traded)",
                     check="""
-expect_var("symbols_traded", set(given["trades"]), set, reveal=False)
-expect_var("n_symbols", len(set(given["trades"])), int, reveal=False)
+expect_var("symbols_traded", set(given["trades"]), set)
+expect_var("n_symbols", len(set(given["trades"])), int)
 """,
                     hints=["`set(trades)` builds a set from the list.", "`len(...)` counts the items in a set."]),
         ]),
@@ -313,8 +319,8 @@ Use comparisons, so that your code would work for any prices.
                     variants=["buy_price = 50.0\nsell_price = 50.0", "buy_price = 50.0\nsell_price = 40.0"],
                     solution="is_profitable = sell_price > buy_price\nbroke_even = sell_price == buy_price",
                     check="""
-expect_var("is_profitable", given["sell_price"] > given["buy_price"], bool, reveal=False)
-expect_var("broke_even", given["sell_price"] == given["buy_price"], bool, reveal=False)
+expect_var("is_profitable", given["sell_price"] > given["buy_price"], bool)
+expect_var("broke_even", given["sell_price"] == given["buy_price"], bool)
 """,
                     hints=["`is_profitable = sell_price > buy_price` stores the result of the comparison.", "Equality is tested with `==`."],
                     wrong=["is_profitable = True\nbroke_even = False"]),
@@ -329,8 +335,9 @@ Record a trade using the right type for each piece of information:
 - `symbol`: the text `CBA`
 - `quantity`: 250, as an integer
 - `price`: 110.4, as a float
-- `is_buy`: a boolean, true
-- `fills`: a list of the three fill quantities 100, 100 and 50
+- `is_buy`: a boolean, `True`
+- `fills`: a list of the three fill quantities, 100, 100 and 50 (a large order is often
+  *filled*, that is executed, in several parcels)
 - `trade`: a dictionary with the keys `"symbol"`, `"quantity"` and `"price"`, whose values are
   the three variables above
 - `value`: the quantity multiplied by the price

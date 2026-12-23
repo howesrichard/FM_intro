@@ -3,8 +3,9 @@ from _dsl import module, concept, problem
 MODULE = module(
     "running", "Running Python", "1_what_is_python.ipynb",
     """
-Python is an *interpreted* language: it reads your instructions one at a time and carries them
-out. Notebook 1 shows two ways of running it, at the interactive prompt and from a `.py` file.
+Python is an *interpreted* language: there is nothing to build first; a program called the
+Python interpreter reads your instructions one at a time and carries them out. Notebook 1
+shows two ways of running it, at the interactive prompt and from a `.py` file.
 This module is about what happens when your code runs, and what to do when it doesn't.
 """,
     [
@@ -85,8 +86,9 @@ At the **interactive prompt** (`>>>`) you type one line and Python immediately s
 5
 ```
 
-In a **script**, a `.py` file run with `python example.py`, Python runs all the lines but only
-shows what you explicitly `print()`. A line such as `2 + 3` is calculated and then thrown away.
+In a **script**, a `.py` file run by typing `python example.py` in the terminal (which has
+its own module later), Python runs all the lines but only shows what you explicitly
+`print()`. A line such as `2 + 3` is calculated and then thrown away.
 
 The code box in this app behaves like a script. So does most of the code you will write in
 this course.
@@ -120,6 +122,7 @@ import ast
 used = any(isinstance(n, ast.Name) and n.id == "result" and isinstance(n.ctx, ast.Load) for n in ast.walk(ast.parse(code)))
 expect(used, "Use the variable `result` in your `print`, rather than typing 5.")
 """,
-                    hints=['`print("The sum of 2 and 3 is:", result)` prints the text, a space, then the value.']),
+                    hints=["Add a second `print` that shows two things, the text and then `result`, separated by a comma.",
+                           '`print("The sum of 2 and 3 is:", result)` prints the text, a space, then the value.']),
         ]),
     ])
