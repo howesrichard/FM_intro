@@ -1,6 +1,122 @@
-# Content review: findings (Steps 1 and 2)
+# Content review: findings and resolution
 
-Branch `content-review`, off `main`. No teaching content has been edited yet. Step 2 (23 December 2026) ran every notebook and the git exercises; see "How this was checked". Each finding has an ID so you can say which to act on.
+Branch `content-review`, off `main`. Step 1 read everything; step 2 (23 December 2026) ran every notebook and the git exercises; step 3 (also 23 December 2026) acted on every finding. The findings are kept as written so the record of what was wrong survives; the status table directly below says what was done about each. See "How this was checked" for the step 2 method and "How the rewrite was checked" for step 3.
+
+## Status after the rewrite (23 December 2026)
+
+Every finding below was acted on in the commits that follow `1fa7570` on `content-review`. The user's decisions were: S5 trim notebook 2 to scalars; S6 the task sheet is authoritative and `archive_api.ipynb` is deleted; P2 solutions inline in collapsed blocks; P4 commit outputs for all notebooks; X6 rename the assets and update the app; P6 no Copilot or other AI assistants in FM_intro. Each notebook was rebuilt, run end to end on a copy, and then executed in place from a fresh kernel so the stored outputs are real. The table says what was done; the original finding text above is kept as the record of what was wrong.
+
+| ID | Status | What was done |
+|---|---|---|
+| E1 | Done | `sample_data/portfolio.csv` and `sample_data/portfolio_report.md` added (10 ASX holdings, column `ticker`). Notebook 7 writes only into `output/`, which is gitignored. Runs clean. |
+| E2 | Done | `requirements.txt` lists ipykernel, pandas, numpy, scipy, matplotlib, seaborn, requests, scikit-learn, yfinance, fpdf2, lxml, ipywidgets. textblob dropped with `archive_api.ipynb`. |
+| E3 | Done | `scipystats` removed; notebook 0 and README both say `pip install -r requirements.txt`. |
+| E4 | Done | En dash replaced by `--upgrade`. |
+| E5 | Done | Exercise 2 creates the branch with `git switch -c`, shows the no-upstream error and `git push -u`; browser-created branches covered in an aside. |
+| E6 | Done | Author comments rather than approves; real approval moved to the pair exercise (Exercise 5). |
+| E7 | Done | `git stash`, `git pull`, `git stash pop`, with when to use it. |
+| E8 | Done | Real conflict block with `<<<<<<<`, `=======`, `>>>>>>>` and how to resolve or abort. |
+| E9 | Done | `analyst_report.ipynb` renamed `EAR_generator_starter.ipynb`; no pip line, imports fpdf2 with `XPos`/`YPos`. |
+| E10 | Done | `0_fpdf_example.ipynb` deleted; its content lives in `1_fpdf_quick_guide.ipynb` with relative `assets/` paths. |
+| E11 | Done | Image path is `assets/stock_market.jpg`; the `os.path.exists` fallback is gone. |
+| E12 | Done | `archive_api.ipynb` deleted (user decision). |
+| E13 | Done | Notebook 5 states dictionaries keep insertion order. |
+| E14 | Done | Comment, variable and heading all say BHP (`BHP.AX`). |
+| E15 | Done | One folder example, `/workspaces/FM_intro/practice`, used consistently; `practice/` added to `.gitignore`. |
+| E16 | Done | Rows added with `pd.Timestamp` labels and `pd.bdate_range`; a deliberate wrong-way cell shows the dtype change. |
+| E17 | Done | macOS 12.3 note, `python3` throughout, `get-pip.py` instructions dropped. |
+| E18 | Done | Dead links removed or replaced (GitHub Skills, current Codespaces and VS Code pages); Real Python and the two dead Microsoft Learn modules dropped; "Resources checked December 2026" stated. |
+| E19 | Done | All five YouTube links removed. |
+| E20 | Done | Exercise 3 ends with `git switch main`, `git pull`, `git branch -d`, `git fetch --prune`; Exercise 4 starts with `git switch main` and `git pull` and explains the non-fast-forward rejection. |
+| G1 | Done | Notebook 2 sections 2.1 to 2.3: operator table, precedence, augmented assignment. |
+| G2 | Done | Notebook 3 section 2: comparisons, `and`/`or`/`not`, `in`, float-equality caution. |
+| G3 | Done | Notebook 3 section 3: `if`/`elif`/`else`. |
+| G4 | Done | Notebook 3 section 4.3: `range()` with one, two and three arguments. |
+| G5 | Done | Notebook 4 section 2 teaches indexing and slicing with a diagram; notebook 5 reuses it for lists. |
+| G6 | Done | Notebook 6 section 2: return versus print, `None` from a printing function. |
+| G7 | Done | Basic f-strings in notebook 2; format specs, widths and alignment in notebook 4 section 4. |
+| G8 | Done | Notebook 3 opens with indentation and a deliberate `IndentationError`. |
+| G9 | Done | Comments named in notebook 1 (hello.py) and notebook 2 section 1.3. |
+| G10 | Done | Notebook 2 section 5: `type()`, `int()`, `float()`, `str()`, `ValueError`. |
+| G11 | Done | Notebook 6 section 3 (short) and notebook 8 section 1 (full): `import`, `from ... import`, aliases, pip, `ModuleNotFoundError`. |
+| G12 | Done | Dictionary iteration removed from notebook 3; `.items()` with tuple unpacking taught in notebook 5 after tuples. |
+| G13 | Done | Notebook 7 section 2: mode table, `with`, why `"w"` starts from scratch. |
+| G14 | Done | Notebook 7 section 1: working directory, relative and absolute paths, `os.listdir` diagnostic. |
+| G15 | Done | `lambda` and generator expressions replaced with named functions and list comprehensions; `next()` and docstrings explained where used. |
+| G16 | Done | `None` in notebook 6 section 9; `try`/`except`, `KeyError`, `RequestException`, `raise_for_status()` in notebook 9 section 3. |
+| G17 | Done | `*args` and `**kwargs` shown with `total_cash_flows` and `print_trade`. |
+| G18 | Done | Notebook 3 section 5: `while`, infinite loops and how to interrupt, `break`, `continue`. |
+| G19 | Done | Notebook 5 section 5: list comprehensions with three finance examples. |
+| G20 | Done | Notebook 1 section 5: deliberate errors, reading a traceback, table of common error types. |
+| G21 | Done | Notebook 0 section 3.2: kernel state, run order, Restart and Run All. |
+| G22 | Done | Notebook 1 section 3: terminal lesson (`pwd`, `ls`, `cd`, `mkdir`, paths, prompt, Tab, history, Ctrl+C). |
+| G23 | Done | Notebook 0 section 2.2 (Code, Codespaces, Create codespace; fork optional), README Getting started, and a "Remote repositories" section in the cheat sheet with `git clone`. |
+| G24 | Done | Notebook 6 section 11 writes and imports `finance_tools.py` (now in the repository); the task sheet points to it for `commentary.py`. |
+| G25 | Done | Notebook 8: `plt.savefig("output/...")` before `plt.show()`. |
+| G26 | Done | Notebook 8: `pd.read_csv("sample_data/portfolio.csv")` and `to_csv`, linked back to notebook 7. |
+| G27 | Done | Exercise 5 is a pair exercise: collaborator, clone, branch, pull request, review and approve, roles swapped. |
+| G28 | Done | Cheat sheet "Never commit secrets" section; notebook 9 section 4 reads a key from a gitignored `.env` with the standard library. |
+| G29 | Done | Notebook 9 section 5.3 explains the two-level header and shows three fixes, including `multi_level_index=False`. |
+| S1 | Done | Notebook 0 is now: what the course is, setup, working in a notebook, why these tools, AI policy, resources. |
+| S2 | Done | One Codespaces path; local install is an optional collapsed section. |
+| S3 | Done | Default-rate version has its own name and the "defaults come last" rule is explained; `bond_valuation` keeps one signature. |
+| S4 | Done | Notebook 6 builds from a simple function to bond valuation, then Black-Scholes as a capstone. |
+| S5 | Done (trim) | Notebook 2 is scalars only; notebook 5 is the full collections treatment; the companion app's modules 2 and 5 were realigned on branch `Claude-python-basics-app`. |
+| S6 | Done | Task sheet is the brief; scaffold rewritten as `EAR_generator_starter.ipynb` to match it; `archive_api.ipynb`, the two loose images and the committed PDF removed; folder README added. |
+| S7 | Done | Notebook 9 overview matches the content; sections numbered 1 to 5. |
+| S8 | Done | `git_via_terminal/README.md` gives the order: visual guide, cheat sheet, practice exercises, team exercise. |
+| S9 | Done | README, notebook 0, notebook 1 and the git README all say: do the git material after notebook 1 and before notebook 6; notebook 9 ends by pointing to the team exercise. |
+| P1 | Done | README: who it is for, getting started, course map with times, where git fits, repository contents, AI policy, getting help, glossary. |
+| P2 | Done (inline) | Notebooks 1 to 9 each have one to three "Predict the output" prompts and a "Your turn" section with five graded exercises and collapsed solutions; every solution was executed. |
+| P3 | Done | Objectives at the top and a Recap and Next at the end of notebooks 1 to 9. |
+| P4 | Done (all) | Every notebook was executed in place from a fresh kernel and its outputs committed. The `%pip` cell output in notebook 0 was cleared because it is environment noise. |
+| P5 | Done | Why Python, GitHub and VS Code each cut to a paragraph and bullets; promotional copy removed. |
+| P6 | Done | Notebook 0 section 5 and the README state the policy: no Copilot or other AI assistants in FM_intro; AI is used extensively later; participants do the hard yards now. Steps to disable Copilot included. |
+| P7 | Done | Notebook 1 has runnable cells, the three ways to run Python, a terminal walk-through creating `hello.py`, and `4` versus `4.0`. |
+| P8 | Done | Notebook 2 computes with values (position value, returns, lots, compounding), explains `=`, naming rules and `type()`. |
+| P9 | Done | Membership tested against the split list; the GOOG/GOOGL substring pitfall shown explicitly. |
+| P10 | Done | Distinct variable names per type; "Which one do I use?" comparison table. |
+| P11 | Done | Descriptive names in calls; Black-Scholes letters only inside the function; scope section with deliberate `NameError`. |
+| P12 | Done | Built-ins moved to notebook 2 section 6 with the round-half-to-even warning; notebook 6 points there. |
+| P13 | Done | Notebook 7 reads before it writes, one action per cell, report figures computed from the CSV and dated with `date.today()`. |
+| P14 | Done | Notebook 8 restructured into five sections; tables displayed without `print`; `set_index`, `loc`/`iloc`, `pct_change`, worked example. |
+| P15 | Done | `ffill()` instead of zero; ddof note; `pd.bdate_range` dates; illustrative post-split prices; seeded covariance example. |
+| P16 | Done | Formula named correctly, par check, zero-rate guard, Black-Scholes assumptions stated. |
+| P17 | Done | Exchange-rate API first, status codes and a live 404, query parameters with Open-Meteo second, yfinance with a CSV fallback. |
+| P18 | Done | Every step has exact commands, file contents and expected `git status` output; answers section at the end. |
+| P19 | Done | Third-party repository exercise replaced by the pair exercise. |
+| P20 | Done | Destructive commands grouped under a warning; `--force` removed from the commands; `git switch` shown with `git checkout` equivalents; staging-area diagram. |
+| P21 | Done | Task sheet is a brief: goals, roles and branch names, repository tree, timing, four steps, definition of done, common problems. |
+| P22 | Done | Guides use `text=`, `new_x`/`new_y`, Helvetica, `output/`; zero deprecation warnings under `-W error`. |
+| P23 | Done | Glossary applied across every file (ticker; library/module/package; VS Code; Codespace; double quotes; `python3`; business-day dates; illustrative prices). |
+| X1 | Done | All listed typos fixed; stale notebook references updated. |
+| X2 | Done | Stray fence, "the computer's memory" and the weekend dates fixed (no dates remain in notebooks 1 to 3). |
+| X3 | Done | Three branches, with the equal case demonstrated. |
+| X4 | Done | Every notebook carries the Python 3 kernel metadata. |
+| X5 | Done | Link text fixed, heading rendering fixed, personal note removed, Troubleshooting moved before the closing line. |
+| X6 | Done | Four assets renamed with `git mv`; `published_branch.png` now used in the visual guide. The app did not reference the old names, so it needed no change for this item. |
+| X7 | Done | Stray fragments removed, numbering continuous, step 9 reworded, fences corrected. |
+| X8 | Done | Typos and trailing blank lines fixed; captions use real commit numbers; short explanations of origin/main, branch, pull request and Publish Branch added. |
+| X9 | Done | No unclosed fences in any exercise notebook (checked programmatically). |
+| X10 | Done | Typos fixed; ASX codes described correctly with the `.AX` suffix for Yahoo; GYG replaced by CSL. |
+| X11 | Done | PDF and loose images removed; `output/` and `*.pdf` gitignored. |
+| X12 | Done | Real Python 3.14.2 banner; `$` prompt explained. |
+| X13 | Done | Variable naming fixed under E14; diagram has alt text and a caption. |
+
+### Not done, or done differently
+
+- **E18, Real Python links**: removed rather than replaced, because the site returns 403 to automated checks and the course no longer needs them.
+- **X6, companion app**: no change was needed for the renames. The app was changed for S5 instead (modules 2 and 5), on its own branch `Claude-python-basics-app`, not on `content-review`.
+- **Notebook 0 file name** keeps `2025` so existing links do not break.
+
+### How the rewrite was checked
+
+- Each agent ran its notebooks on copies with `jupyter nbconvert --execute --allow-errors` and executed every collapsed solution separately.
+- The coordinator then executed every notebook in place from a fresh kernel with the same command to store outputs; the only error outputs are the deliberate, labelled ones (notebook 1 cells for `NameError` and `TypeError`, notebook 2 `ValueError`, notebook 3 `IndentationError`, notebook 5 tuple `TypeError`, notebook 6 `TypeError` and `NameError`).
+- Every relative link in the git markdown files and every image path in the exercise notebooks was checked against the files on disk.
+- The companion app's self-test passed (87 problems, 0 failures) and `lessons.json` was regenerated; the seven untouched modules are byte-identical.
+
+---
 
 ## How this was checked
 
@@ -180,12 +296,12 @@ Known issue you raised that is **not** an error: the misspelled asset names (`pa
 5. **Equity research exercise**: S6, P21, E9, E10, E11.
 6. Everything else.
 
-## Decisions I need from you
+## Decisions received
 
-1. **Which findings to act on.** IDs, groups, or "all".
-2. **S5**: trim notebook 2 to scalars, or keep its structure and add cross-references? Trimming changes what the companion app shows for notebook 2.
-3. **S6**: is the task sheet or `analyst_report.ipynb` the real brief? And should `archive_api.ipynb` be deleted, moved, or left?
-4. **P2**: solutions inline (collapsed) or in a separate file?
-5. **P4**: commit outputs for all notebooks, or none?
-6. **X6**: rename the misspelled assets, or leave the names alone because of the app?
-7. **P6**: your wording on Copilot use, if you want that paragraph added.
+1. Act on all findings.
+2. S5: trim notebook 2 to scalars (notebook 5 is the full treatment; the companion app's modules 2 and 5 were realigned to match).
+3. S6: the task sheet is authoritative; `archive_api.ipynb` deleted.
+4. P2: solutions inline, in collapsed blocks.
+5. P4: commit outputs for all notebooks.
+6. X6: rename the assets and update the app as required (no app change was required).
+7. P6: no Copilot or other AI assistants in FM_intro. AI is used extensively later in the course, but participants need to do the hard yards on the basics first so they have a strong foundation.
