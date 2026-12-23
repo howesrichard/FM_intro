@@ -2115,7 +2115,7 @@
     {
      "id": "deleting",
      "title": "Deleting, with no undo",
-     "text": "<ul><li><code>rm notes.txt</code> (<em>remove</em>) deletes a file</li><li><code>rm -r scratch</code> deletes a folder and everything inside it</li></ul>\n<p><strong>There is no recycle bin and no undo.</strong> What <code>rm</code> deletes is gone, immediately and without a confirmation. Two habits will save you one day:</p>\n<ul><li>run <code>ls</code> first, so you can see exactly what you are about to delete</li><li>read the command once more before pressing Enter, especially with <code>-r</code></li></ul>\n<p>(In this practice terminal, <strong>Reset</strong> brings everything back. A real terminal has no such button, which is one of the reasons to keep your work under version control with git.)</p>",
+     "text": "<ul><li><code>rm notes.txt</code> (<em>remove</em>) deletes a file</li><li><code>rm -r scratch</code> deletes a folder and everything inside it</li><li><code>rm a.txt b.txt c.txt</code> deletes several things at once: <code>rm</code> takes as many names as you give it</li></ul>\n<p><strong>There is no recycle bin and no undo.</strong> What <code>rm</code> deletes is gone, immediately and without a confirmation. Two habits will save you one day:</p>\n<ul><li>run <code>ls</code> first, so you can see exactly what you are about to delete</li><li>read the command once more before pressing Enter, especially with <code>-r</code></li></ul>\n<p><strong>Wildcards.</strong> A <code>*</code> in a name stands for \"anything here\". So <code>*.tmp</code> means every name in the folder that ends in <code>.tmp</code>, and <code>part*</code> means every name that starts with <code>part</code>. The terminal swaps the pattern for the matching names <em>before</em> the command runs, so <code>rm *.tmp</code> is exactly the same as typing out every <code>.tmp</code> file by hand. Wildcards work with any command, not just <code>rm</code>: <code>ls *.csv</code> lists only the csv files.</p>\n<p>Because a wildcard can match more than you meant, the <code>ls</code>-first habit matters most here: run <code>ls *.tmp</code>, check that the list is exactly what you expect, and only then run <code>rm *.tmp</code>.</p>\n<p>(In this practice terminal, <strong>Reset</strong> brings everything back. A real terminal has no such button, which is one of the reasons to keep your work under version control with git.)</p>",
      "problems": [
       {
        "id": "terminal.deleting.tidy",
@@ -2175,8 +2175,8 @@
       },
       {
        "id": "terminal.deleting.selective",
-       "title": "Delete only the temporary files",
-       "prompt": "<p>The <code>downloads</code> folder contains two temporary files ending in <code>.tmp</code> and one file you need. Delete both temporary files, and keep <code>prices_final.csv</code>.</p>",
+       "title": "Delete two files in one command",
+       "prompt": "<p>The <code>downloads</code> folder contains two temporary files ending in <code>.tmp</code> and one file you need. Delete both temporary files with a <strong>single</strong> <code>rm</code> command, giving it both names, and keep <code>prices_final.csv</code>. (Type the names out: save the wildcard for the next problem.)</p>",
        "hints": [
         "Look first: <code>ls downloads</code>.",
         "<code>rm</code> accepts several names: <code>rm downloads/part1.tmp downloads/part2.tmp</code>."
@@ -2206,6 +2206,11 @@
        },
        "checks": [
         [
+         "ran",
+         "(^|&&|;)\\s*rm\\s+(?!-)[^*\\s]+\\s+(?!-)[^*\\s]+",
+         "deleted both files with one `rm` command (if you deleted them one at a time, press Reset and give `rm` both names at once)"
+        ],
+        [
          "missing",
          "~/finma/downloads/part1.tmp"
         ],
@@ -2218,6 +2223,94 @@
          "~/finma/downloads/prices_final.csv",
          {
           "msg": "`prices_final.csv` should not have been deleted. Press Reset and try again."
+         }
+        ]
+       ],
+       "repo": null
+      },
+      {
+       "id": "terminal.deleting.wildcard",
+       "title": "Look first, then delete with a wildcard",
+       "prompt": "<p>The <code>exports</code> folder holds the results you need, <code>results.csv</code> and <code>run_log.txt</code>, mixed in with six leftover <code>.tmp</code> files.</p>\n<p>First use <code>ls</code> with a wildcard to see exactly which files end in <code>.tmp</code>. If the list is what you expect, delete them all with one <code>rm</code> and the same wildcard.</p>",
+       "hints": [
+        "<code>ls exports/*.tmp</code> lists only the names that end in <code>.tmp</code>.",
+        "If that list is the six chunk files and nothing else, <code>rm exports/*.tmp</code> deletes exactly those."
+       ],
+       "solution": [
+        "cd exports",
+        "ls *.tmp",
+        "rm *.tmp"
+       ],
+       "kind": "workspace",
+       "scenario": {
+        "files": {
+         "finma/README.md": "# FINMA practice folder\n\nFiles for practising the terminal.\n",
+         "finma/notes.txt": "Remember to check the dividend dates.\n",
+         "finma/.settings": "theme=dark\n",
+         "finma/data/prices.csv": "date,close\n2024-06-03,101.50\n2024-06-04,102.00\n2024-06-05,102.50\n2024-06-06,103.00\n2024-06-07,103.50\n2024-06-08,104.00\n2024-06-09,104.50\n2024-06-10,105.00\n2024-06-11,105.50\n2024-06-12,106.00\n2024-06-13,106.50\n2024-06-14,107.00\n2024-06-15,107.50\n2024-06-16,108.00\n2024-06-17,108.50\n2024-06-18,109.00\n2024-06-19,109.50\n2024-06-20,110.00\n2024-06-21,110.50\n2024-06-22,111.00\n2024-06-23,111.50\n2024-06-24,112.00\n2024-06-25,112.50\n2024-06-26,113.00\n2024-06-27,113.50\n2024-06-28,114.00\n",
+         "finma/data/dividends.csv": "date,amount\n2024-03-15,0.22\n2024-06-14,0.23\n",
+         "finma/reports/summary.txt": "Q1 summary: portfolio up 4.2%.\n",
+         "finma/exports/chunk_01.tmp": "chunk 1\n",
+         "finma/exports/chunk_02.tmp": "chunk 2\n",
+         "finma/exports/chunk_03.tmp": "chunk 3\n",
+         "finma/exports/chunk_04.tmp": "chunk 4\n",
+         "finma/exports/chunk_05.tmp": "chunk 5\n",
+         "finma/exports/chunk_06.tmp": "chunk 6\n",
+         "finma/exports/results.csv": "date,close\n2024-06-03,101.50\n2024-06-04,102.00\n2024-06-05,102.50\n2024-06-06,103.00\n2024-06-07,103.50\n2024-06-08,104.00\n2024-06-09,104.50\n2024-06-10,105.00\n2024-06-11,105.50\n2024-06-12,106.00\n2024-06-13,106.50\n2024-06-14,107.00\n2024-06-15,107.50\n2024-06-16,108.00\n2024-06-17,108.50\n2024-06-18,109.00\n2024-06-19,109.50\n2024-06-20,110.00\n2024-06-21,110.50\n2024-06-22,111.00\n2024-06-23,111.50\n2024-06-24,112.00\n2024-06-25,112.50\n2024-06-26,113.00\n2024-06-27,113.50\n2024-06-28,114.00\n",
+         "finma/exports/run_log.txt": "Backtest finished in 4.2s\n"
+        },
+        "folders": [],
+        "setup": [],
+        "cwd": "~/finma",
+        "remote": null
+       },
+       "checks": [
+        [
+         "ran",
+         "(^|&&|;)\\s*ls\\s+[^&;]*\\*",
+         "looked first with `ls` and a wildcard, such as `ls exports/*.tmp`"
+        ],
+        [
+         "ran",
+         "(^|&&|;)\\s*rm\\s+[^&;]*\\*",
+         "deleted the files with `rm` and a wildcard"
+        ],
+        [
+         "missing",
+         "~/finma/exports/chunk_01.tmp"
+        ],
+        [
+         "missing",
+         "~/finma/exports/chunk_02.tmp"
+        ],
+        [
+         "missing",
+         "~/finma/exports/chunk_03.tmp"
+        ],
+        [
+         "missing",
+         "~/finma/exports/chunk_04.tmp"
+        ],
+        [
+         "missing",
+         "~/finma/exports/chunk_05.tmp"
+        ],
+        [
+         "missing",
+         "~/finma/exports/chunk_06.tmp"
+        ],
+        [
+         "is_file",
+         "~/finma/exports/results.csv",
+         {
+          "msg": "`results.csv` should not have been deleted. Press Reset and try again."
+         }
+        ],
+        [
+         "is_file",
+         "~/finma/exports/run_log.txt",
+         {
+          "msg": "`run_log.txt` should not have been deleted. Press Reset and try again."
          }
         ]
        ],
@@ -2431,7 +2524,7 @@
       {
        "id": "terminal.python.where",
        "title": "Where you run it matters",
-       "prompt": "<p><code>average_price.py</code> reads <code>data/prices.csv</code> and prints the average closing price. You are currently inside the <code>data</code> folder.</p>\n<p>Try <code>python ../average_price.py</code> and read the error. Then run the script successfully.</p>",
+       "prompt": "<p><code>average_price.py</code> reads <code>data/prices.csv</code> and prints the average closing price. You are currently inside the <code>data</code> folder.</p>\n<p>Try <code>python ../average_price.py</code> and read the error. It fails because the script looks for <code>data/prices.csv</code> starting from the folder <em>you</em> are in, which is already <code>data</code>, and there is no <code>data</code> folder inside <code>data</code>. Move to the folder the script expects to be run from, then run it successfully.</p>",
        "hints": [
         "The script looks for <code>data/prices.csv</code> starting from the folder you are in.",
         "Move up to <code>finma</code> with <code>cd ..</code>, then run <code>python average_price.py</code>."
@@ -2724,7 +2817,7 @@
     {
      "id": "cycle",
      "title": "The change cycle",
-     "text": "<p>Day-to-day work with git is one short loop:</p>\n<ol><li><strong>edit</strong> your files</li><li><code>git status</code> to see which files changed</li><li><code>git diff</code> to see exactly what changed, line by line</li><li><code>git add</code> the changes you want</li><li><code>git commit -m \"...\"</code> with a message</li></ol>\n<p>In <code>git diff</code>, lines starting with <code>-</code> (red) were removed and lines starting with <code>+</code> (green) were added. <code>git diff</code> shows changes you have <strong>not yet staged</strong>; once staged, see them with <code>git diff --staged</code>.</p>\n<p>To edit a file here, click it in the Files panel. Your edits are saved automatically.</p>\n<p>Commit small and often. A commit that does one thing, with a message that says what, is easy to understand and easy to undo.</p>",
+     "text": "<p>Day-to-day work with git is one short loop:</p>\n<ol><li><strong>edit</strong> your files</li><li><code>git status</code> to see which files changed</li><li><code>git diff</code> to see exactly what changed, line by line</li><li><code>git add</code> the changes you want</li><li><code>git commit -m \"...\"</code> with a message</li></ol>\n<p>In <code>git diff</code>, lines starting with <code>-</code> (red) were removed and lines starting with <code>+</code> (green) were added. A line like <code>@@ -1,3 +1,5 @@</code> marks where in the file a change is: the old version's lines 1 to 3 (3 lines from line 1) became the new version's lines 1 to 5. The unchanged lines shown around a change are there for context. A file changed in several places has several of these sections.</p>\n<p><code>git diff</code> shows changes you have <strong>not yet staged</strong>; once staged, see them with <code>git diff --staged</code>.</p>\n<p>To edit a file here, click it in the Files panel. Your edits are saved automatically.</p>\n<p>Commit small and often. A commit that does one thing, with a message that says what, is easy to understand and easy to undo.</p>",
      "problems": [
       {
        "id": "git.cycle.edit",

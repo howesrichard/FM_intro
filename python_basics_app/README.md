@@ -17,7 +17,7 @@ students can start either at any time. The suggested order is Python first.
 | | 4. Working with strings | `4_string_operations` | 8 | 15 |
 | | 5. Lists, tuples, dictionaries and sets | `5_working_with_lists_tuples_dicts_sets` | 6 | 12 |
 | | 6. Functions | `6_working_with_functions` | 9 | 13 |
-| Terminal and Git | 7. The terminal | `1_what_is_python` | 9 | 21 |
+| Terminal and Git | 7. The terminal | `1_what_is_python` | 9 | 22 |
 | | 8. Git | `git_via_terminal/` | 11 | 20 |
 
 Everything runs inside the student's browser, so there is nothing to install and no server to
@@ -76,6 +76,8 @@ Things to know about the practice terminal:
   `python`, and the git commands `init`, `status`, `add`, `commit`, `diff`, `log`, `restore`,
   `reset` (to unstage), `branch`, `switch`, `checkout`, `merge`, `clone`, `remote`, `push`,
   `pull`, `fetch` and `config`. Anything else gets a message saying it isn't available here.
+  Several commands can go on one line with `&&`, and `*` wildcards work as in bash (`?` and
+  `[...]` patterns do not).
 - **GitHub is pretend.** Clone, push and pull work against a second repository inside the
   page. Pull requests, forks and reviews are not simulated; those need the real GitHub.
 - **Workspaces are not saved.** A problem's files go back to their starting state when the
@@ -83,8 +85,8 @@ Things to know about the practice terminal:
 
 ## Hints and solutions
 
-After a failed check a student can reveal hints one at a time. After three failed checks they
-can reveal a reference solution, but it is not entered for them: they still have to type
+A student can reveal hints one at a time whenever they like. After three failed checks they
+can also reveal a reference solution, but it is not entered for them: they still have to type
 working code or commands and pass the check.
 
 ## Progress and completion codes

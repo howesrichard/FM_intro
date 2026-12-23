@@ -133,7 +133,12 @@ Day-to-day work with git is one short loop:
 5. `git commit -m "..."` with a message
 
 In `git diff`, lines starting with `-` (red) were removed and lines starting with `+` (green)
-were added. `git diff` shows changes you have **not yet staged**; once staged, see them with
+were added. A line like `@@ -1,3 +1,5 @@` marks where in the file a change is: the old
+version's lines 1 to 3 (3 lines from line 1) became the new version's lines 1 to 5. The
+unchanged lines shown around a change are there for context. A file changed in several
+places has several of these sections.
+
+`git diff` shows changes you have **not yet staged**; once staged, see them with
 `git diff --staged`.
 
 To edit a file here, click it in the Files panel. Your edits are saved automatically.

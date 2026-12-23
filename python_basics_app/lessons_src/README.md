@@ -31,7 +31,7 @@ expect_var("cost", given["shares"] * given["price"], reveal=False)
 | `starter` | Code placed in the editor to begin with. It must not pass the check. |
 | `setup` | "Given" code, shown read-only and run before the student's code. |
 | `variants` | Other versions of `setup`. The answer must pass with each, which defeats typed-in answers. Write the check in terms of `given[...]` rather than fixed numbers. |
-| `hints` | Revealed one at a time after a failed check. |
+| `hints` | Revealed one at a time, whenever the student asks. |
 | `wrong` | Answers that must fail. Only the self-test uses these. |
 
 The markdown supported is small: paragraphs, `### headings`, `- lists`, `1. lists`, fenced code blocks,

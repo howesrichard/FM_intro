@@ -210,12 +210,22 @@ The original must stay where it is.
         concept("deleting", "Deleting, with no undo", """
 - `rm notes.txt` (*remove*) deletes a file
 - `rm -r scratch` deletes a folder and everything inside it
+- `rm a.txt b.txt c.txt` deletes several things at once: `rm` takes as many names as you give it
 
 **There is no recycle bin and no undo.** What `rm` deletes is gone, immediately and without a
 confirmation. Two habits will save you one day:
 
 - run `ls` first, so you can see exactly what you are about to delete
 - read the command once more before pressing Enter, especially with `-r`
+
+**Wildcards.** A `*` in a name stands for "anything here". So `*.tmp` means every name in the
+folder that ends in `.tmp`, and `part*` means every name that starts with `part`. The terminal
+swaps the pattern for the matching names *before* the command runs, so `rm *.tmp` is exactly
+the same as typing out every `.tmp` file by hand. Wildcards work with any command, not just
+`rm`: `ls *.csv` lists only the csv files.
+
+Because a wildcard can match more than you meant, the `ls`-first habit matters most here: run
+`ls *.tmp`, check that the list is exactly what you expect, and only then run `rm *.tmp`.
 
 (In this practice terminal, **Reset** brings everything back. A real terminal has no such button,
 which is one of the reasons to keep your work under version control with git.)
@@ -230,16 +240,37 @@ Delete the file `old_notes.txt` and the whole `scratch` folder. Leave everything
                          ["is_file", "~/finma/data/prices.csv", {"msg": "The `data` folder should not have been touched. Press Reset and try again."}]],
                  solution=["rm old_notes.txt", "rm -r scratch"],
                  hints=["`rm old_notes.txt` deletes the file.", "A folder needs `rm -r`."]),
-            task("selective", "Delete only the temporary files", """
+            task("selective", "Delete two files in one command", """
 The `downloads` folder contains two temporary files ending in `.tmp` and one file you need.
-Delete both temporary files, and keep `prices_final.csv`.
+Delete both temporary files with a **single** `rm` command, giving it both names, and keep
+`prices_final.csv`. (Type the names out: save the wildcard for the next problem.)
 """,
                  files=files({"finma/downloads/part1.tmp": "x\n", "finma/downloads/part2.tmp": "y\n", "finma/downloads/prices_final.csv": PRICES}),
                  cwd="~/finma",
-                 checks=[["missing", "~/finma/downloads/part1.tmp"], ["missing", "~/finma/downloads/part2.tmp"],
+                 checks=[["ran", r"(^|&&|;)\s*rm\s+(?!-)[^*\s]+\s+(?!-)[^*\s]+",
+                          "deleted both files with one `rm` command (if you deleted them one at a time, press Reset and give `rm` both names at once)"],
+                         ["missing", "~/finma/downloads/part1.tmp"], ["missing", "~/finma/downloads/part2.tmp"],
                          ["is_file", "~/finma/downloads/prices_final.csv", {"msg": "`prices_final.csv` should not have been deleted. Press Reset and try again."}]],
                  solution=["cd downloads", "ls", "rm part1.tmp part2.tmp"],
                  hints=["Look first: `ls downloads`.", "`rm` accepts several names: `rm downloads/part1.tmp downloads/part2.tmp`."]),
+            task("wildcard", "Look first, then delete with a wildcard", """
+The `exports` folder holds the results you need, `results.csv` and `run_log.txt`, mixed in
+with six leftover `.tmp` files.
+
+First use `ls` with a wildcard to see exactly which files end in `.tmp`. If the list is what
+you expect, delete them all with one `rm` and the same wildcard.
+""",
+                 files=files({f"finma/exports/chunk_{n:02d}.tmp": f"chunk {n}\n" for n in range(1, 7)}
+                             | {"finma/exports/results.csv": PRICES, "finma/exports/run_log.txt": "Backtest finished in 4.2s\n"}),
+                 cwd="~/finma",
+                 checks=[["ran", r"(^|&&|;)\s*ls\s+[^&;]*\*", "looked first with `ls` and a wildcard, such as `ls exports/*.tmp`"],
+                         ["ran", r"(^|&&|;)\s*rm\s+[^&;]*\*", "deleted the files with `rm` and a wildcard"]]
+                        + [["missing", f"~/finma/exports/chunk_{n:02d}.tmp"] for n in range(1, 7)]
+                        + [["is_file", "~/finma/exports/results.csv", {"msg": "`results.csv` should not have been deleted. Press Reset and try again."}],
+                           ["is_file", "~/finma/exports/run_log.txt", {"msg": "`run_log.txt` should not have been deleted. Press Reset and try again."}]],
+                 solution=["cd exports", "ls *.tmp", "rm *.tmp"],
+                 hints=["`ls exports/*.tmp` lists only the names that end in `.tmp`.",
+                        "If that list is the six chunk files and nothing else, `rm exports/*.tmp` deletes exactly those."]),
         ]),
         concept("faster", "Working faster", """
 Nobody types every command in full. Three habits make the terminal quick:
@@ -339,7 +370,10 @@ The `scripts` folder contains `hello.py`. Run it with Python.
 `average_price.py` reads `data/prices.csv` and prints the average closing price. You are
 currently inside the `data` folder.
 
-Try `python ../average_price.py` and read the error. Then run the script successfully.
+Try `python ../average_price.py` and read the error. It fails because the script looks for
+`data/prices.csv` starting from the folder *you* are in, which is already `data`, and there is
+no `data` folder inside `data`. Move to the folder the script expects to be run from, then run
+it successfully.
 """,
                  files=files({"finma/average_price.py":
                               'lines = open("data/prices.csv").read().splitlines()[1:]\n'

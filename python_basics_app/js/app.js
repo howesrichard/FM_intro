@@ -201,14 +201,16 @@ function makeEditor(host, value, onChange, onRun) {
 
 // ---------------------------------------------------------------- a problem
 
-// Hints, then (after enough failed attempts) a solution. Shared by both kinds of problem.
+// Hints (available from the start), then after enough failed attempts a solution. Shared by
+// both kinds of problem. Hints are not held back until a failed check, because in the terminal
+// and git problems a stuck student gets their feedback from the terminal, not from the checker,
+// and so may never press Check answer.
 function makeHelp(problem, solutionNode) {
   const help = el("div", { class: "hints" });
   const render = () => {
     const fails = progress.fails[problem.id] || 0;
     const shown = progress.hints[problem.id] || 0;
     help.replaceChildren();
-    if (!fails && !shown) return;
     const buttons = el("div", { class: "actions" });
     if (shown < problem.hints.length) {
       buttons.append(el("button", { class: "btn", onclick: () => {

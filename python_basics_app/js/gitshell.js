@@ -33,23 +33,25 @@
 
   // Splits a command line into commands (separated by &&), each with its words and any
   // output redirection. Reports an unfinished quote so the terminal can wait for more.
+  // `quoted` records, for each word, whether any of it was quoted or escaped: such a word
+  // is taken literally rather than expanded as a wildcard pattern.
   function tokenize(line) {
     const commands = [];
-    let args = [], redirect = null, word = "", inWord = false, quote = null, wantFile = null;
+    let args = [], quoted = [], redirect = null, word = "", inWord = false, literal = false, quote = null, wantFile = null;
     const endWord = () => {
       if (!inWord) return;
-      if (wantFile) { redirect = { op: wantFile, file: word }; wantFile = null; } else args.push(word);
-      word = ""; inWord = false;
+      if (wantFile) { redirect = { op: wantFile, file: word }; wantFile = null; } else { args.push(word); quoted.push(literal); }
+      word = ""; inWord = false; literal = false;
     };
-    const endCommand = () => { endWord(); if (args.length) commands.push({ args, redirect }); args = []; redirect = null; };
+    const endCommand = () => { endWord(); if (args.length) commands.push({ args, quoted, redirect }); args = []; quoted = []; redirect = null; };
     for (let i = 0; i < line.length; i++) {
       const ch = line[i];
       if (quote) {
         if (ch === quote) quote = null; else word += ch;
       } else if (ch === '"' || ch === "'") {
-        quote = ch; inWord = true;
+        quote = ch; inWord = true; literal = true;
       } else if (ch === "\\" && i + 1 < line.length) {
-        word += line[++i]; inWord = true;
+        word += line[++i]; inWord = true; literal = true;
       } else if (/\s/.test(ch)) {
         endWord();
       } else if (ch === "&" && line[i + 1] === "&") {
@@ -168,8 +170,47 @@
       return { segments: this.out, clear: this.cleared, ok };
     }
 
-    async run({ args, redirect }) {
-      const [name, ...rest] = args;
+    // Wildcards. A word containing * (unless it was quoted) is replaced by the names it
+    // matches, in alphabetical order, before the command runs, as bash does. A pattern that
+    // matches nothing is left as typed, so the command reports "No such file or directory".
+    expand(args, quoted = []) {
+      const out = [];
+      args.forEach((word, i) => {
+        if (quoted[i] || !word.includes("*")) { out.push(word); return; }
+        const matches = this.glob(word);
+        out.push(...(matches.length ? matches : [word]));
+      });
+      return out;
+    }
+
+    glob(pattern) {
+      const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const parts = pattern.split("/");
+      let found = [{ typed: [], path: this.cwd }];
+      if (parts[0] === "") { found = [{ typed: [""], path: "" }]; parts.shift(); }
+      else if (parts[0] === "~") { found = [{ typed: [this.home], path: this.home }]; parts.shift(); }   // bash prints ~ expanded
+      for (const part of parts) {
+        const next = [];
+        if (!part.includes("*")) {
+          for (const f of found) next.push({ typed: [...f.typed, part], path: part ? normalize(f.path + "/" + part) : f.path });
+        } else {
+          const re = new RegExp("^" + part.split("*").map(escape).join(".*") + "$");
+          for (const f of found) {
+            const dir = f.path || "/";
+            if (!this.fs.isDirSync(dir)) continue;
+            for (const name of this.fs.readdirSync(dir).sort()) {
+              if (name.startsWith(".") && !part.startsWith(".")) continue;   // * skips hidden files, as in bash
+              if (re.test(name)) next.push({ typed: [...f.typed, name], path: normalize(dir + "/" + name) });
+            }
+          }
+        }
+        found = next;
+      }
+      return found.filter((f) => this.fs.existsSync(f.path || "/")).map((f) => f.typed.join("/"));
+    }
+
+    async run({ args, quoted, redirect }) {
+      const [name, ...rest] = this.expand(args, quoted);
       if (redirect && name !== "echo" && name !== "cat") {
         this.print("Sending output to a file with > is only available with echo in this practice terminal.", "err");
         return false;
