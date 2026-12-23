@@ -5,13 +5,17 @@ MODULE = module(
     """
 The pre-reading explains *why* we use Python for financial modelling: automation, data handling,
 numerical power and reproducibility. This module gets you writing your first lines of it.
+
+The course itself is taught through **notebooks**: documents that mix explanation with
+runnable Python, which you will open once the course starts. Each module here names the
+notebook it goes with. You don't need the notebook to work through the module.
 """,
     [
         concept("print", "Your first program", """
 Each problem in this app has a code box, a **Run** button and an output panel.
 
 - **Run** executes your code and shows whatever it prints. Use it as often as you like to experiment.
-- **Check** runs your code and tests whether it solves the problem. You need to pass every
+- **Check answer** runs your code and tests whether it solves the problem. You need to pass every
   problem in a concept to unlock the next one.
 
 The first tool you need is `print()`, which displays a value. Text (called a *string*) goes
@@ -37,11 +41,18 @@ Hello, Financial Modelling!
                            "Capital letters, the comma and the exclamation mark all matter."],
                     wrong=['print("hello, financial modelling!")']),
             problem("two-lines", "Two lines", """
-Print the ticker `AAPL` on the first line and the number `150.75` on the second line.
+Print the ticker `AAPL` on the first line and the number `150.75` on the second line. (A
+*ticker* is the short code a share trades under.)
 """,
                     solution='print("AAPL")\nprint(150.75)',
-                    check='expect_output("AAPL\\n150.75")',
-                    hints=["Use two `print()` statements, one per line of code."]),
+                    check="""
+expect_output("AAPL\\n150.75")
+import ast
+numbers = [n.value for n in ast.walk(ast.parse(code)) if isinstance(n, ast.Constant) and isinstance(n.value, (int, float))]
+expect(150.75 in numbers, "Print `150.75` as a number, without quotes. Quotes would make it text.")
+""",
+                    hints=["Use two `print()` statements, one per line of code.", "The text goes in quotes; the number doesn't."],
+                    wrong=['print("AAPL")\nprint("150.75")']),
         ]),
         concept("arithmetic", "Python as a calculator", """
 Python does arithmetic with the usual symbols:

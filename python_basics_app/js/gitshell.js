@@ -58,6 +58,12 @@
         endCommand(); i++;
       } else if (ch === ";") {
         endCommand();
+      } else if (ch === "<" && !inWord) {
+        // A placeholder such as <url> typed literally: keep it whole, so that the command can
+        // explain it, rather than letting the closing > start an output redirection.
+        const close = line.indexOf(">", i);
+        if (close > i && /^<[\w .-]*$/.test(line.slice(i, close))) { word = line.slice(i, close + 1); inWord = true; i = close; }
+        else { word += ch; inWord = true; }
       } else if (ch === ">") {
         endWord();
         wantFile = line[i + 1] === ">" ? ">>" : ">";
@@ -159,6 +165,12 @@
         } else if (parsed.commands.length) {
           this.history.push(line);
           for (const command of parsed.commands) {
+            const placeholder = command.args.find((a) => /^<[\w .-]+>$/.test(a));
+            if (placeholder) {
+              this.print(`${placeholder} is a placeholder: it stands for the real ${placeholder.slice(1, -1)}, which goes in its place without the angle brackets.`, "note");
+              ok = false;
+              break;
+            }
             try {
               ok = (await this.run(command)) !== false;
             } catch (err) {

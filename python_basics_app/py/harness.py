@@ -40,6 +40,9 @@ HINTS = {
     "UnboundLocalError": "A variable inside a function was used before it was given a value.",
     "RecursionError": "A function kept calling itself without stopping.",
     "ModuleNotFoundError": "That library isn't available here. Check the spelling of the import.",
+    "OverflowError": "A number became too large for Python to handle. This usually means the arguments to a "
+                     "function are in the wrong order, for example a number of years where a rate should be, so a "
+                     "formula raised something enormous to a huge power. Compare your call with the `def` line.",
     "FileNotFoundError": "Python couldn't find that file. A script looks for files starting from the folder "
                          "it was run from, so check where you are with `pwd`.",
 }
@@ -85,6 +88,30 @@ def _format_error(exc, code):
 
 
 _LIBRARIES = {"math", "random", "statistics", "datetime", "json", "csv", "os", "scipy", "numpy", "pandas", "np", "pd"}
+_SET_METHODS = {"union", "intersection", "difference", "symmetric_difference", "add", "discard", "issubset", "issuperset"}
+
+
+def _student_line(exc):
+    """The line of the student's code that an exception was raised from, or None."""
+    line = None
+    tb = exc.__traceback__
+    while tb is not None:
+        if tb.tb_frame.f_code.co_filename == STUDENT_FILE:
+            line = tb.tb_lineno
+        tb = tb.tb_next
+    return line
+
+
+def _imported_modules(code):
+    """The modules the code imports with a plain `import x`, as {name: module}, for those that loaded."""
+    import sys
+    found = {}
+    for match in re.finditer(r"^\s*import\s+([\w.]+)(?:\s+as\s+(\w+))?", code, re.M):
+        name = match.group(2) or match.group(1).split(".")[0]
+        mod = sys.modules.get(match.group(1))
+        if mod is not None:
+            found[name] = mod
+    return found
 
 
 def _specific_hint(exc, name, code):
@@ -100,6 +127,27 @@ def _specific_hint(exc, name, code):
         if word.lower() in ("true", "false", "none"):
             right = {"true": "True", "false": "False", "none": "None"}[word.lower()]
             return f"Python spells it with a capital letter: `{right}`."
+        for alias, mod in _imported_modules(code).items():
+            if word and hasattr(mod, word):
+                return (f"`{word}` lives inside the `{alias}` library, so it is reached with a dot: "
+                        f"`{alias}.{word}(...)`.")
+        assigned = re.search(rf"^\s*{re.escape(word)}\s*=[^=]", code, re.M) if word else None
+        error_line = _student_line(exc)
+        if assigned:
+            line_no = code[:assigned.start()].count("\n") + 1
+            if error_line is None or line_no > error_line:
+                return (f"`{word}` is given its value on line {line_no}, but this line runs first. Python runs from "
+                        f"top to bottom, so the line that creates `{word}` must come before the line that uses it.")
+            return (f"`{word}` is created on line {line_no}, but Python can't see it here. If that line is "
+                    f"inside a block (indented) or a function, the value doesn't reach this line.")
+        try:
+            known = sorted(_assigned_names(ast.parse(code)) | set(_imported_modules(code)))
+        except SyntaxError:
+            known = []
+        import difflib
+        close = difflib.get_close_matches(word, known, n=1, cutoff=0.75) if word else []
+        if close:
+            return f"There is no `{word}`, but there is a `{close[0]}`. Check the spelling: Python needs it to match exactly."
         if re.search(rf"print\s*\([^\"'()]*\b{re.escape(word)}\b", code):
             return (f"Python read `{word}` as the name of a variable. If you meant it as text, "
                     f"put quotes around the whole text: `print(\"...\")`.")
@@ -109,13 +157,86 @@ def _specific_hint(exc, name, code):
         if "NoneType" in msg:
             return ("One of the values here is `None`, which is what a function gives back when it has no "
                     "`return`. Check that the function returns its answer rather than printing it.")
-    elif name == "ValueError" and "values to unpack" in msg:
-        if re.search(r"for\s+\w+\s*,\s*\w+\s+in\b", code):
-            return ("A loop with two names, `for key, value in ...`, needs pairs to unpack. Looping over a "
-                    "dictionary gives only its keys: add `.items()` to get key and value together.")
-        return "The number of names on the left doesn't match the number of values on the right."
-    elif name == "SyntaxError" and "comma" in msg and re.search(r"print\s*\([^\"']*\)?\s*$", (exc.text or "").strip()):
-        return "If this is text you want to show, it needs quotes around the whole of it: `print(\"Hello, world!\")`."
+        found = re.search(r"unexpected keyword argument '(\w+)'", msg)
+        if found:
+            return (f"The function has no parameter called `{found.group(1)}`. A keyword argument must use "
+                    f"exactly the name written in the function's `def` line.")
+        found = re.search(r"takes (\d+) positional arguments? but (\d+) (?:was|were) given", msg)
+        if found:
+            return (f"You passed {found.group(2)} values, but the function has {found.group(1)} parameters. "
+                    f"Compare your call with the `def` line.")
+        found = re.search(r"missing (\d+) required positional arguments?: (.*)", msg)
+        if found:
+            return (f"The call is short of {found.group(1)} value(s), for {found.group(2)}. Every parameter "
+                    f"without a default needs an argument.")
+        if "str" in msg and ("unsupported operand" in msg or "can only concatenate" in msg or "must be str" in msg):
+            return ("One of these values is text and the other a number, and Python won't mix them. To do "
+                    "arithmetic, convert the text with `float(...)` or `int(...)`; to join text, convert the "
+                    "number with `str(...)`.")
+        found = re.search(r"'(\w+)' object is not callable", msg)
+        if found:
+            return (f"Round brackets call a function, but this value is a {found.group(1)}, not a function. "
+                    f"To pick an item out of a list or dictionary use square brackets, `x[...]`. If you gave a "
+                    f"variable the same name as a function such as `sum` or `max`, rename it.")
+        found = re.search(r"'(\w+)' object is not subscriptable", msg)
+        if found:
+            return (f"Square brackets pick an item out of a list, string or dictionary, but this value is "
+                    f"a {found.group(1)}. Check what the variable really holds.")
+    elif name == "AttributeError":
+        found = re.search(r"module '([\w.]+)' has no attribute '(\w+)'", msg)
+        if found:
+            mod, attr = found.groups()
+            if attr == "ln":
+                return "The `math` library has no `ln`: the natural logarithm is `math.log(x)`."
+            return f"The `{mod}` library has no tool called `{attr}`. Check the spelling against the lesson."
+        found = re.search(r"'(\w+)' object has no attribute '(\w+)'", msg)
+        if found:
+            kind, attr = found.groups()
+            if kind == "NoneType":
+                if re.search(_TRAPS[1][0], code):
+                    return _TRAPS[1][1]
+                return ("This variable is `None`, Python's \"nothing\" value. A function with no `return` gives "
+                        "back `None`, and so do list methods such as `.append()` and `.sort()`, so "
+                        "`items = items.append(x)` leaves `items` holding `None`.")
+            if kind == "dict" and attr in ("remove", "append"):
+                return (f"A dictionary has no `{attr}`. Add or change an entry with `d[key] = value`, and "
+                        f"delete one with `del d[key]`.")
+            if kind in ("list", "tuple") and attr in _SET_METHODS:
+                return (f"`{attr}` belongs to sets, not {kind}s. Turn the {kind} into a set first: "
+                        f"`set(my_list).{attr}(...)`.")
+            if kind == "str" and attr in ("append", "remove", "sort"):
+                return f"`{attr}` is a list method, but this variable holds text. Check what the variable really is."
+    elif name == "ValueError":
+        if "values to unpack" in msg:
+            if re.search(r"for\s+\w+\s*,\s*\w+\s+in\b", code):
+                return ("A loop with two names, `for key, value in ...`, needs pairs to unpack. Looping over a "
+                        "dictionary gives only its keys: add `.items()` to get key and value together.")
+            return "The number of names on the left doesn't match the number of values on the right."
+        found = re.search(r"invalid literal for int\(\) with base 10: '(.*)'", msg)
+        if found:
+            text = found.group(1)
+            if re.fullmatch(r"\s*-?\d+\.\d*\s*", text):
+                return (f"`int()` can only read text that is a whole number, and `'{text}'` has a decimal point. "
+                        f"Use `float()` for it, or `int(float(x))` if you then want to chop it.")
+            return f"`int()` can't read `'{text}'` as a number. Check which variable you are converting."
+        if "could not convert string to float" in msg:
+            found = re.search(r": '(.*)'", msg)
+            return (f"`float()` can't read `{found.group(1)!r}` as a number. Check which variable you are "
+                    f"converting, and that it holds only digits." if found else None)
+        if "Unknown format code" in msg and "'str'" in msg:
+            return ("A format code such as `:.2f` only works on a number, and this value is text. Convert it "
+                    "first with `float(...)`, or check that you are formatting the right variable.")
+        if "Unknown format code" in msg or "format specifier" in msg.lower():
+            return ("The format code after the colon isn't valid. Two decimals is `:.2f`, a percentage with one "
+                    "decimal is `:.1%`, and thousands separators are `:,`; `:,.2f` combines the first and last.")
+    elif name == "SyntaxError":
+        text = (exc.text or "").strip()
+        if re.search(r"\d\s*[x×]\s*\d", text):
+            return "`x` isn't multiplication in Python. Use `*`: `1000 * 1.05`."
+        if "comma" in msg and re.search(r"print\s*\([^\"']*\)?\s*$", text):
+            inner = re.sub(r"^.*?print\s*\(", "", text)
+            if re.search(r"[A-Za-z]", inner) and not re.search(r"[\d*/+^-]", inner):
+                return "If this is text you want to show, it needs quotes around the whole of it: `print(\"Hello, world!\")`."
     return None
 
 
@@ -224,6 +345,13 @@ class _Checker:
         if not self.out.strip():
             self.fail("Your code didn't print anything. Use `print(...)` to show your answer.")
         if _norm_output(self.out) != _norm_output(expected):
+            want, got = _norm_output(expected).splitlines(), _norm_output(self.out).splitlines()
+            squash = lambda s: re.sub(r"\s+", " ", s.strip())
+            if len(want) == len(got) and all(squash(a) == squash(b) for a, b in zip(want, got)):
+                i = next(i for i, (a, b) in enumerate(zip(want, got)) if a != b)
+                self.fail(f"The words are right but the spacing isn't. Line {i + 1} should be `{want[i]}` and yours "
+                          f"is `{got[i]}`: look for an extra or missing space. (`print` already puts one space "
+                          f"between items separated by commas.)")
             self.fail("The printed output isn't quite right.\nExpected:\n"
                       f"{_norm_output(expected)}\nYours:\n{_norm_output(self.out)}")
 
@@ -385,10 +513,48 @@ _TRAPS = [
 ]
 
 
-def _with_traps(code, message):
+def _assigned_names(tree):
+    names = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for t in targets:
+                for n in ast.walk(t):
+                    if isinstance(n, ast.Name):
+                        names.add(n.id)
+    return names
+
+
+def _overridden_givens(code, setup):
+    """Given names that the student's code sets to a plain value (a number, text or a literal list
+    or dictionary), which overrides the given value. `cash = cash - cost` doesn't count."""
+    if not setup:
+        return []
+    try:
+        given = _assigned_names(ast.parse(setup))
+        tree = ast.parse(code)
+    except SyntaxError:
+        return []
+    literal = (ast.Constant, ast.List, ast.Tuple, ast.Dict, ast.Set)
+    found = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and isinstance(node.value, literal):
+            for t in node.targets:
+                if isinstance(t, ast.Name) and t.id in given and t.id not in found:
+                    found.append(t.id)
+    return found
+
+
+def _with_traps(code, message, setup=""):
     for pattern, explanation in _TRAPS:
         if re.search(pattern, code):
             return explanation + "\n\n" + message
+    names = _overridden_givens(code, setup)
+    if names:
+        shown = ", ".join(f"`{n}`" for n in names)
+        return (f"Your code sets {shown} to a value of its own. "
+                f"{'That name is' if len(names) == 1 else 'Those names are'} already given above, and Check tests "
+                f"your code with other given values too, so delete that line and use the name as it is.\n\n" + message)
     return message
 
 
@@ -401,7 +567,7 @@ def check(code, setup="", check="", variants=()):
         result["feedback"] = "Your code stopped with an error. Fix that first, then check again."
         return result
     if failure:
-        result["feedback"] = _with_traps(code, failure)
+        result["feedback"] = _with_traps(code, failure, setup)
         return result
     for alt in variants:
         _, _, alt_error, alt_failure = _run_check(code, alt, check)
@@ -411,7 +577,7 @@ def check(code, setup="", check="", variants=()):
                 "Your code works for the values shown, but I also check it with other given values. "
                 "With these:\n" + alt.strip() + "\n\nit doesn't:\n" + detail +
                 ("\n\nIf you typed the numbers from the question into your code, use the variables instead."
-                 if _has_literals(code) else "")))
+                 if _has_literals(code) else "")), setup)
             return result
     result["passed"] = True
     result["feedback"] = "Correct!"

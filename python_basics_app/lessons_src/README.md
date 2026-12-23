@@ -2,7 +2,9 @@
 
 Each `m<number>_<name>.py` file defines one module as `MODULE = module(...)`. A module holds
 concepts, and a concept holds its explanation and one or more problems. Files are loaded in
-name order.
+name order. A module's `source` is the notebook or guide it goes with, linked from the module's
+first page; `source_note` can say how it relates ("the terminal section of notebook") when the
+default "the notebook" would mislead.
 
 ```python
 concept("variables", "Variables", """
@@ -88,7 +90,7 @@ Stage README.md and commit it.
 | `cwd` | The folder the terminal starts in |
 | `repo` | The repository's folder. Turns on the repository picture, and is where git checks look. |
 | `remote` | `{"url": ..., "steps": [...]}`: a repository on the pretend GitHub, built by those steps |
-| `checks` | A list of `[name, arguments...]`; all must hold. A final `{"msg": "..."}` replaces the default message. |
+| `checks` | A list of `[name, arguments...]`; all must hold, and the first that fails is reported, so put the check whose message matters most first. A final `{"msg": "..."}` replaces the default message; the app already prefixes it with "Not yet.", so don't repeat that. |
 | `solution` | Steps that solve the task. The self-test runs them. |
 
 A **step** is one of:

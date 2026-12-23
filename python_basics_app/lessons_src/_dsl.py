@@ -42,5 +42,8 @@ def task(id, title, prompt, checks, solution, files=None, folders=(), setup=(), 
                 scenario=dict(files=files or {}, folders=list(folders), setup=list(setup), cwd=cwd, remote=remote))
 
 
-def module(id, title, source, intro, concepts, track="python"):
-    return dict(id=id, title=title, source=source, intro=intro.strip(), concepts=concepts, track=track)
+def module(id, title, source, intro, concepts, track="python", source_note=None):
+    """source_note: how the module relates to its source, e.g. "the terminal section of notebook";
+    the default is "the notebook" for an .ipynb source and nothing otherwise."""
+    return dict(id=id, title=title, source=source, source_note=source_note, intro=intro.strip(),
+                concepts=concepts, track=track)

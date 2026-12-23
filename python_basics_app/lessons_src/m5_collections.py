@@ -297,8 +297,10 @@ dictionary, set `price` to `None` instead of letting the program crash.
                     solution="if symbol in stock_prices:\n    price = stock_prices[symbol]\nelse:\n    price = None",
                     check="""
 want = given["stock_prices"].get(given["symbol"])
-expect("price" in ns, "I couldn't find a variable called `price`.")
-expect(ns["price"] == want and type(ns["price"]) is type(want), "`price` doesn't have the right value for this symbol.")
+value = var("price")
+if isinstance(value, str) and value.strip().lower() == "none":
+    fail("`price` is the text 'None', in quotes. Python's value for nothing-here is `None`, written without quotes.")
+expect(value == want and type(value) is type(want), f"`price` should be {want!r} for this symbol, but it is {value!r}.")
 """,
                     hints=["Test with `if symbol in stock_prices:`.", "In the `else` branch, `price = None`."],
                     wrong=["price = None"]),

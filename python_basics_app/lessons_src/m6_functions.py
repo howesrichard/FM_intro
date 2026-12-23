@@ -110,8 +110,9 @@ expect_output("0.09")
                     hints=["`result` is `None`, because the function prints its answer instead of returning it.", "Change `print(...)` inside the function to `return ...`."]),
         ]),
         concept("bond", "A function that values a bond", """
-The market-standard bond formula gives the present value of a bond's coupons plus the present
-value of its face value:
+The market-standard bond formula gives the **present value** of a bond's coupons plus the
+present value of its face value. (A present value is what a future payment is worth today:
+each payment is scaled down by the interest it could have earned in the meantime.)
 
 ```
 PV = C * (1 - (1 + r) ** -n) / r + F / (1 + r) ** n
@@ -261,13 +262,17 @@ probability that a standard normal variable is below `x`. The pieces come from t
 
 ```
 import math
-from scipy.stats import norm
+from scipy.stats import norm     # take just norm out of the scipy.stats library
 
 math.log(x)      # natural logarithm
 math.sqrt(x)     # square root
 math.exp(x)      # e to the power of x
 norm.cdf(x)      # N(x)
 ```
+
+This `from ... import ...` form brings one name out of a library, so you write `norm.cdf`
+rather than `scipy.stats.norm.cdf`. `norm.cdf` gives back a numpy number, which prints as
+`np.float64(0.7279)`; it behaves like an ordinary float.
 
 `scipy` is a large library, so the first time you run code that imports it the app takes a
 little while to download it.
@@ -317,8 +322,14 @@ for args in [(100, 95, 1, 0.05, 0.2), (50, 60, 0.5, 0.03, 0.35), (120.0, 100.0, 
     expect(approx(float(got[0]), price, 1e-5), f"The call price for `black_scholes_call({label})` should be about {price:.4f}, but yours is {float(got[0]):.4f}.")
     expect(approx(float(got[1]), delta, 1e-5), f"The delta for `black_scholes_call({label})` should be about {delta:.4f}, but yours is {float(got[1]):.4f}.")
 price, delta = bs(100, 95, 1, 0.05, 0.2)
-expect(approx(float(var("call_price")), price, 1e-5), "`call_price` doesn't hold the price of the option described.")
-expect(approx(float(var("delta")), delta, 1e-5), "`delta` doesn't hold the delta of the option described.")
+cp = var("call_price")
+expect(not isinstance(cp, tuple), "`call_price` holds both returned values, as a tuple. Unpack them into two names: "
+                                  "`call_price, delta = black_scholes_call(...)`.")
+expect(isinstance(cp, (int, float)) or hasattr(cp, "__float__"), f"`call_price` should be a number, but it is {type(cp).__name__}.")
+expect(approx(float(cp), price, 1e-5), "`call_price` doesn't hold the price of the option described.")
+d = var("delta")
+expect(isinstance(d, (int, float)) or hasattr(d, "__float__"), f"`delta` should be a number, but it is {type(d).__name__}.")
+expect(approx(float(d), delta, 1e-5), "`delta` doesn't hold the delta of the option described.")
 """,
                     hints=["Work out `d1` first, then `d2 = d1 - sigma * math.sqrt(T)`.",
                            "`d1 = (math.log(S / X) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))`",

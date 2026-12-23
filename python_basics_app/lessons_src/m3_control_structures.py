@@ -83,6 +83,11 @@ for price in historical_prices:
 Each time round, the variable `price` holds the next item from the list. You choose that
 name. As with `if`, the line ends in a colon and the block is indented.
 
+The square brackets make a **list**: several values kept together, in order. You can also
+pick out a single item by its **position**, counting from zero: `historical_prices[0]` is
+`150.75`, the first price, and `historical_prices[1]` is the second. Lists get a module of
+their own later; for now you only need to loop over one and read an item out.
+
 A very common pattern is to build up a result as you go, starting from zero:
 
 ```
@@ -120,6 +125,10 @@ expect_var("total", sum(given["dividends"]))
                     hints=["Create `total = 0` before the loop.", "Inside the loop, add the current item: `total += d`."]),
         ]),
         concept("for-dict", "Looping over a dictionary", """
+A **dictionary** pairs each **key** with a **value**, here each symbol with its price. Curly
+brackets make one, and square brackets look a value up by its key: `stock_prices["AAPL"]`
+is `150.75`.
+
 To loop over a dictionary, use `.items()`, which hands you each key and its value together:
 
 ```
@@ -131,6 +140,10 @@ for symbol, price in stock_prices.items():
 
 Notice the two loop variables, separated by a comma: the first receives the key, the second
 the value.
+
+The key from one dictionary can be used to look something up in another. If `holdings` maps
+symbols to share counts and `prices` maps symbols to prices, then inside
+`for symbol, shares in holdings.items():` the matching price is `prices[symbol]`.
 """, [
             problem("each", "Print a price list", """
 Loop over the given `stock_prices` dictionary and print each symbol followed by its price,
@@ -172,7 +185,16 @@ for i in range(3):
 `range(3)` counts from 0 up to, but **not including**, 3. `range(1, 4)` counts 1, 2, 3.
 
 Because list positions also start at zero, `range(len(my_list))` gives every valid position
-in a list, which is useful when you need to compare an item with its neighbour.
+in a list, which is useful when you need to compare an item with its neighbour:
+
+```
+prices = [100.0, 101.5, 99.0]
+
+for i in range(1, len(prices)):
+    print(prices[i] - prices[i - 1])     # today's price minus yesterday's
+```
+
+Starting the range at 1 skips the first day, which has no day before it.
 """, [
             problem("compound", "Year by year", """
 An account starts with `balance` and earns `rate` interest each year. Use a `for` loop with
@@ -194,12 +216,14 @@ for _ in range(given["years"]):
     want.append(b)
 got = out_lines()
 expect(len(got) == len(want), f"I expected {len(want)} lines of output, one per year, but got {len(got)}.")
-for g, w in zip(got, want):
+for i, (g, w) in enumerate(zip(got, want), start=1):
     try:
         ok = approx(float(g), w)
     except ValueError:
         ok = False
-    expect(ok, f"The line `{g}` isn't the balance I expected. Print just the number each year.")
+    expect(ok, f"Line {i} of your output is `{g}`, but the balance at the end of year {i} should be `{w}`. "
+               + ("Is the balance being updated inside the loop, so that each year builds on the last?" if i > 1
+                  else "Print just the number each year."))
 """,
                     hints=["`for year in range(years):` runs the block `years` times.",
                            "Inside the loop, update the balance and then print it."]),
@@ -253,9 +277,14 @@ have earned `rate` interest for that year.
 
 Use a `while` loop to count how many full withdrawals can be made before the savings can no
 longer cover one. Store the count in `n_withdrawals`.
+
+The order matters: each year the interest is added first, and only then is the withdrawal
+tested and made. With the values shown, the savings grow to `104000.0` in the first year, the
+`15000.0` is withdrawn, and `89000.0` is left to earn the second year's interest.
 """,
                     setup="savings = 100000.0\nrate = 0.04\nwithdrawal = 15000.0",
-                    variants=["savings = 1000.0\nrate = 0.0\nwithdrawal = 300.0", "savings = 50.0\nrate = 0.1\nwithdrawal = 100.0"],
+                    variants=["savings = 1000.0\nrate = 0.0\nwithdrawal = 300.0", "savings = 50.0\nrate = 0.1\nwithdrawal = 100.0",
+                              "savings = 95.0\nrate = 0.1\nwithdrawal = 100.0"],
                     solution="n_withdrawals = 0\nsavings = savings * (1 + rate)\nwhile savings >= withdrawal:\n"
                              "    savings -= withdrawal\n    n_withdrawals += 1\n    savings = savings * (1 + rate)",
                     check="""
