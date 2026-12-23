@@ -260,7 +260,7 @@
    "title": "Data types",
    "source": "2_data_types.ipynb",
    "track": "python",
-   "intro": "<p>Python stores different kinds of information in different <strong>data types</strong>. Knowing which type you are holding, and what you can do with it, is the foundation for working with financial data.</p>",
+   "intro": "<p>Python stores different kinds of information in different <strong>data types</strong>. This module covers the simple ones: whole numbers, decimal numbers, text and true/false values, together with the arithmetic, conversions and built-in functions you use on them every day. Collections of values (lists, tuples, dictionaries and sets) have a module of their own.</p>",
    "concepts": [
     {
      "id": "variables",
@@ -304,7 +304,7 @@
     {
      "id": "numbers",
      "title": "Integers and floats",
-     "text": "<p>Python has two main types of number.</p>\n<ul><li>An <strong>integer</strong> (<code>int</code>) is a whole number: <code>1500</code>, <code>-3</code>, <code>0</code>. Use it for things you count, such as a number of shares.</li><li>A <strong>float</strong> is a number with a decimal point: <code>123.45</code>, <code>0.05</code>. Use it for prices, rates and returns.</li></ul>\n<pre><code>shares_traded = 1500      # int\nstock_price = 123.45      # float</code></pre>\n<p><code>type()</code> tells you what type a value is:</p>\n<pre><code>print(type(shares_traded))    # &lt;class 'int'&gt;\nprint(type(stock_price))      # &lt;class 'float'&gt;</code></pre>\n<p>Dividing with <code>/</code> always gives a float, even when the answer is whole: <code>10 / 2</code> is <code>5.0</code>. You can convert between types with <code>int()</code> and <code>float()</code>; <code>int(7.9)</code> is <code>7</code> (it chops, it does not round).</p>\n<p>Floats are stored in binary, so some decimal results come out a hair off: <code>0.1 + 0.2</code> prints <code>0.30000000000000004</code>. That is normal, not a mistake in your code. Every language has it, and Excel just hides it. Round when you display a number, with <code>round(x, 2)</code>, or with the formatting you'll meet in the strings module.</p>\n<p>Don't put commas or dollar signs in numbers: write <code>1500000</code>, or <code>1_500_000</code> if you want it readable.</p>",
+     "text": "<p>Python has two main types of number.</p>\n<ul><li>An <strong>integer</strong> (<code>int</code>) is a whole number: <code>1500</code>, <code>-3</code>, <code>0</code>. Use it for things you count, such as a number of shares.</li><li>A <strong>float</strong> is a number with a decimal point: <code>123.45</code>, <code>0.05</code>. Use it for prices, rates and returns.</li></ul>\n<pre><code>shares_traded = 1500      # int\nstock_price = 123.45      # float</code></pre>\n<p><code>type()</code> tells you what type a value is:</p>\n<pre><code>print(type(shares_traded))    # &lt;class 'int'&gt;\nprint(type(stock_price))      # &lt;class 'float'&gt;</code></pre>\n<p>Dividing with <code>/</code> always gives a float, even when the answer is whole: <code>10 / 2</code> is <code>5.0</code>. You can convert between types with <code>int()</code> and <code>float()</code>; <code>int(7.9)</code> is <code>7</code> (it chops, it does not round). There is more on conversion later in this module.</p>\n<p>Floats are stored in binary, so some decimal results come out a hair off: <code>0.1 + 0.2</code> prints <code>0.30000000000000004</code>. That is normal, not a mistake in your code. Every language has it, and Excel just hides it. Round when you display a number, with <code>round(x, 2)</code>, or with the formatting you'll meet in the strings module.</p>\n<p>Don't put commas or dollar signs in numbers: write <code>1500000</code>, or <code>1_500_000</code> if you want it readable.</p>",
      "problems": [
       {
        "id": "types.numbers.both",
@@ -378,96 +378,6 @@
      ]
     },
     {
-     "id": "lists",
-     "title": "Lists",
-     "text": "<p>A <strong>list</strong> is an ordered collection of items, written in square brackets with commas between the items. Use one for a series of values such as historical prices.</p>\n<pre><code>historical_prices = [120.34, 121.45, 119.56, 122.78]\nstock_symbols = [\"AAPL\", \"GOOGL\", \"MSFT\"]</code></pre>\n<p>You get at one item by its position, counting <strong>from zero</strong>:</p>\n<pre><code>print(historical_prices[0])     # 120.34, the first item\nprint(historical_prices[1])     # 121.45, the second\nprint(len(historical_prices))   # 4, the number of items</code></pre>\n<p>There is much more on lists in module 5.</p>",
-     "problems": [
-      {
-       "id": "types.lists.create",
-       "title": "A price history",
-       "prompt": "<p>Create a list called <code>closing_prices</code> containing these four prices in this order: <code>101.5</code>, <code>102.0</code>, <code>99.75</code>, <code>103.25</code>.</p>\n<p>Then create <code>first_price</code> holding the first item of the list, taken from the list by its position.</p>",
-       "hints": [
-        "Lists use square brackets: <code>[101.5, 102.0, ...]</code>.",
-        "The first item is at position 0: <code>closing_prices[0]</code>."
-       ],
-       "solution": "closing_prices = [101.5, 102.0, 99.75, 103.25]\nfirst_price = closing_prices[0]\n",
-       "kind": "code",
-       "starter": "",
-       "setup": "",
-       "variants": [],
-       "check": "expect_var(\"closing_prices\", [101.5, 102.0, 99.75, 103.25])\nexpect(uses(\"Subscript\"), \"Take `first_price` from the list using its position in square brackets.\")\nexpect_var(\"first_price\", 101.5)\n"
-      }
-     ]
-    },
-    {
-     "id": "tuples",
-     "title": "Tuples",
-     "text": "<p>A <strong>tuple</strong> is like a list but <strong>immutable</strong>: once created it cannot be changed. It is written with round brackets. Use one for a fixed group of related values, such as a day's open, high, low and close.</p>\n<pre><code>ohlc_prices = (120.34, 122.00, 119.50, 121.45)\nprint(ohlc_prices[1])      # 122.0, the high</code></pre>\n<p>Items are read by position exactly as with a list.</p>",
-     "problems": [
-      {
-       "id": "types.tuples.ohlc",
-       "title": "A day's prices",
-       "prompt": "<p>Create a tuple called <code>ohlc</code> holding a day's open, high, low and close in that order: <code>50.0</code>, <code>52.5</code>, <code>49.25</code>, <code>51.0</code>.</p>\n<p>Then create <code>day_range</code>, the high minus the low, reading both values from the tuple.</p>",
-       "hints": [
-        "Tuples use round brackets.",
-        "The high is at position 1 and the low at position 2."
-       ],
-       "solution": "ohlc = (50.0, 52.5, 49.25, 51.0)\nday_range = ohlc[1] - ohlc[2]\n",
-       "kind": "code",
-       "starter": "",
-       "setup": "",
-       "variants": [],
-       "check": "expect_var(\"ohlc\", (50.0, 52.5, 49.25, 51.0))\nexpect(uses(\"Subscript\"), \"Read the high and low from the tuple by position, e.g. `ohlc[1]`.\")\nexpect_var(\"day_range\", 3.25)\n"
-      }
-     ]
-    },
-    {
-     "id": "dicts",
-     "title": "Dictionaries",
-     "text": "<p>A <strong>dictionary</strong> (<code>dict</code>) stores <strong>key: value</strong> pairs inside curly brackets. Instead of looking an item up by position, you look it up by its key.</p>\n<pre><code>stock_prices = {\n    \"AAPL\": 123.45,\n    \"GOOGL\": 2345.67,\n    \"MSFT\": 289.12\n}\nprint(stock_prices[\"AAPL\"])     # 123.45</code></pre>\n<p>Dictionaries are ideal for related information such as symbols and their prices.</p>",
-     "problems": [
-      {
-       "id": "types.dicts.create",
-       "title": "Look up a price",
-       "prompt": "<p>Create a dictionary called <code>stock_prices</code> with these symbols and prices:</p>\n<ul><li><code>BHP</code> at 45.5</li><li><code>CBA</code> at 110.25</li><li><code>WES</code> at 62.0</li></ul>\n<p>Then create <code>cba_price</code> by looking up <code>\"CBA\"</code> in the dictionary.</p>",
-       "hints": [
-        "The pattern is <code>{\"KEY\": value, \"KEY2\": value2}</code>.",
-        "Look up with square brackets: <code>stock_prices[\"CBA\"]</code>."
-       ],
-       "solution": "stock_prices = {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0}\ncba_price = stock_prices[\"CBA\"]\n",
-       "kind": "code",
-       "starter": "",
-       "setup": "",
-       "variants": [],
-       "check": "expect_var(\"stock_prices\", {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0})\nexpect(uses(\"Subscript\"), 'Look the price up with `stock_prices[\"CBA\"]`.')\nexpect_var(\"cba_price\", 110.25)\n"
-      }
-     ]
-    },
-    {
-     "id": "sets",
-     "title": "Sets",
-     "text": "<p>A <strong>set</strong> is an unordered collection of <strong>unique</strong> items, written in curly brackets without keys. Adding something that is already there has no effect.</p>\n<pre><code>unique_symbols = {\"AAPL\", \"GOOGL\", \"MSFT\"}</code></pre>\n<p><code>set()</code> turns a list into a set, which removes any duplicates:</p>\n<pre><code>trades = [\"AAPL\", \"MSFT\", \"AAPL\"]\nprint(set(trades))         # {'AAPL', 'MSFT'} (the order may vary)\nprint(len(set(trades)))    # 2</code></pre>\n<p>Because a set has no order, you cannot ask for item <code>[0]</code>.</p>",
-     "problems": [
-      {
-       "id": "types.sets.unique",
-       "title": "How many different stocks?",
-       "prompt": "<p><code>trades</code> lists the symbol of every trade made today, with repeats.</p>\n<p>Create <code>symbols_traded</code>, a set of the different symbols traded, and <code>n_symbols</code>, how many different symbols there are.</p>",
-       "hints": [
-        "<code>set(trades)</code> builds a set from the list.",
-        "<code>len(...)</code> counts the items in a set."
-       ],
-       "solution": "symbols_traded = set(trades)\nn_symbols = len(symbols_traded)\n",
-       "kind": "code",
-       "starter": "",
-       "setup": "trades = [\"AAPL\", \"MSFT\", \"AAPL\", \"TSLA\", \"MSFT\", \"AAPL\"]",
-       "variants": [
-        "trades = [\"BHP\", \"BHP\", \"CBA\", \"RIO\", \"WES\", \"CBA\", \"NAB\"]"
-       ],
-       "check": "expect_var(\"symbols_traded\", set(given[\"trades\"]), set)\nexpect_var(\"n_symbols\", len(set(given[\"trades\"])), int)\n"
-      }
-     ]
-    },
-    {
      "id": "booleans",
      "title": "Booleans",
      "text": "<p>A <strong>boolean</strong> (<code>bool</code>) is one of two values: <code>True</code> or <code>False</code> (capital first letter, no quotes).</p>\n<pre><code>market_open = True\nmarket_closed = False</code></pre>\n<p>Comparisons produce booleans:</p>\n<ul><li><code>&gt;</code> greater than, <code>&lt;</code> less than, <code>&gt;=</code> at least, <code>&lt;=</code> at most</li><li><code>==</code> equal to (two equals signs: one <code>=</code> assigns, two compare)</li><li><code>!=</code> not equal to</li></ul>\n<pre><code>price = 150.75\nprint(price &gt; 100)      # True\nprint(price == 100)     # False</code></pre>\n<p>Booleans drive every decision your code makes, as you will see in the next module.</p>",
@@ -493,24 +403,203 @@
      ]
     },
     {
+     "id": "arithmetic",
+     "title": "Arithmetic operators",
+     "text": "<p>Python has the usual arithmetic operators, plus a few you may not have met:</p>\n<ul><li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> add, subtract, multiply and divide (<code>/</code> always gives a float)</li><li><code>**</code> raise to a power: <code>1.05 ** 10</code> is 1.05 to the tenth, the growth factor for ten years at 5%</li><li><code>//</code> whole-number division, dropping the remainder: <code>17 // 5</code> is <code>3</code></li><li><code>%</code> the remainder after division (the <em>modulo</em>): <code>17 % 5</code> is <code>2</code></li></ul>\n<p>The order of operations is as in maths: <code>**</code> first, then <code>*</code>, <code>/</code>, <code>//</code> and <code>%</code>, then <code>+</code> and <code>-</code>. Use brackets to make the order explicit, as you would in Excel:</p>\n<pre><code>future_value = 1000 * (1 + 0.05) ** 10</code></pre>\n<p>Updating a variable by doing arithmetic on it is so common that there is a shorthand for it, called <strong>augmented assignment</strong>:</p>\n<pre><code>cash = cash + dividend      # the long way\ncash += dividend            # the same thing</code></pre>\n<p><code>-=</code>, <code>*=</code> and <code>/=</code> work the same way: <code>balance *= 1.05</code> grows the balance by 5%.</p>",
+     "problems": [
+      {
+       "id": "types.arithmetic.compound",
+       "title": "Compound growth",
+       "prompt": "<p>An amount <code>principal</code> is invested at a yearly rate <code>rate</code> (as a fraction, so 0.05 is 5%) for <code>years</code> years, with the interest reinvested each year.</p>\n<p>Create <code>future_value</code>, the amount at the end, using the compound growth formula principal \u00d7 (1 + rate) to the power of years. Then create <code>interest</code>, the total interest earned.</p>",
+       "hints": [
+        "Raise to a power with <code>**</code>.",
+        "Brackets around <code>1 + rate</code> so the addition happens before the power: <code>principal * (1 + rate) ** years</code>."
+       ],
+       "solution": "future_value = principal * (1 + rate) ** years\ninterest = future_value - principal\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "principal = 10000\nrate = 0.05\nyears = 10",
+       "variants": [
+        "principal = 2500\nrate = 0.08\nyears = 3",
+        "principal = 1000\nrate = 0.0\nyears = 7"
+       ],
+       "check": "fv = given[\"principal\"] * (1 + given[\"rate\"]) ** given[\"years\"]\nexpect_var(\"future_value\", fv)\nexpect_var(\"interest\", fv - given[\"principal\"])\n"
+      },
+      {
+       "id": "types.arithmetic.lots",
+       "title": "Round lots and odd lots",
+       "prompt": "<p>On many exchanges shares are traded in <em>round lots</em> of a fixed size, and anything left over is an <em>odd lot</em>. An order for 1,250 shares with a lot size of 100 is 12 full lots plus an odd lot of 50.</p>\n<p>From the given <code>shares</code> and <code>lot_size</code>, create <code>full_lots</code>, the number of complete lots, and <code>odd_lot</code>, the number of shares left over. Both should be integers.</p>",
+       "hints": [
+        "<code>//</code> divides and drops the remainder.",
+        "<code>%</code> gives just the remainder."
+       ],
+       "solution": "full_lots = shares // lot_size\nodd_lot = shares % lot_size\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "shares = 1250\nlot_size = 100",
+       "variants": [
+        "shares = 999\nlot_size = 100",
+        "shares = 400\nlot_size = 50"
+       ],
+       "check": "expect_var(\"full_lots\", given[\"shares\"] // given[\"lot_size\"], int)\nexpect_var(\"odd_lot\", given[\"shares\"] % given[\"lot_size\"], int)\n"
+      },
+      {
+       "id": "types.arithmetic.augment",
+       "title": "Update the cash balance",
+       "prompt": "<p>A dividend of <code>dividend</code> arrives in the account and a brokerage fee of <code>fee</code> is charged.</p>\n<p>Update <code>cash</code> using <strong>augmented assignment</strong>: add the dividend, then subtract the fee, as two separate statements.</p>",
+       "hints": [
+        "<code>cash += dividend</code> adds the dividend to <code>cash</code> and stores the result back in <code>cash</code>.",
+        "Then <code>cash -= fee</code>."
+       ],
+       "solution": "cash += dividend\ncash -= fee\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "cash = 10000.0\ndividend = 325.5\nfee = 19.95",
+       "variants": [
+        "cash = 500.0\ndividend = 12.0\nfee = 9.5"
+       ],
+       "check": "expect_uses(\"AugAssign\", \"Use augmented assignment (`+=` and `-=`) rather than writing `cash = cash + ...`.\")\nexpect_var(\"cash\", given[\"cash\"] + given[\"dividend\"] - given[\"fee\"])\n"
+      }
+     ]
+    },
+    {
+     "id": "conversion",
+     "title": "Type conversion and type()",
+     "text": "<p>Every value has a type, and <code>type()</code> tells you which:</p>\n<pre><code>print(type(1500))        # &lt;class 'int'&gt;\nprint(type(123.45))      # &lt;class 'float'&gt;\nprint(type(\"AAPL\"))      # &lt;class 'str'&gt;\nprint(type(True))        # &lt;class 'bool'&gt;</code></pre>\n<p>Python will not silently mix text and numbers. <code>\"Shares: \" + 1500</code> is a <code>TypeError</code>, and so is <code>\"150\" + 5</code>. You convert explicitly, with a function named after the type you want:</p>\n<ul><li><code>int(x)</code> to a whole number: <code>int(\"150\")</code> is <code>150</code>; <code>int(7.9)</code> is <code>7</code> (it chops, it does not round)</li><li><code>float(x)</code> to a decimal number: <code>float(\"123.45\")</code> is <code>123.45</code>; <code>float(7)</code> is <code>7.0</code></li><li><code>str(x)</code> to text: <code>str(1500)</code> is <code>\"1500\"</code>, so <code>\"Shares: \" + str(1500)</code> works</li></ul>\n<p>Conversion fails if the text isn't a number: <code>int(\"abc\")</code> raises a <code>ValueError</code>, and so does <code>int(\"12.5\")</code>, because <code>\"12.5\"</code> isn't a whole number (use <code>float</code> for it). Data from files and the web almost always arrives as text, so these three functions get a lot of use.</p>",
+     "problems": [
+      {
+       "id": "types.conversion.fromtext",
+       "title": "A trade read from a file",
+       "prompt": "<p>A line from a trade file has been split into two strings, <code>shares_text</code> and <code>price_text</code>.</p>\n<p>Create <code>shares</code>, an <strong>integer</strong> with the value in <code>shares_text</code>, and <code>price</code>, a <strong>float</strong> with the value in <code>price_text</code>. Then create <code>value</code>, the shares multiplied by the price.</p>",
+       "hints": [
+        "<code>int(shares_text)</code> for the whole number, <code>float(price_text)</code> for the price.",
+        "Multiply the converted numbers, not the text."
+       ],
+       "solution": "shares = int(shares_text)\nprice = float(price_text)\nvalue = shares * price\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "shares_text = \"1500\"\nprice_text = \"123.45\"",
+       "variants": [
+        "shares_text = \"40\"\nprice_text = \"9.5\""
+       ],
+       "check": "n = int(given[\"shares_text\"])\np = float(given[\"price_text\"])\nexpect_var(\"shares\", n, int)\nexpect_var(\"price\", p, float)\nexpect_var(\"value\", n * p)\n"
+      },
+      {
+       "id": "types.conversion.label",
+       "title": "Text plus number",
+       "prompt": "<p>Run the starting code and read the error: Python refuses to add a number to text.</p>\n<p>Fix it so that <code>label</code> holds text such as <code>AAPL: 1500 shares</code>, built from the given <code>symbol</code> and <code>shares</code>, by converting the number to text with <code>str()</code>.</p>",
+       "hints": [
+        "Only the number needs converting: <code>str(shares)</code>.",
+        "Then join the pieces with <code>+</code>: <code>symbol + \": \" + str(shares) + \" shares\"</code>."
+       ],
+       "solution": "label = symbol + \": \" + str(shares) + \" shares\"\n",
+       "kind": "code",
+       "starter": "label = symbol + \": \" + shares + \" shares\"",
+       "setup": "symbol = \"AAPL\"\nshares = 1500",
+       "variants": [
+        "symbol = \"BHP\"\nshares = 275"
+       ],
+       "check": "expect_var(\"label\", f\"{given['symbol']}: {given['shares']} shares\", str)\nexpect_calls(\"str\", \"Convert the number with `str(shares)` before joining it to the text.\")\n"
+      },
+      {
+       "id": "types.conversion.which",
+       "title": "What type is it?",
+       "prompt": "<p>Depending on where it came from, the given <code>value</code> could be an integer, a float or text.</p>\n<p>Create <code>kind</code> holding the type of <code>value</code>, found with <code>type()</code>, and <code>is_text</code>, a boolean that is <code>True</code> only if <code>value</code> is a string.</p>",
+       "hints": [
+        "<code>type(value)</code> gives the type itself, which you can store in a variable.",
+        "Compare it with the type you want: <code>kind == str</code>."
+       ],
+       "solution": "kind = type(value)\nis_text = kind == str\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "value = 1500",
+       "variants": [
+        "value = 123.45",
+        "value = \"1500\""
+       ],
+       "check": "expect_var(\"kind\", type(given[\"value\"]))\nexpect_var(\"is_text\", isinstance(given[\"value\"], str), bool)\nexpect_calls(\"type\", \"Use `type(value)` to find the type.\")\n"
+      }
+     ]
+    },
+    {
+     "id": "builtins",
+     "title": "Built-in functions: round, abs, min, max and len",
+     "text": "<p>Python comes with a set of <strong>built-in functions</strong> that are always available. You have already used <code>print()</code>, <code>type()</code>, <code>int()</code>, <code>float()</code> and <code>str()</code>. Five more you'll use constantly:</p>\n<ul><li><code>round(x, n)</code> rounds <code>x</code> to <code>n</code> decimal places; <code>round(x)</code> rounds to a whole number and gives an int</li><li><code>abs(x)</code> the absolute value: <code>abs(-250.5)</code> is <code>250.5</code></li><li><code>min(a, b, ...)</code> and <code>max(a, b, ...)</code> the smallest and largest of the values given</li><li><code>len(x)</code> the length of a string: <code>len(\"AAPL\")</code> is <code>4</code> (it also counts the items in a collection)</li></ul>\n<pre><code>print(round(123.456, 2))            # 123.46\nprint(abs(-250.5))                  # 250.5\nprint(max(150.75, 149.5, 155.0))    # 155.0\nprint(len(\"AAPL\"))                  # 4</code></pre>\n<p>One surprise: Python rounds a half to the <strong>even</strong> neighbour, so <code>round(2.5)</code> is <code>2</code> and <code>round(3.5)</code> is <code>4</code>, where Excel would give 3 and 4. This is called round-half-to-even (or banker's rounding); over many numbers it avoids a bias upwards. And because floats are stored in binary, <code>round(2.675, 2)</code> gives <code>2.67</code>, not <code>2.68</code>: the stored value is a hair below 2.675. Neither matters for everyday work, but it is worth knowing when a figure comes out a cent different from a spreadsheet.</p>",
+     "problems": [
+      {
+       "id": "types.builtins.pnl",
+       "title": "Profit or loss",
+       "prompt": "<p>You bought <code>shares</code> shares at <code>buy_price</code> and sold them at <code>sell_price</code>.</p>\n<p>Create <code>pnl</code>, the profit (or loss, if negative) on the trade, rounded to 2 decimal places with <code>round()</code>. Then create <code>pnl_size</code>, the size of the profit or loss ignoring its sign, using <code>abs()</code>.</p>",
+       "hints": [
+        "Profit per share is <code>sell_price - buy_price</code>; multiply by <code>shares</code>.",
+        "<code>round(x, 2)</code> rounds to 2 decimal places; <code>abs(pnl)</code> drops the sign."
+       ],
+       "solution": "pnl = round((sell_price - buy_price) * shares, 2)\npnl_size = abs(pnl)\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "buy_price = 80.33\nsell_price = 92.17\nshares = 7",
+       "variants": [
+        "buy_price = 92.37\nsell_price = 88.19\nshares = 125"
+       ],
+       "check": "want = round((given[\"sell_price\"] - given[\"buy_price\"]) * given[\"shares\"], 2)\nexpect_calls(\"round\", \"Round the profit or loss with `round(..., 2)`.\")\nexpect_calls(\"abs\", \"Use `abs()` for the size ignoring the sign.\")\nexpect_var(\"pnl\", want)\nexpect_var(\"pnl_size\", abs(want))\n"
+      },
+      {
+       "id": "types.builtins.range",
+       "title": "High, low and range",
+       "prompt": "<p>A stock traded at three prices during the day: <code>morning_price</code>, <code>midday_price</code> and <code>closing_price</code>.</p>\n<p>Create <code>highest</code> and <code>lowest</code> using <code>max()</code> and <code>min()</code>, and <code>day_range</code>, the difference between them.</p>",
+       "hints": [
+        "<code>max(a, b, c)</code> takes any number of values separated by commas.",
+        "<code>day_range = highest - lowest</code>"
+       ],
+       "solution": "highest = max(morning_price, midday_price, closing_price)\nlowest = min(morning_price, midday_price, closing_price)\nday_range = highest - lowest\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "morning_price = 150.75\nmidday_price = 153.3\nclosing_price = 149.5",
+       "variants": [
+        "morning_price = 10.0\nmidday_price = 9.5\nclosing_price = 12.25"
+       ],
+       "check": "ps = (given[\"morning_price\"], given[\"midday_price\"], given[\"closing_price\"])\nexpect_calls(\"max\", \"Use `max(...)` to find the highest price.\")\nexpect_calls(\"min\", \"Use `min(...)` to find the lowest price.\")\nexpect_var(\"highest\", max(ps))\nexpect_var(\"lowest\", min(ps))\nexpect_var(\"day_range\", max(ps) - min(ps))\n"
+      },
+      {
+       "id": "types.builtins.whole",
+       "title": "Whole dollars",
+       "prompt": "<p>Create <code>dollars</code>, the given <code>amount</code> rounded to the nearest whole dollar with <code>round()</code>, and <code>symbol_length</code>, the number of characters in the given <code>symbol</code>.</p>\n<p>Try it with the different given values: remember that Python rounds a half to the even neighbour.</p>",
+       "hints": [
+        "<code>round(amount)</code> with no second argument rounds to a whole number.",
+        "<code>len(symbol)</code> counts the characters."
+       ],
+       "solution": "dollars = round(amount)\nsymbol_length = len(symbol)\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "amount = 1250.5\nsymbol = \"AAPL\"",
+       "variants": [
+        "amount = 1251.5\nsymbol = \"BHP\"",
+        "amount = 1250.4\nsymbol = \"GOOGL\""
+       ],
+       "check": "expect_var(\"dollars\", round(given[\"amount\"]), int)\nexpect_var(\"symbol_length\", len(given[\"symbol\"]), int)\n"
+      }
+     ]
+    },
+    {
      "id": "challenge",
      "title": "Module challenge: describe a trade",
      "text": "<p>Time to put the data types together. Remember that <code>type(x)</code> tells you the type of anything you are unsure about, and <strong>Run</strong> lets you experiment before you <strong>Check</strong>.</p>",
      "problems": [
       {
        "id": "types.challenge.trade",
-       "title": "One trade, six types",
-       "prompt": "<p>Record a trade using the right type for each piece of information:</p>\n<ul><li><code>symbol</code>: the text <code>CBA</code></li><li><code>quantity</code>: 250, as an integer</li><li><code>price</code>: 110.4, as a float</li><li><code>is_buy</code>: a boolean, <code>True</code></li><li><code>fills</code>: a list of the three fill quantities, 100, 100 and 50 (a large order is often <em>filled</em>, that is executed, in several parcels)</li><li><code>trade</code>: a dictionary with the keys <code>\"symbol\"</code>, <code>\"quantity\"</code> and <code>\"price\"</code>, whose values are the three variables above</li><li><code>value</code>: the quantity multiplied by the price</li></ul>\n<p>Finally, print <code>value</code>.</p>",
+       "title": "One trade, four types",
+       "prompt": "<p>Record a trade using the right type for each piece of information:</p>\n<ul><li><code>symbol</code>: the text <code>CBA</code></li><li><code>quantity</code>: 250, as an integer</li><li><code>price</code>: 110.4, as a float</li><li><code>is_buy</code>: a boolean, <code>True</code></li><li><code>value</code>: the quantity multiplied by the price, rounded to 2 decimal places</li><li><code>is_large</code>: a boolean that is <code>True</code> when <code>value</code> is more than 25000, worked out with a comparison rather than typed in</li><li><code>summary</code>: the text <code>CBA x 250</code>, built from <code>symbol</code> and <code>quantity</code> using <code>str()</code></li></ul>\n<p>Finally, print <code>value</code>.</p>",
        "hints": [
         "Work through the list one line at a time, pressing Check to see which variable to fix next.",
-        "The dictionary can use the variables as its values: <code>{\"symbol\": symbol, ...}</code>."
+        "<code>value = round(quantity * price, 2)</code>",
+        "<code>summary = symbol + \" x \" + str(quantity)</code>"
        ],
-       "solution": "symbol = \"CBA\"\nquantity = 250\nprice = 110.4\nis_buy = True\nfills = [100, 100, 50]\ntrade = {\"symbol\": symbol, \"quantity\": quantity, \"price\": price}\nvalue = quantity * price\nprint(value)\n",
+       "solution": "symbol = \"CBA\"\nquantity = 250\nprice = 110.4\nis_buy = True\nvalue = round(quantity * price, 2)\nis_large = value > 25000\nsummary = symbol + \" x \" + str(quantity)\nprint(value)\n",
        "kind": "code",
        "starter": "",
        "setup": "",
        "variants": [],
-       "check": "expect_var(\"symbol\", \"CBA\")\nexpect_var(\"quantity\", 250, int)\nexpect_var(\"price\", 110.4, float)\nexpect_var(\"is_buy\", True, bool)\nexpect_var(\"fills\", [100, 100, 50])\nexpect_var(\"trade\", {\"symbol\": \"CBA\", \"quantity\": 250, \"price\": 110.4})\nexpect_var(\"value\", 250 * 110.4)\nexpect_printed_number(250 * 110.4)\n"
+       "check": "expect_var(\"symbol\", \"CBA\")\nexpect_var(\"quantity\", 250, int)\nexpect_var(\"price\", 110.4, float)\nexpect_var(\"is_buy\", True, bool)\nexpect_var(\"value\", round(250 * 110.4, 2))\nexpect(uses(\"Compare\"), \"Work out `is_large` with a comparison such as `value > 25000`.\")\nexpect_var(\"is_large\", True, bool)\nexpect_calls(\"str\", \"Build `summary` from the variables, converting `quantity` with `str()`.\")\nexpect_var(\"summary\", \"CBA x 250\", str)\nexpect_printed_number(round(250 * 110.4, 2))\n"
       }
      ]
     }
@@ -1087,13 +1176,28 @@
    "title": "Lists, tuples, dictionaries and sets",
    "source": "5_working_with_lists_tuples_dicts_sets.ipynb",
    "track": "python",
-   "intro": "<p>You met Python's four collection types in the data types module. Here you learn to work with them: reading, changing, adding and removing items, and choosing the right one for the job.</p>",
+   "intro": "<p>So far each variable has held one value. Python's four <strong>collection</strong> types hold many values in one variable:</p>\n<ul><li>a <strong>list</strong> is an ordered series that can change, such as prices over time</li><li>a <strong>tuple</strong> is an ordered record that cannot change, such as a day's open, high, low and close</li><li>a <strong>dictionary</strong> holds key: value pairs looked up by name, such as a price by symbol</li><li>a <strong>set</strong> holds unique items with no order</li></ul>\n<p>Here you learn to create them, to read, change, add and remove items, and to choose the right one for the job. The module ends with list comprehensions, a compact way to build one list from another.</p>",
    "concepts": [
     {
      "id": "list-access",
-     "title": "Reading and changing list items",
-     "text": "<p>Lists are ordered and <strong>mutable</strong>: you can change them after they are created.</p>\n<pre><code>stock_prices = [150.75, 153.30, 149.50, 155.00, 157.25]\n\nprint(stock_prices[0])      # 150.75  first\nprint(stock_prices[-1])     # 157.25  last\n\nstock_prices[1] = 154.00    # replace the second item</code></pre>\n<p>Slicing works on lists just as on strings: <code>stock_prices[:3]</code> is the first three items and <code>stock_prices[-2:]</code> is the last two.</p>",
+     "title": "Lists: creating, reading and changing items",
+     "text": "<p>A <strong>list</strong> is an ordered collection of items, written in square brackets with commas between the items. Use one for a series of values such as historical prices.</p>\n<pre><code>stock_prices = [150.75, 153.30, 149.50, 155.00, 157.25]\nstock_symbols = [\"AAPL\", \"GOOGL\", \"MSFT\"]</code></pre>\n<p>You get at one item by its position, counting <strong>from zero</strong>. Negative positions count from the end, and <code>len()</code> gives the number of items.</p>\n<pre><code>print(stock_prices[0])      # 150.75  first\nprint(stock_prices[1])      # 153.3   second\nprint(stock_prices[-1])     # 157.25  last\nprint(len(stock_prices))    # 5</code></pre>\n<p>Lists are <strong>mutable</strong>: you can change an item after the list is created.</p>\n<pre><code>stock_prices[1] = 154.00    # replace the second item</code></pre>\n<p>Slicing works on lists just as on strings: <code>stock_prices[:3]</code> is the first three items and <code>stock_prices[-2:]</code> is the last two.</p>",
      "problems": [
+      {
+       "id": "collections.list-access.create",
+       "title": "A price history",
+       "prompt": "<p>Create a list called <code>closing_prices</code> containing these four prices in this order: <code>101.5</code>, <code>102.0</code>, <code>99.75</code>, <code>103.25</code>.</p>\n<p>Then create <code>first_price</code> holding the first item of the list, taken from the list by its position.</p>",
+       "hints": [
+        "Lists use square brackets: <code>[101.5, 102.0, ...]</code>.",
+        "The first item is at position 0: <code>closing_prices[0]</code>."
+       ],
+       "solution": "closing_prices = [101.5, 102.0, 99.75, 103.25]\nfirst_price = closing_prices[0]\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"closing_prices\", [101.5, 102.0, 99.75, 103.25])\nexpect(uses(\"Subscript\"), \"Take `first_price` from the list using its position in square brackets.\")\nexpect_var(\"first_price\", 101.5)\n"
+      },
       {
        "id": "collections.list-access.correct",
        "title": "Correct a price",
@@ -1174,9 +1278,24 @@
     },
     {
      "id": "tuples",
-     "title": "Working with tuples",
-     "text": "<p>Tuples are ordered and <strong>immutable</strong>. You read them like lists, but you cannot change them.</p>\n<pre><code>stock_info = (\"AAPL\", \"Apple Inc.\", 150.75)\n\nprint(stock_info[0])        # AAPL\nstock_info[2] = 151.00      # TypeError: tuples cannot be changed</code></pre>\n<p>That is the point of a tuple: a record that should stay as it is. To \"change\" one you build a new tuple.</p>\n<p>A tuple can be <strong>unpacked</strong> into separate variables in one line:</p>\n<pre><code>symbol, name, price = stock_info</code></pre>\n<p>The number of names on the left must match the number of items in the tuple.</p>\n<p>A list of tuples is a common way to hold records, and a <code>for</code> loop can unpack each one as it goes:</p>\n<pre><code>holdings = [(\"AAPL\", 10), (\"MSFT\", 5)]\n\nfor symbol, shares in holdings:\n    print(symbol, shares)</code></pre>",
+     "title": "Tuples",
+     "text": "<p>A <strong>tuple</strong> is like a list but <strong>immutable</strong>: once created it cannot be changed. It is written with round brackets. Use one for a fixed group of related values, such as a day's open, high, low and close.</p>\n<pre><code>ohlc_prices = (120.34, 122.00, 119.50, 121.45)\nprint(ohlc_prices[1])      # 122.0, the high</code></pre>\n<p>You read items by position exactly as with a list, but you cannot change them:</p>\n<pre><code>stock_info = (\"AAPL\", \"Apple Inc.\", 150.75)\nstock_info[2] = 151.00      # TypeError: tuples cannot be changed</code></pre>\n<p>That is the point of a tuple: a record that should stay as it is. To \"change\" one you build a new tuple.</p>\n<p>A tuple can be <strong>unpacked</strong> into separate variables in one line:</p>\n<pre><code>symbol, name, price = stock_info</code></pre>\n<p>The number of names on the left must match the number of items in the tuple.</p>\n<p>A list of tuples is a common way to hold records, and a <code>for</code> loop can unpack each one as it goes:</p>\n<pre><code>holdings = [(\"AAPL\", 10), (\"MSFT\", 5)]\n\nfor symbol, shares in holdings:\n    print(symbol, shares)</code></pre>",
      "problems": [
+      {
+       "id": "collections.tuples.ohlc",
+       "title": "A day's prices",
+       "prompt": "<p>Create a tuple called <code>ohlc</code> holding a day's open, high, low and close in that order: <code>50.0</code>, <code>52.5</code>, <code>49.25</code>, <code>51.0</code>.</p>\n<p>Then create <code>day_range</code>, the high minus the low, reading both values from the tuple.</p>",
+       "hints": [
+        "Tuples use round brackets.",
+        "The high is at position 1 and the low at position 2."
+       ],
+       "solution": "ohlc = (50.0, 52.5, 49.25, 51.0)\nday_range = ohlc[1] - ohlc[2]\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"ohlc\", (50.0, 52.5, 49.25, 51.0))\nexpect(uses(\"Subscript\"), \"Read the high and low from the tuple by position, e.g. `ohlc[1]`.\")\nexpect_var(\"day_range\", 3.25)\n"
+      },
       {
        "id": "collections.tuples.unpack",
        "title": "Unpack a quote",
@@ -1215,9 +1334,24 @@
     },
     {
      "id": "dicts",
-     "title": "Working with dictionaries",
-     "text": "<p>Dictionaries are mutable collections of key: value pairs.</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nstock_prices[\"AAPL\"]              # read:    150.75\nstock_prices[\"GOOGL\"] = 2820.00   # modify an existing key\nstock_prices[\"AMZN\"] = 3400.00    # add a new key (same syntax)\ndel stock_prices[\"MSFT\"]          # remove a key</code></pre>\n<p>Looking up a key that isn't there raises a <code>KeyError</code>. Test first with <code>in</code>:</p>\n<pre><code>if \"TSLA\" in stock_prices:\n    print(stock_prices[\"TSLA\"])</code></pre>\n<p><code>len(stock_prices)</code> gives the number of pairs, and <code>for symbol, price in stock_prices.items():</code> loops over them. <code>stock_prices.keys()</code> and <code>stock_prices.values()</code> give just the keys or just the values, so <code>sum(stock_prices.values())</code> adds up all the prices.</p>",
+     "title": "Dictionaries",
+     "text": "<p>A <strong>dictionary</strong> (<code>dict</code>) stores <strong>key: value</strong> pairs inside curly brackets. Instead of looking an item up by position, you look it up by its key. Dictionaries are ideal for related information such as symbols and their prices.</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nstock_prices[\"AAPL\"]              # read:    150.75\nstock_prices[\"GOOGL\"] = 2820.00   # modify an existing key\nstock_prices[\"AMZN\"] = 3400.00    # add a new key (same syntax)\ndel stock_prices[\"MSFT\"]          # remove a key</code></pre>\n<p>Looking up a key that isn't there raises a <code>KeyError</code>. Test first with <code>in</code>:</p>\n<pre><code>if \"TSLA\" in stock_prices:\n    print(stock_prices[\"TSLA\"])</code></pre>\n<p><code>len(stock_prices)</code> gives the number of pairs, and <code>for symbol, price in stock_prices.items():</code> loops over them. <code>stock_prices.keys()</code> and <code>stock_prices.values()</code> give just the keys or just the values, so <code>sum(stock_prices.values())</code> adds up all the prices.</p>",
      "problems": [
+      {
+       "id": "collections.dicts.create",
+       "title": "Look up a price",
+       "prompt": "<p>Create a dictionary called <code>stock_prices</code> with these symbols and prices:</p>\n<ul><li><code>BHP</code> at 45.5</li><li><code>CBA</code> at 110.25</li><li><code>WES</code> at 62.0</li></ul>\n<p>Then create <code>cba_price</code> by looking up <code>\"CBA\"</code> in the dictionary.</p>",
+       "hints": [
+        "The pattern is <code>{\"KEY\": value, \"KEY2\": value2}</code>.",
+        "Look up with square brackets: <code>stock_prices[\"CBA\"]</code>."
+       ],
+       "solution": "stock_prices = {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0}\ncba_price = stock_prices[\"CBA\"]\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"stock_prices\", {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0})\nexpect(uses(\"Subscript\"), 'Look the price up with `stock_prices[\"CBA\"]`.')\nexpect_var(\"cba_price\", 110.25)\n"
+      },
       {
        "id": "collections.dicts.update",
        "title": "Update the price board",
@@ -1273,9 +1407,26 @@
     },
     {
      "id": "sets",
-     "title": "Working with sets",
-     "text": "<p>Sets hold unique items, with no order.</p>\n<pre><code>stock_symbols = {\"AAPL\", \"GOOGL\", \"MSFT\"}\n\nstock_symbols.add(\"AMZN\")\nstock_symbols.remove(\"MSFT\")</code></pre>\n<p>Sets are the right tool when you care about <em>membership</em>: what is in a group, and how two groups overlap.</p>\n<pre><code>a = {\"AAPL\", \"GOOGL\", \"MSFT\"}\nb = {\"AMZN\", \"GOOGL\", \"MSFT\"}\n\na.union(b)            # in either:        {'AAPL', 'GOOGL', 'MSFT', 'AMZN'}\na.intersection(b)     # in both:          {'GOOGL', 'MSFT'}\na.difference(b)       # in a but not b:   {'AAPL'}</code></pre>\n<p>Use <code>set(some_list)</code> to turn a list into a set first.</p>",
+     "title": "Sets",
+     "text": "<p>A <strong>set</strong> is an unordered collection of <strong>unique</strong> items, written in curly brackets without keys. Adding something that is already there has no effect, and because a set has no order, you cannot ask for item <code>[0]</code>.</p>\n<pre><code>stock_symbols = {\"AAPL\", \"GOOGL\", \"MSFT\"}\n\nstock_symbols.add(\"AMZN\")\nstock_symbols.remove(\"MSFT\")</code></pre>\n<p><code>set()</code> turns a list into a set, which removes any duplicates:</p>\n<pre><code>trades = [\"AAPL\", \"MSFT\", \"AAPL\"]\nprint(set(trades))         # {'AAPL', 'MSFT'} (the order may vary)\nprint(len(set(trades)))    # 2</code></pre>\n<p>Sets are the right tool when you care about <em>membership</em>: what is in a group, and how two groups overlap.</p>\n<pre><code>a = {\"AAPL\", \"GOOGL\", \"MSFT\"}\nb = {\"AMZN\", \"GOOGL\", \"MSFT\"}\n\na.union(b)            # in either:        {'AAPL', 'GOOGL', 'MSFT', 'AMZN'}\na.intersection(b)     # in both:          {'GOOGL', 'MSFT'}\na.difference(b)       # in a but not b:   {'AAPL'}</code></pre>",
      "problems": [
+      {
+       "id": "collections.sets.count",
+       "title": "How many different stocks?",
+       "prompt": "<p><code>trades</code> lists the symbol of every trade made today, with repeats.</p>\n<p>Create <code>symbols_traded</code>, a set of the different symbols traded, and <code>n_symbols</code>, how many different symbols there are.</p>",
+       "hints": [
+        "<code>set(trades)</code> builds a set from the list.",
+        "<code>len(...)</code> counts the items in a set."
+       ],
+       "solution": "symbols_traded = set(trades)\nn_symbols = len(symbols_traded)\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "trades = [\"AAPL\", \"MSFT\", \"AAPL\", \"TSLA\", \"MSFT\", \"AAPL\"]",
+       "variants": [
+        "trades = [\"BHP\", \"BHP\", \"CBA\", \"RIO\", \"WES\", \"CBA\", \"NAB\"]"
+       ],
+       "check": "expect_var(\"symbols_traded\", set(given[\"trades\"]), set)\nexpect_var(\"n_symbols\", len(set(given[\"trades\"])), int)\n"
+      },
       {
        "id": "collections.sets.unique",
        "title": "All the symbols",
@@ -1309,6 +1460,64 @@
         "fund_a = {\"BHP\", \"RIO\"}\nfund_b = {\"CBA\"}"
        ],
        "check": "a, b = given[\"fund_a\"], given[\"fund_b\"]\nexpect_var(\"common\", a & b, set)\nexpect_var(\"only_a\", a - b, set)\nexpect_var(\"n_total\", len(a | b), int)\n"
+      }
+     ]
+    },
+    {
+     "id": "comprehensions",
+     "title": "List comprehensions",
+     "text": "<p>A <strong>list comprehension</strong> builds a new list from an existing collection in a single line. Compare the loop you wrote earlier with the comprehension that does the same job:</p>\n<pre><code>returns_pct = []\nfor r in returns:\n    returns_pct.append(r * 100)\n\nreturns_pct = [r * 100 for r in returns]      # the same, as a comprehension</code></pre>\n<p>Read it as \"r times 100, for each r in returns\". The expression at the front says what goes into the new list; the <code>for</code> part says where the items come from.</p>\n<p>An <code>if</code> at the end keeps only the items that pass a test:</p>\n<pre><code>big_moves = [r for r in returns if abs(r) &gt; 0.02]</code></pre>\n<p>Comprehensions work over any collection, including a dictionary's <code>.items()</code>:</p>\n<pre><code>expensive = [symbol for symbol, price in prices.items() if price &gt; 1000]</code></pre>\n<p>Use a comprehension when the result fits on one readable line. When the logic needs several steps, an ordinary loop is clearer.</p>",
+     "problems": [
+      {
+       "id": "collections.comprehensions.percent",
+       "title": "Returns as percentages",
+       "prompt": "<p><code>returns</code> holds daily returns as fractions (0.0125 means 1.25%). Using a list comprehension, create <code>returns_pct</code>, the same returns multiplied by 100.</p>",
+       "hints": [
+        "The pattern is <code>[expression for item in collection]</code>.",
+        "<code>[r * 100 for r in returns]</code>"
+       ],
+       "solution": "returns_pct = [r * 100 for r in returns]\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "returns = [0.0125, -0.004, 0.021, 0.0]",
+       "variants": [
+        "returns = [0.5, -0.25]"
+       ],
+       "check": "expect_uses(\"ListComp\", \"Build the list with a comprehension: `[... for r in returns]`.\")\nexpect_var(\"returns_pct\", [r * 100 for r in given[\"returns\"]], list)\n"
+      },
+      {
+       "id": "collections.comprehensions.filter",
+       "title": "Prices above a threshold",
+       "prompt": "<p>Using a list comprehension with an <code>if</code>, create <code>above</code>, a list of the given <code>prices</code> that are greater than <code>threshold</code>, in their original order. Then create <code>n_above</code>, how many there are.</p>",
+       "hints": [
+        "Add the test after the <code>for</code> part: <code>[p for p in prices if p &gt; threshold]</code>.",
+        "<code>len(above)</code> counts them."
+       ],
+       "solution": "above = [p for p in prices if p > threshold]\nn_above = len(above)\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "prices = [150.75, 153.3, 149.5, 155.0, 157.25]\nthreshold = 152.0",
+       "variants": [
+        "prices = [10.0, 9.5, 12.25, 8.0]\nthreshold = 9.75"
+       ],
+       "check": "expect_uses(\"ListComp\", \"Build `above` with a comprehension: `[p for p in prices if ...]`.\")\nwant = [p for p in given[\"prices\"] if p > given[\"threshold\"]]\nexpect_var(\"above\", want, list)\nexpect_var(\"n_above\", len(want), int)\n"
+      },
+      {
+       "id": "collections.comprehensions.fromdict",
+       "title": "Pick symbols from a dictionary",
+       "prompt": "<p><code>prices</code> maps symbols to prices. Using a list comprehension over <code>prices.items()</code>, create <code>expensive</code>, a list of the <strong>symbols</strong> whose price is above <code>limit</code>, in the dictionary's order.</p>",
+       "hints": [
+        "<code>for symbol, price in prices.items()</code> unpacks each pair.",
+        "Put <code>symbol</code> at the front, and <code>if price &gt; limit</code> at the end."
+       ],
+       "solution": "expensive = [symbol for symbol, price in prices.items() if price > limit]\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.5, \"MSFT\": 299.0, \"AMZN\": 3400.0}\nlimit = 1000.0",
+       "variants": [
+        "prices = {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0}\nlimit = 50.0"
+       ],
+       "check": "expect_uses(\"ListComp\", \"Build `expensive` with a comprehension over `prices.items()`.\")\nexpect_var(\"expensive\", [s for s, p in given[\"prices\"].items() if p > given[\"limit\"]], list)\n"
       }
      ]
     },

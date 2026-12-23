@@ -12,10 +12,10 @@ students can start either at any time. The suggested order is Python first.
 |---|---|---|---|---|
 | Python basics | 0. Getting started | `0_Prereading_2025` | 4 | 7 |
 | | 1. Running Python | `1_what_is_python` | 3 | 5 |
-| | 2. Data types | `2_data_types` | 9 | 12 |
+| | 2. Data types | `2_data_types` | 8 | 17 |
 | | 3. Control structures | `3_control_structures` | 6 | 11 |
 | | 4. Working with strings | `4_string_operations` | 8 | 15 |
-| | 5. Lists, tuples, dictionaries and sets | `5_working_with_lists_tuples_dicts_sets` | 6 | 12 |
+| | 5. Lists, tuples, dictionaries and sets | `5_working_with_lists_tuples_dicts_sets` | 7 | 19 |
 | | 6. Functions | `6_working_with_functions` | 9 | 13 |
 | Terminal and Git | 7. The terminal | `1_what_is_python` | 9 | 22 |
 | | 8. Git | `git_via_terminal/` | 11 | 20 |

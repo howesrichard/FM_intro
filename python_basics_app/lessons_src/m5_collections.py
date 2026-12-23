@@ -3,25 +3,60 @@ from _dsl import module, concept, problem
 MODULE = module(
     "collections", "Lists, tuples, dictionaries and sets", "5_working_with_lists_tuples_dicts_sets.ipynb",
     """
-You met Python's four collection types in the data types module. Here you learn to work with
-them: reading, changing, adding and removing items, and choosing the right one for the job.
+So far each variable has held one value. Python's four **collection** types hold many values in
+one variable:
+
+- a **list** is an ordered series that can change, such as prices over time
+- a **tuple** is an ordered record that cannot change, such as a day's open, high, low and close
+- a **dictionary** holds key: value pairs looked up by name, such as a price by symbol
+- a **set** holds unique items with no order
+
+Here you learn to create them, to read, change, add and remove items, and to choose the right
+one for the job. The module ends with list comprehensions, a compact way to build one list
+from another.
 """,
     [
-        concept("list-access", "Reading and changing list items", """
-Lists are ordered and **mutable**: you can change them after they are created.
+        concept("list-access", "Lists: creating, reading and changing items", """
+A **list** is an ordered collection of items, written in square brackets with commas between
+the items. Use one for a series of values such as historical prices.
 
 ```
 stock_prices = [150.75, 153.30, 149.50, 155.00, 157.25]
+stock_symbols = ["AAPL", "GOOGL", "MSFT"]
+```
 
+You get at one item by its position, counting **from zero**. Negative positions count from the
+end, and `len()` gives the number of items.
+
+```
 print(stock_prices[0])      # 150.75  first
+print(stock_prices[1])      # 153.3   second
 print(stock_prices[-1])     # 157.25  last
+print(len(stock_prices))    # 5
+```
 
+Lists are **mutable**: you can change an item after the list is created.
+
+```
 stock_prices[1] = 154.00    # replace the second item
 ```
 
 Slicing works on lists just as on strings: `stock_prices[:3]` is the first three items and
 `stock_prices[-2:]` is the last two.
 """, [
+            problem("create", "A price history", """
+Create a list called `closing_prices` containing these four prices in this order:
+`101.5`, `102.0`, `99.75`, `103.25`.
+
+Then create `first_price` holding the first item of the list, taken from the list by its position.
+""",
+                    solution="closing_prices = [101.5, 102.0, 99.75, 103.25]\nfirst_price = closing_prices[0]",
+                    check="""
+expect_var("closing_prices", [101.5, 102.0, 99.75, 103.25])
+expect(uses("Subscript"), "Take `first_price` from the list using its position in square brackets.")
+expect_var("first_price", 101.5)
+""",
+                    hints=["Lists use square brackets: `[101.5, 102.0, ...]`.", "The first item is at position 0: `closing_prices[0]`."]),
             problem("correct", "Correct a price", """
 The given list of `prices` contains an error: the third price should be `149.5`.
 
@@ -106,13 +141,20 @@ expect_var("average_return", sum(want) / len(want))
                     hints=["Start with `returns = []`.", "Loop `for i in range(1, len(prices)):` and append each return.",
                            "The mean is `sum(returns) / len(returns)`."]),
         ]),
-        concept("tuples", "Working with tuples", """
-Tuples are ordered and **immutable**. You read them like lists, but you cannot change them.
+        concept("tuples", "Tuples", """
+A **tuple** is like a list but **immutable**: once created it cannot be changed. It is written
+with round brackets. Use one for a fixed group of related values, such as a day's open, high,
+low and close.
+
+```
+ohlc_prices = (120.34, 122.00, 119.50, 121.45)
+print(ohlc_prices[1])      # 122.0, the high
+```
+
+You read items by position exactly as with a list, but you cannot change them:
 
 ```
 stock_info = ("AAPL", "Apple Inc.", 150.75)
-
-print(stock_info[0])        # AAPL
 stock_info[2] = 151.00      # TypeError: tuples cannot be changed
 ```
 
@@ -137,6 +179,20 @@ for symbol, shares in holdings:
     print(symbol, shares)
 ```
 """, [
+            problem("ohlc", "A day's prices", """
+Create a tuple called `ohlc` holding a day's open, high, low and close in that order:
+`50.0`, `52.5`, `49.25`, `51.0`.
+
+Then create `day_range`, the high minus the low, reading both values from the tuple.
+""",
+                    solution="ohlc = (50.0, 52.5, 49.25, 51.0)\nday_range = ohlc[1] - ohlc[2]",
+                    check="""
+expect_var("ohlc", (50.0, 52.5, 49.25, 51.0))
+expect(uses("Subscript"), "Read the high and low from the tuple by position, e.g. `ohlc[1]`.")
+expect_var("day_range", 3.25)
+""",
+                    hints=["Tuples use round brackets.", "The high is at position 1 and the low at position 2."],
+                    wrong=["ohlc = [50.0, 52.5, 49.25, 51.0]\nday_range = ohlc[1] - ohlc[2]"]),
             problem("unpack", "Unpack a quote", """
 `quote` holds a symbol, a bid price (what buyers are offering) and an ask price (what sellers
 are asking). Unpack it into `symbol`, `bid` and
@@ -171,8 +227,10 @@ expect_var("updated_info", (g[0], g[1], 151.0), tuple)
 """,
                     hints=["Delete the line that causes the error.", "Build a new tuple in round brackets: `(stock_info[0], stock_info[1], 151.0)`."]),
         ]),
-        concept("dicts", "Working with dictionaries", """
-Dictionaries are mutable collections of key: value pairs.
+        concept("dicts", "Dictionaries", """
+A **dictionary** (`dict`) stores **key: value** pairs inside curly brackets. Instead of looking
+an item up by position, you look it up by its key. Dictionaries are ideal for related
+information such as symbols and their prices.
 
 ```
 stock_prices = {"AAPL": 150.75, "GOOGL": 2800.50, "MSFT": 299.00}
@@ -194,6 +252,22 @@ if "TSLA" in stock_prices:
 loops over them. `stock_prices.keys()` and `stock_prices.values()` give just the keys or just
 the values, so `sum(stock_prices.values())` adds up all the prices.
 """, [
+            problem("create", "Look up a price", """
+Create a dictionary called `stock_prices` with these symbols and prices:
+
+- `BHP` at 45.5
+- `CBA` at 110.25
+- `WES` at 62.0
+
+Then create `cba_price` by looking up `"CBA"` in the dictionary.
+""",
+                    solution='stock_prices = {"BHP": 45.5, "CBA": 110.25, "WES": 62.0}\ncba_price = stock_prices["CBA"]',
+                    check="""
+expect_var("stock_prices", {"BHP": 45.5, "CBA": 110.25, "WES": 62.0})
+expect(uses("Subscript"), 'Look the price up with `stock_prices["CBA"]`.')
+expect_var("cba_price", 110.25)
+""",
+                    hints=['The pattern is `{"KEY": value, "KEY2": value2}`.', 'Look up with square brackets: `stock_prices["CBA"]`.']),
             problem("update", "Update the price board", """
 Make three changes to the given `stock_prices` dictionary:
 
@@ -245,14 +319,24 @@ expect_var("top_price", d[best])
                     hints=["Keep track of the best seen so far: start with `top_price = 0`.",
                            "Inside the loop, if this price beats `top_price`, update both `top_symbol` and `top_price`."]),
         ]),
-        concept("sets", "Working with sets", """
-Sets hold unique items, with no order.
+        concept("sets", "Sets", """
+A **set** is an unordered collection of **unique** items, written in curly brackets without
+keys. Adding something that is already there has no effect, and because a set has no order,
+you cannot ask for item `[0]`.
 
 ```
 stock_symbols = {"AAPL", "GOOGL", "MSFT"}
 
 stock_symbols.add("AMZN")
 stock_symbols.remove("MSFT")
+```
+
+`set()` turns a list into a set, which removes any duplicates:
+
+```
+trades = ["AAPL", "MSFT", "AAPL"]
+print(set(trades))         # {'AAPL', 'MSFT'} (the order may vary)
+print(len(set(trades)))    # 2
 ```
 
 Sets are the right tool when you care about *membership*: what is in a group, and how two
@@ -266,9 +350,21 @@ a.union(b)            # in either:        {'AAPL', 'GOOGL', 'MSFT', 'AMZN'}
 a.intersection(b)     # in both:          {'GOOGL', 'MSFT'}
 a.difference(b)       # in a but not b:   {'AAPL'}
 ```
-
-Use `set(some_list)` to turn a list into a set first.
 """, [
+            problem("count", "How many different stocks?", """
+`trades` lists the symbol of every trade made today, with repeats.
+
+Create `symbols_traded`, a set of the different symbols traded, and `n_symbols`, how many
+different symbols there are.
+""",
+                    setup='trades = ["AAPL", "MSFT", "AAPL", "TSLA", "MSFT", "AAPL"]',
+                    variants=['trades = ["BHP", "BHP", "CBA", "RIO", "WES", "CBA", "NAB"]'],
+                    solution="symbols_traded = set(trades)\nn_symbols = len(symbols_traded)",
+                    check="""
+expect_var("symbols_traded", set(given["trades"]), set)
+expect_var("n_symbols", len(set(given["trades"])), int)
+""",
+                    hints=["`set(trades)` builds a set from the list.", "`len(...)` counts the items in a set."]),
             problem("unique", "All the symbols", """
 Two trading desks (teams of traders) each give you a list of the symbols they hold, with
 repeats. Create `all_symbols`,
@@ -298,6 +394,78 @@ expect_var("only_a", a - b, set)
 expect_var("n_total", len(a | b), int)
 """,
                     hints=["Both: `intersection`. A but not B: `difference`. Either: `union`.", "`len(...)` counts the items in a set."]),
+        ]),
+        concept("comprehensions", "List comprehensions", """
+A **list comprehension** builds a new list from an existing collection in a single line.
+Compare the loop you wrote earlier with the comprehension that does the same job:
+
+```
+returns_pct = []
+for r in returns:
+    returns_pct.append(r * 100)
+
+returns_pct = [r * 100 for r in returns]      # the same, as a comprehension
+```
+
+Read it as "r times 100, for each r in returns". The expression at the front says what goes
+into the new list; the `for` part says where the items come from.
+
+An `if` at the end keeps only the items that pass a test:
+
+```
+big_moves = [r for r in returns if abs(r) > 0.02]
+```
+
+Comprehensions work over any collection, including a dictionary's `.items()`:
+
+```
+expensive = [symbol for symbol, price in prices.items() if price > 1000]
+```
+
+Use a comprehension when the result fits on one readable line. When the logic needs several
+steps, an ordinary loop is clearer.
+""", [
+            problem("percent", "Returns as percentages", """
+`returns` holds daily returns as fractions (0.0125 means 1.25%). Using a list comprehension,
+create `returns_pct`, the same returns multiplied by 100.
+""",
+                    setup="returns = [0.0125, -0.004, 0.021, 0.0]",
+                    variants=["returns = [0.5, -0.25]"],
+                    solution="returns_pct = [r * 100 for r in returns]",
+                    check="""
+expect_uses("ListComp", "Build the list with a comprehension: `[... for r in returns]`.")
+expect_var("returns_pct", [r * 100 for r in given["returns"]], list)
+""",
+                    hints=["The pattern is `[expression for item in collection]`.", "`[r * 100 for r in returns]`"],
+                    wrong=["returns_pct = []\nfor r in returns:\n    returns_pct.append(r * 100)"]),
+            problem("filter", "Prices above a threshold", """
+Using a list comprehension with an `if`, create `above`, a list of the given `prices` that are
+greater than `threshold`, in their original order. Then create `n_above`, how many there are.
+""",
+                    setup="prices = [150.75, 153.3, 149.5, 155.0, 157.25]\nthreshold = 152.0",
+                    variants=["prices = [10.0, 9.5, 12.25, 8.0]\nthreshold = 9.75"],
+                    solution="above = [p for p in prices if p > threshold]\nn_above = len(above)",
+                    check="""
+expect_uses("ListComp", "Build `above` with a comprehension: `[p for p in prices if ...]`.")
+want = [p for p in given["prices"] if p > given["threshold"]]
+expect_var("above", want, list)
+expect_var("n_above", len(want), int)
+""",
+                    hints=["Add the test after the `for` part: `[p for p in prices if p > threshold]`.", "`len(above)` counts them."],
+                    wrong=["above = []\nfor p in prices:\n    if p > threshold:\n        above.append(p)\nn_above = len(above)"]),
+            problem("fromdict", "Pick symbols from a dictionary", """
+`prices` maps symbols to prices. Using a list comprehension over `prices.items()`, create
+`expensive`, a list of the **symbols** whose price is above `limit`, in the dictionary's order.
+""",
+                    setup='prices = {"AAPL": 150.75, "GOOGL": 2800.5, "MSFT": 299.0, "AMZN": 3400.0}\nlimit = 1000.0',
+                    variants=['prices = {"BHP": 45.5, "CBA": 110.25, "WES": 62.0}\nlimit = 50.0'],
+                    solution="expensive = [symbol for symbol, price in prices.items() if price > limit]",
+                    check="""
+expect_uses("ListComp", "Build `expensive` with a comprehension over `prices.items()`.")
+expect_var("expensive", [s for s, p in given["prices"].items() if p > given["limit"]], list)
+""",
+                    hints=["`for symbol, price in prices.items()` unpacks each pair.", "Put `symbol` at the front, and `if price > limit` at the end."],
+                    wrong=["expensive = []\nfor symbol, price in prices.items():\n    if price > limit:\n        expensive.append(symbol)"]),
         ]),
         concept("challenge", "Module challenge: value a portfolio", """
 Choosing the right collection is half the work:
