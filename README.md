@@ -69,9 +69,10 @@ generation. Its README gives the reading order.
 | `git_via_terminal/` | Git guides, exercises and the equity research team exercise |
 | `requirements.txt` | The Python libraries the course uses |
 | `output/` | Created by the notebooks for files they write; it is not committed |
+| `python_basics_app/` | Browser-based practice app that follows notebooks 0 to 6 and the git material |
 
-A browser-based practice app that follows these notebooks is developed on the
-`Claude-python-basics-app` branch of this repository.
+A browser-based practice app that follows these notebooks lives in `python_basics_app/`.
+Its own README explains how to open it.
 
 ## Using AI assistants in this part of the course
 
