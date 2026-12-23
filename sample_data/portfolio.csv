@@ -1,0 +1,11 @@
+ticker,company,sector,price,shares,value
+BHP,BHP Group,Materials,45.20,500,22600.00
+CBA,Commonwealth Bank,Financials,115.40,150,17310.00
+CSL,CSL Limited,Health Care,280.50,60,16830.00
+WBC,Westpac Banking Corp,Financials,27.15,600,16290.00
+NAB,National Australia Bank,Financials,34.80,400,13920.00
+WES,Wesfarmers,Consumer Discretionary,68.90,200,13780.00
+WOW,Woolworths Group,Consumer Staples,31.25,300,9375.00
+TLS,Telstra Group,Communication Services,3.95,2000,7900.00
+RIO,Rio Tinto,Materials,122.60,80,9808.00
+MQG,Macquarie Group,Financials,198.75,50,9937.50

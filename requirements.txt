@@ -1,1 +1,14 @@
+# Install everything the FM_intro notebooks need with:
+#     pip install -r requirements.txt
+ipykernel
 pandas
+numpy
+scipy
+matplotlib
+seaborn
+requests
+scikit-learn
+yfinance
+fpdf2
+lxml
+ipywidgets
