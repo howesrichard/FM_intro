@@ -21,6 +21,12 @@ recommendation was adopted because no instruction was given; the owner can overt
 | C10 | Branches and history | No branch is deleted and no history is rewritten by this review. | Default (owner action if wanted) |
 | C11 | Committed NewsAPI keys (FM_equity_research, FM_momentum) | Keys removed from working trees. Revocation is for the key owners. | Open (owner action) |
 | C12 | Environment | Each repo gets a complete `requirements.txt` and a `devcontainer.json` that installs it. | Default |
+| C13 | Equity research week | Re-centred as "data and valuation": pandas on real price and financial-statement data (adjusted prices, currency), ratios, a small DCF built in Python with a sensitivity table, Excel interchange; the PDF report is the output, not the subject. | Owner |
+| C14 | Momentum week | Reframed as "backtesting done properly" with momentum as the case study: a time-series pandas bridging notebook, signals, look-ahead bias, survivorship, costs, performance measures, and a regression of strategy returns on the market. | Owner |
+| C15 | Three threads through every week | (1) Numerical solving with `scipy.optimize`: yield from price (week 3), maximum-Sharpe portfolio (week 5), implied volatility (week 6). (2) Checking a model: sanity checks with `assert` in every week, `pytest` from week 3. (3) Using AI well: a short recurring section on specifying a task, checking output against a known value, and writing the test first. | Owner |
+| C16 | Reuse across weeks | The week 3 curve discounts option payoffs in week 6; week 6 backs out implied volatility from the S&P 500 option chain (moved from FM_equity_research) and plots the smile. | Owner |
+| C17 | Risk module | Adopted as a seventh module (value at risk, drawdown, stress testing), built after the other five. Where it lives is open. | Owner; location Open |
+| C18 | Finance episodes | Silicon Valley Bank for duration (week 3), the 2009 momentum crash (week 4), 2022 bond and equity falls for the limits of diversification (week 5). Facts and figures only from confirmed sources. | Owner |
 
 ## FM_yield_curve (decision numbers as in its CONTENT_REVIEW.md)
 
@@ -70,7 +76,7 @@ recommendation was adopted because no instruction was given; the owner can overt
 | D7 | C5. | Owner |
 | D8 | Replace `DCF_test.xlsx` with a small real-structure DCF on a fictional company with illustrative numbers. | Default |
 | D9 | Narrow scraping to a table obtained programmatically from a permitted source. | Default |
-| D10 | Delete `API_examples.ipynb`; delete the SPX options CSV; drop ipywidgets. | Default |
+| D10 | Delete `API_examples.ipynb`; move the SPX options CSV to FM_options (C16); drop ipywidgets. | Owner via C16 |
 | D11 | Lecture becomes a self-study notebook to the FM_intro standard. | Default |
 | D12 | Replace commentary with original, dated, illustrative text; note the image source as unknown pending the owner. | Default / Open |
 | D13 | Reword "accurate DCF" to "internally consistent valuation with clearly stated assumptions". Ticker allocation rule unchanged. | Default / Open |
