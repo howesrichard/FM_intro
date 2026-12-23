@@ -115,7 +115,9 @@ print(symbol_list)        # ['AAPL', 'GOOGL', 'MSFT', 'AMZN']
 The separator you give must match exactly: here it is a comma *and* a space.
 
 Splitting is how you take apart a line of a data file. The pieces are always strings, so
-convert any numbers with `float()` or `int()`.
+convert any numbers with `float()` or `int()`. You pick out one piece by its position,
+counting from zero: after `parts = line.split(",")`, `parts[0]` is the first piece and
+`parts[1]` the second.
 """, [
             problem("list", "Split a watchlist", """
 Split the given `watchlist` string into a list of symbols called `symbol_list`, and store the

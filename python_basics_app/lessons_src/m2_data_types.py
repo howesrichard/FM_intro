@@ -111,14 +111,15 @@ Create `max_shares`, an **integer** holding the largest number of whole shares y
 `leftover`, the cash remaining after buying them.
 """,
                     setup="budget = 10000\nprice = 123.45",
-                    variants=["budget = 500\nprice = 60.0", "budget = 1000\nprice = 250.0"],
+                    variants=["budget = 500\nprice = 60.0", "budget = 1000\nprice = 250.0", "budget = 1000\nprice = 150.0"],
                     solution="max_shares = int(budget / price)\nleftover = budget - max_shares * price",
                     check="""
 n = int(given["budget"] / given["price"])
 expect_var("max_shares", n, int)
 expect_var("leftover", given["budget"] - n * given["price"])
 """,
-                    hints=["`budget / price` gives a float such as 81.004...", "`int(...)` chops a float down to a whole number."]),
+                    hints=["`budget / price` gives a float such as 81.004...", "`int(...)` chops a float down to a whole number."],
+                    wrong=["max_shares = round(budget / price)\nleftover = budget - max_shares * price"]),
         ]),
         concept("strings", "Strings", """
 A **string** (`str`) is a sequence of characters: text. Strings go inside quotes, either
@@ -286,6 +287,9 @@ print(type("AAPL"))      # <class 'str'>
 print(type(True))        # <class 'bool'>
 ```
 
+A type can be compared like any other value: `type(value) == str` is `True` when `value` is a
+string. Note that `str` has no quotes here: `"str"` would be a three-letter word, not the type.
+
 Python will not silently mix text and numbers. `"Shares: " + 1500` is a `TypeError`, and so
 is `"150" + 5`. You convert explicitly, with a function named after the type you want:
 
@@ -412,7 +416,9 @@ expect_var("day_range", max(ps) - min(ps))
 Create `dollars`, the given `amount` rounded to the nearest whole dollar with `round()`, and
 `symbol_length`, the number of characters in the given `symbol`.
 
-Try it with the different given values: remember that Python rounds a half to the even neighbour.
+Check answer also tests your code with `amount = 1251.5` and `amount = 1250.4`. Remember that
+Python rounds a half to the even neighbour, so `round(1250.5)` is 1250 but `round(1251.5)` is
+1252. To see it yourself, press Run with a line such as `print(round(1251.5))`.
 """,
                     setup='amount = 1250.5\nsymbol = "AAPL"',
                     variants=['amount = 1251.5\nsymbol = "BHP"', 'amount = 1250.4\nsymbol = "GOOGL"'],
@@ -426,7 +432,7 @@ expect_var("symbol_length", len(given["symbol"]), int)
         ]),
         concept("challenge", "Module challenge: describe a trade", """
 Time to put the data types together. Remember that `type(x)` tells you the type of anything
-you are unsure about, and **Run** lets you experiment before you **Check**.
+you are unsure about, and **Run** lets you experiment before you **Check answer**.
 """, [
             problem("trade", "One trade, four types", """
 Record a trade using the right type for each piece of information:
