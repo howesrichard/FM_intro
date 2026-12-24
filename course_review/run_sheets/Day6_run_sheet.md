@@ -596,3 +596,46 @@ with tolerances; "week" wording in module docstrings, printed messages (`discoun
 recoverable solution files applies there); `.devcontainer`; the private
 `/home/user/fm_labs/instructor/Day6_INSTRUCTOR_NOTES.md` (sections 3, 4 and 5 of this file, what to
 lecture, common errors, items to confirm) and `Day6_private_notes.md`; the lab of section 7.
+
+## 10. Addendum, 24 December 2026: after the first independent verification
+
+The verifier timed every slot of the built day on its own cells and found that the day fits: about 25
+minutes of real slack (5.4, 1.6, 8.6 and 10.0 by block; range 16 to 35). That is above 20, so **no content
+moves to Part B**. Three things change. Where this section differs from sections 3 and 5, this section
+wins.
+
+**1. Notebook 9 has 61 minutes, not 71.** It was built inside its budget: about 51 minutes by the pace
+formula, about 61 taught properly to a room that has never seen a neural network. The other 10 minutes
+were slack that the run sheet did not show. They are now shown as time in hand. No cell changes.
+
+| Time | Min | Type | Content |
+|---|---|---|---|
+| 14:21 | 30 | ML | NB9 s1 (lecture, 6 with opening the notebook), s2 (5, of which 2 hands-on), s3 (5), s4 (9), s5 (5, of which 3 hands-on) |
+| 14:51 | 9 | B | NB9 s5 if it has not been reached; otherwise nothing |
+| 15:15 | 31 | ML | NB9 s6 (7), s7 (hands-on, 8), s8 (5), s9 (lecture, 3), s10 (lecture, 8) |
+| 15:46 | 44 | AI | AI session 5: section 1 at 15:46, 2 at 15:48, 3 at 16:13, 4 at 16:15, 5 at 16:25 |
+| 16:30 | 15 | B | An overrun of the capstone comes out of this |
+
+Rows not listed are unchanged. **Totals (minutes):** O 30; L 45; W 107; H 37; LAB 30; ML 61 (L 17, W 31,
+H 13); AI 44; B 36 (7, 5, 9 and 15 by block). Total 390. Block 3: 9 + 33 + 9 + 30 + 9 = 90. Block 4:
+31 + 44 + 15 = 90. In class by file: notebook 9, 61; the others as in section 3; the ten files 292.
+
+**2. The 7 minutes at 10:23 belong to block 2.** If block 1 is on time, notebook 3, sections 1 and 2,
+start then. Block 2 has the least real slack of the day (1.6 minutes) and ends with the lab.
+
+**3. The cut order is by half-day, replacing the table of section 5.** A cut after lunch cannot help the
+lab. Morning: (1) NB3 s9, the vega number (2 minutes); (2) NB3 s8, the hands-on delta (3); (3) the lab's
+exercise 4 (7). Afternoon: (1) NB6 s5, the trap (2); (2) NB6 s6, the vendor comparison and the hands-on
+reading of the smile (4); (3) the pointers at 14:19 (2). "Never cut" is unchanged.
+
+**Headings.** After-class exercises are marked "(harder)" and no longer "(optional, harder)", as on Day 3.
+Notebook 3, section 3 is now "The normal distribution, briefly". Notebook 2's short "Using AI on this" is
+now the last sentence of G7.
+
+## 11. Addendum, 24 December 2026: after the second independent verification
+
+The verifier timed the day again and found about 25 minutes of real slack (5.4, 1.6, 8.6 and 10.0 by
+block). That is above 20, so **no content moves to Part B, and no time, budget or cut order changes**: section
+10 stands as written. The fixes of this round do not touch the timetable. They are the path shown in one stored error
+message (notebook 6, section 2), the stored form of some printed output, and the wording of the status table in
+`CONTENT_REVIEW.md`. The totals table in the delivery plan (B.6) now points to section 10.

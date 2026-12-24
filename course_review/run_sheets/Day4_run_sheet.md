@@ -42,6 +42,8 @@ session 3.
 
 ## 2. Run sheet
 
+*Superseded in part by sections 8 and 9, which win where they differ.*
+
 Types: O opening, briefing and wrap-up; L lecture; W walk-through; H hands-on; LAB; AI; B buffer.
 "Pace" is the realistic estimate of section 3.
 
@@ -133,6 +135,8 @@ predictions at about 15:16 and 15:26, and the AI warm-up at 15:43.
 
 ## 4. If the day runs late, cut in this order
 
+*Superseded in part by sections 8 and 9, which win where they differ.*
+
 Nothing on this list is needed by the lab or by AI session 3.
 
 1. Notebook 7, section 2, the "by hand" part (covariance over variance and the scatter chart): go
@@ -179,6 +183,8 @@ section 4; notebook 2 sections 2 and 6; notebook 3 section 2 (two); notebook 4 s
 notebook 6 sections 5 and 6; notebook 7 sections 4 and 5.
 
 ## 6. Final outline of every notebook
+
+*Superseded in part by sections 8 and 9, which win where they differ.*
 
 Structure of each notebook (refit brief, ruling 1; headings exactly as in ruling a): title cell
 with the "In class today" box (clock times and minutes from section 2, and which parts are
@@ -606,8 +612,9 @@ sample file of the AI session answered step 3b of the lab.
 **In class by notebook:** 45, 49, 20, 30, 6, 35, 38, and 55 for the AI session (278); with the lab (40),
 O (37) and B (35), 390.
 
-**Real slack** at the verifier's pace: about 26 minutes (5.2, 8.1, 7.0 and 5.9 by block). The tightest
-block is now the first.
+**Real slack** at the verifier's pace: about 25 minutes (5.2, 7.5, 6.5 and 5.9 by block), counted again
+on the edited notebooks. The verifier's estimate was 26: changes b and e save 1.8 and 1.1 minutes, not
+2.4 and 1.6. The tightest block is now the first.
 
 **Cut order, replacing section 4.** (1) Notebook 7, section 2: run the covariance cell without comment
 and say that beta is the slope of the cloud (2 minutes). The cell itself is never skipped: later cells
@@ -618,3 +625,32 @@ sentences (4). (3) Notebook 6, section 7 (3). (4) Notebook 7, section 4 (5). (5)
 **The lab keeps steps 6 and 7** in the participant version, which differs from section 6: step 6 states
 the rules that AI session 3 delegates and step 7 is for after class. The stop-loss function is
 `stop_loss_strategy` in both the lab and the AI session.
+
+## 9. Second addendum, 24 December 2026: after the second independent verification
+
+Section 8 is kept as written. Where this addendum differs, it wins.
+
+**Why.** The second verifier (`DAY4_refit_verify2.md`) confirmed the fixes of section 8, and counted the
+time a room needs to save and open a file, which section 8 left out. With that counted, real slack was
+19.7 minutes (5.0, 3.0, 6.8 and 4.9 by block), against the 20 required.
+
+| Change | From | To |
+|---|---|---|
+| g | The lab file handed out at 12:19 (change c) | Posted at the 10:30 break, to be saved and opened before 13:30. 12:19 is time in hand |
+| h | The two sample files handed out to everyone at 15:35 (change f) | Made available at 15:35. In class, only pairs who reach section 6 (no agent) save one. Everyone else saves `profit_taking_good.py` after class, for G2 |
+| i | Notebook 2, section 8, "The chart, from the function" | The start of G1, where the same chart is then built by hand. The minute goes to exercise 1 |
+
+**Amended clock.** Rows not listed are as in section 8.
+
+| Time | Min | Type | Content |
+|---|---|---|---|
+| 10:45 | 16 | W | Notebook 2, sections 5 to 8 |
+| 11:01 | 9 | H | Notebook 2, exercise 1 |
+| 12:19 | 11 | B | |
+
+**Totals (minutes).** O 37; L 30; W 154; H 39; LAB 40; AI 55; B 35 (6, 11, 10 and 8 by block). Total
+390. Block sums are unchanged (75, 105, 90, 90), and so are the minutes by notebook (278).
+
+**Real slack** at the verifier's pace, files included: about 25 minutes (5.0, 7.2, 6.8 and 5.9 by
+block). This replaces the figure in section 8. The tightest block is the first. Without change g it
+would be the second.

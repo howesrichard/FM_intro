@@ -734,6 +734,8 @@ smallest of the five (6.75 hours).
 
 ### B.5 Day 6: FM_options, machine learning, and the AI capstone
 
+*Amended by `course_review/run_sheets/Day6_run_sheet.md` and its addendum, which win where they differ.*
+
 **Outcomes.** By 17:00 a participant can:
 
 1. draw payoff and profit diagrams in code and use put-call parity to check a set of quotes;
@@ -856,6 +858,8 @@ single "Using AI well" section had.
 | 5 Portfolio optimisation | 30 | 41 | 167 | 23 | 40 | 55 | | 34 | 356 |
 | 6 Options, ML, AI | 30 | 56 | 119 | 26 | 25 | 40 | 65 | 29 | 361 |
 | Total | 174 | 213 | 803 | 133 | 170 | 255 | 65 | 137 | 1,813 |
+
+*Day 6 was amended by `course_review/run_sheets/Day6_run_sheet.md`, section 10, which wins where it differs from the row above.*
 
 The AI strand is 255 minutes (4 hours 15 minutes) and the machine learning session 65 minutes:
 together 16% of the 1,950 contact minutes of Days 2 to 6. In each AI session about two thirds of
@@ -1068,7 +1072,7 @@ answer. The old lab's one distinctive skill, extending a correlation matrix with
 method.
 
 **Day 6 Lab 1, `FM_options_lab01.ipynb`: "Monte Carlo reproduces Black-Scholes" (25 minutes in
-class; exercises 5 to 7 after class).** Changes: import `black_scholes_call` and
+class, amended to 30 at 11:55; exercises 5 to 7 after class).** Changes: import `black_scholes_call` and
 `black_scholes_put` from `black_scholes.py` and delete the lab's own copy; replace every
 `np.random.randn` with a generator made by `np.random.default_rng(seed)` and passed to the
 function; correct 6.04 to 5.99; fold exercise 1's steps 2 to 5 into a single task ("write
@@ -1308,6 +1312,8 @@ Exercise B needs only Ask; with no Copilot it is done as a discussion of the not
 
 ### E.8 Session 5 (Day 6, 15:50, 40 minutes): capstone, and responsible use
 
+*Amended by `course_review/run_sheets/Day6_run_sheet.md` and its addendum, which win where they differ: the session starts at 15:46 and has 44 minutes.*
+
 It follows the machine learning session, whose last section explains why a language model can be
 fluent and wrong.
 
@@ -1348,6 +1354,8 @@ the present "Using AI well" section in notebook 2 already does.
 ---
 
 ## F. The machine learning session (Day 6, 14:22 and 15:15, 65 minutes)
+
+*Amended by `course_review/run_sheets/Day6_run_sheet.md` and its addendum, which win where they differ: 61 minutes, from 14:21 and 15:15.*
 
 ### F.1 Placement, dependencies and the choice of tool
 
