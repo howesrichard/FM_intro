@@ -497,6 +497,8 @@ minutes). Those sections were left as written.
 
 ### B.3 Day 4: FM_momentum (backtesting done properly)
 
+*Amended by `course_review/run_sheets/Day4_run_sheet.md` and its addendum, which win where they differ.*
+
 **Outcomes.** By 17:00 a participant can:
 
 1. turn a rule in words into a signal with `shift` and `rolling`, and a signal into a position with
@@ -1227,6 +1229,8 @@ instructor acting the loop by hand in Ask (paste the failure, copy the fix, reru
 same three parts.
 
 ### E.6 Session 3 (Day 4, 15:43, 55 minutes): delegating to an agent
+
+*Amended by `course_review/run_sheets/Day4_run_sheet.md` and its addendum: the session starts at 15:35, and the lab and two of its sample files are in the private labs repository.*
 
 **Outcome.** A participant can say what an agent is and what it can do in a Codespace; can
 delegate a task with a written specification, acceptance tests and stated limits; and can review
