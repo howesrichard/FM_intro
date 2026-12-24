@@ -36,7 +36,7 @@ MODULE = module(
 go back to an earlier version, and work alongside other people without overwriting each
 other. **GitHub** is a website that stores git repositories so they can be shared.
 
-Each problem here has a practice repository with real git inside it. Beside the terminal is a
+Each problem here has a practice repository with real git inside it. Below the terminal is a
 picture of the repository: its commits and branches, and which files are changed or staged.
 Each of those words is explained over the next few lessons; for now, just watch the picture
 change as you type.
@@ -201,7 +201,7 @@ Read the full history, do what the message asks, and commit the result.
                  setup=repo(*FIRST, *SECOND, *commit("Add risk tools\n\nTODO next: add an empty file called CHANGELOG.md", risk__py=RISK),
                             *commit("Add fee calculation", fees__py=FEES)),
                  cwd=f"~/{P}", repo=f"~/{P}",
-                 checks=[["committed", "CHANGELOG.md", {"msg": "Not yet. Read the full commit messages with `git log`, do what one of them asks, and commit it."}],
+                 checks=[["committed", "CHANGELOG.md", {"msg": "Read the full commit messages with `git log`, do what one of them asks, and commit it."}],
                          ["clean"]],
                  solution=["git log", "touch CHANGELOG.md", "git add CHANGELOG.md", 'git commit -m "Add CHANGELOG"'],
                  hints=["Plain `git log` shows each commit's whole message; `--oneline` shows only the first line.",
@@ -272,9 +272,9 @@ Create a `.gitignore` that makes git ignore both, then commit the `.gitignore`.
 """,
                  setup=repo(*FIRST, *SECOND, W(".env", "API_KEY=sk-not-a-real-key\n"), W("output/report.txt", "Generated report\n")),
                  cwd=f"~/{P}", repo=f"~/{P}",
-                 checks=[["ignored", ".env"], ["ignored", "output/report.txt"], ["committed", ".gitignore"],
-                         ["not_committed", ".env", {"msg": "`.env` has been committed. Press Reset and try again: write the `.gitignore` before you stage anything."}],
-                         ["not_committed", "output/report.txt", {"msg": "The `output` folder has been committed. Press Reset and try again."}]],
+                 checks=[["not_committed", ".env", {"msg": "`.env` has been committed, so the API key is now in the history. Press Reset and try again: write the `.gitignore` before you stage anything, and check `git status` before you commit."}],
+                         ["not_committed", "output/report.txt", {"msg": "The `output` folder has been committed. Press Reset and try again: write the `.gitignore` before you stage anything."}],
+                         ["ignored", ".env"], ["ignored", "output/report.txt"], ["committed", ".gitignore"]],
                  solution=["touch .gitignore", W(".gitignore", ".env\noutput/\n"), "git status", "git add .gitignore", 'git commit -m "Ignore secrets and generated output"'],
                  hints=["Create the file with `touch .gitignore`, then click it in the Files panel to edit it.",
                         "It needs two lines: `.env` and `output/`.",
@@ -334,7 +334,8 @@ Two things can happen.
 - **Fast-forward.** If `main` hasn't changed since the branch was created, git simply moves
   the `main` label forward to the branch's latest commit.
 - **Merge commit.** If both branches have new commits, git combines them and records a new
-  commit with two parents, joining the two lines of history.
+  commit with two parents, joining the two lines of history. Git reports this as
+  `Merge made by the 'ort' strategy.`: "ort" is just the name of its merging method.
 
 After merging, the branch has done its job and can be deleted with
 `git branch -d risk-tools`. Its commits are safe: they are part of `main` now.

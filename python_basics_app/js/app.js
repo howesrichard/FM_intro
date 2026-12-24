@@ -107,7 +107,7 @@ const runner = {
       feedback: "Your code was stopped because it ran for too long.",
       error: {
         type: "Timeout",
-        text: `Stopped after ${RUN_TIMEOUT_MS / 1000} seconds.`,
+        text: `Stopped after ${RUN_TIMEOUT_MS / 1000} seconds: your code was still running, which usually means a loop that never ends.`,
         hint: "This usually means a loop never ends. In a `while` loop, check that something inside the loop eventually makes the condition false.",
       },
     });
@@ -232,6 +232,9 @@ function makeHelp(problem, solutionNode) {
     }
     if (progress.hints[`${problem.id}:solution`]) {
       help.append(solutionNode());
+    } else if (fails < FAILS_BEFORE_SOLUTION && shown >= problem.hints.length) {
+      help.append(el("p", { class: "small" },
+        `A worked solution appears after ${FAILS_BEFORE_SOLUTION} checked attempts (${fails} so far).`));
     } else if (fails >= FAILS_BEFORE_SOLUTION) {
       buttons.append(el("button", { class: "btn quiet", onclick: () => {
         progress.hints[`${problem.id}:solution`] = true;
@@ -258,7 +261,7 @@ function renderCodeProblem(problem, number, onSolved) {
   const card = el("section", { class: "problem", id: `p-${problem.id}` });
   const help = makeHelp(problem, () => el("div", { class: "solution" },
     el("strong", {}, "One possible solution"),
-    " — type it into the code box yourself, run it, and make sure you understand each line before pressing Check.",
+    " — type it into the code box yourself, run it, and make sure you understand each line before pressing Check answer.",
     el("pre", {}, el("code", {}, problem.solution.trim()))));
 
   const setPassed = () => {
@@ -456,7 +459,9 @@ function renderConcept(concept) {
     el("h1", {}, concept.title),
     concept === m.concepts[0] && el("div", { class: "module-intro" },
       el("div", { html: m.intro }),
-      el("p", { class: "source" }, m.source.endsWith(".ipynb") ? `This module follows the notebook ${m.source}.` : `This module follows ${m.source}.`)),
+      el("p", { class: "source" }, `This module goes with ${m.source_note ? m.source_note + " " : ""}`,
+        m.source_url ? el("a", { href: m.source_url, target: "_blank", rel: "noopener" }, m.source) : m.source,
+        " in the course repository. You don't need it to work through the module.")),
     el("div", { class: "lesson", html: concept.text }));
 
   const cards = concept.problems.map((p, i) => renderProblem(p, i + 1, concept, () => {
@@ -515,7 +520,9 @@ function renderProgress() {
       codeArea.append(
         el("span", { class: "codebox" }, code),
         el("button", { class: "btn", onclick: (e) => {
-          navigator.clipboard?.writeText(code).then(() => { e.target.textContent = "Copied"; });
+          const copied = () => { e.target.textContent = "Copied"; };
+          const refused = () => { e.target.textContent = "Couldn't copy: select the code and copy it yourself"; };
+          if (navigator.clipboard) navigator.clipboard.writeText(code).then(copied, refused); else refused();
         } }, "Copy"),
         el("p", { class: "small" }, `This code covers ${modulesDone} of ${modules.length} modules and is tied to the name above. ` +
           "Send both your name and the code to your instructor. It changes each time you complete another module."));

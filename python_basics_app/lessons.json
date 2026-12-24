@@ -17,12 +17,14 @@
    "title": "Getting started",
    "source": "0_Prereading_2025.ipynb",
    "track": "python",
-   "intro": "<p>The pre-reading explains <em>why</em> we use Python for financial modelling: automation, data handling, numerical power and reproducibility. This module gets you writing your first lines of it.</p>",
+   "source_note": "the notebook",
+   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/0_Prereading_2025.ipynb",
+   "intro": "<p>The pre-reading explains <em>why</em> we use Python for financial modelling: automation, data handling, numerical power and reproducibility. This module gets you writing your first lines of it.</p>\n<p>The course itself is taught through <strong>notebooks</strong>: documents that mix explanation with runnable Python, which you will open once the course starts. Each module here names the notebook it goes with. You don't need the notebook to work through the module.</p>",
    "concepts": [
     {
      "id": "print",
      "title": "Your first program",
-     "text": "<p>Each problem in this app has a code box, a <strong>Run</strong> button and an output panel.</p>\n<ul><li><strong>Run</strong> executes your code and shows whatever it prints. Use it as often as you like to experiment.</li><li><strong>Check</strong> runs your code and tests whether it solves the problem. You need to pass every problem in a concept to unlock the next one.</li></ul>\n<p>The first tool you need is <code>print()</code>, which displays a value. Text (called a <em>string</em>) goes inside quotes; numbers do not.</p>\n<pre><code>print(\"Hello, World!\")\nprint(42)</code></pre>\n<p>Each <code>print()</code> starts a new line of output.</p>",
+     "text": "<p>Each problem in this app has a code box, a <strong>Run</strong> button and an output panel.</p>\n<ul><li><strong>Run</strong> executes your code and shows whatever it prints. Use it as often as you like to experiment.</li><li><strong>Check answer</strong> runs your code and tests whether it solves the problem. You need to pass every problem in a concept to unlock the next one.</li></ul>\n<p>The first tool you need is <code>print()</code>, which displays a value. Text (called a <em>string</em>) goes inside quotes; numbers do not.</p>\n<pre><code>print(\"Hello, World!\")\nprint(42)</code></pre>\n<p>Each <code>print()</code> starts a new line of output.</p>",
      "problems": [
       {
        "id": "start.print.hello",
@@ -42,16 +44,17 @@
       {
        "id": "start.print.two-lines",
        "title": "Two lines",
-       "prompt": "<p>Print the ticker <code>AAPL</code> on the first line and the number <code>150.75</code> on the second line.</p>",
+       "prompt": "<p>Print the ticker <code>AAPL</code> on the first line and the number <code>150.75</code> on the second line. (A <em>ticker</em> is the short code a share trades under.)</p>",
        "hints": [
-        "Use two <code>print()</code> statements, one per line of code."
+        "Use two <code>print()</code> statements, one per line of code.",
+        "The text goes in quotes; the number doesn't."
        ],
        "solution": "print(\"AAPL\")\nprint(150.75)\n",
        "kind": "code",
        "starter": "",
        "setup": "",
        "variants": [],
-       "check": "expect_output(\"AAPL\\n150.75\")\n"
+       "check": "expect_output(\"AAPL\\n150.75\")\nimport ast\nnumbers = [n.value for n in ast.walk(ast.parse(code)) if isinstance(n, ast.Constant) and isinstance(n.value, (int, float))]\nexpect(150.75 in numbers, \"Print `150.75` as a number, without quotes. Quotes would make it text.\")\n"
       }
      ]
     },
@@ -157,6 +160,8 @@
    "title": "Running Python",
    "source": "1_what_is_python.ipynb",
    "track": "python",
+   "source_note": "the notebook",
+   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/1_what_is_python.ipynb",
    "intro": "<p>Python is an <em>interpreted</em> language: there is nothing to build first; a program called the Python interpreter reads your instructions one at a time and carries them out. Notebook 1 shows two ways of running it, at the interactive prompt and from a <code>.py</code> file. This module is about what happens when your code runs, and what to do when it doesn't.</p>",
    "concepts": [
     {
@@ -260,7 +265,9 @@
    "title": "Data types",
    "source": "2_data_types.ipynb",
    "track": "python",
-   "intro": "<p>Python stores different kinds of information in different <strong>data types</strong>. Knowing which type you are holding, and what you can do with it, is the foundation for working with financial data.</p>",
+   "source_note": "the notebook",
+   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/2_data_types.ipynb",
+   "intro": "<p>Python stores different kinds of information in different <strong>data types</strong>. This module covers the simple ones: whole numbers, decimal numbers, text and true/false values, together with the arithmetic, conversions and built-in functions you use on them every day. Collections of values (lists, tuples, dictionaries and sets) have a module of their own.</p>",
    "concepts": [
     {
      "id": "variables",
@@ -304,7 +311,7 @@
     {
      "id": "numbers",
      "title": "Integers and floats",
-     "text": "<p>Python has two main types of number.</p>\n<ul><li>An <strong>integer</strong> (<code>int</code>) is a whole number: <code>1500</code>, <code>-3</code>, <code>0</code>. Use it for things you count, such as a number of shares.</li><li>A <strong>float</strong> is a number with a decimal point: <code>123.45</code>, <code>0.05</code>. Use it for prices, rates and returns.</li></ul>\n<pre><code>shares_traded = 1500      # int\nstock_price = 123.45      # float</code></pre>\n<p><code>type()</code> tells you what type a value is:</p>\n<pre><code>print(type(shares_traded))    # &lt;class 'int'&gt;\nprint(type(stock_price))      # &lt;class 'float'&gt;</code></pre>\n<p>Dividing with <code>/</code> always gives a float, even when the answer is whole: <code>10 / 2</code> is <code>5.0</code>. You can convert between types with <code>int()</code> and <code>float()</code>; <code>int(7.9)</code> is <code>7</code> (it chops, it does not round).</p>\n<p>Floats are stored in binary, so some decimal results come out a hair off: <code>0.1 + 0.2</code> prints <code>0.30000000000000004</code>. That is normal, not a mistake in your code. Every language has it, and Excel just hides it. Round when you display a number, with <code>round(x, 2)</code>, or with the formatting you'll meet in the strings module.</p>\n<p>Don't put commas or dollar signs in numbers: write <code>1500000</code>, or <code>1_500_000</code> if you want it readable.</p>",
+     "text": "<p>Python has two main types of number.</p>\n<ul><li>An <strong>integer</strong> (<code>int</code>) is a whole number: <code>1500</code>, <code>-3</code>, <code>0</code>. Use it for things you count, such as a number of shares.</li><li>A <strong>float</strong> is a number with a decimal point: <code>123.45</code>, <code>0.05</code>. Use it for prices, rates and returns.</li></ul>\n<pre><code>shares_traded = 1500      # int\nstock_price = 123.45      # float</code></pre>\n<p><code>type()</code> tells you what type a value is:</p>\n<pre><code>print(type(shares_traded))    # &lt;class 'int'&gt;\nprint(type(stock_price))      # &lt;class 'float'&gt;</code></pre>\n<p>Dividing with <code>/</code> always gives a float, even when the answer is whole: <code>10 / 2</code> is <code>5.0</code>. You can convert between types with <code>int()</code> and <code>float()</code>; <code>int(7.9)</code> is <code>7</code> (it chops, it does not round). There is more on conversion later in this module.</p>\n<p>Floats are stored in binary, so some decimal results come out a hair off: <code>0.1 + 0.2</code> prints <code>0.30000000000000004</code>. That is normal, not a mistake in your code. Every language has it, and Excel just hides it. Round when you display a number, with <code>round(x, 2)</code>, or with the formatting you'll meet in the strings module.</p>\n<p>Don't put commas or dollar signs in numbers: write <code>1500000</code>, or <code>1_500_000</code> if you want it readable.</p>",
      "problems": [
       {
        "id": "types.numbers.both",
@@ -334,7 +341,8 @@
        "setup": "budget = 10000\nprice = 123.45",
        "variants": [
         "budget = 500\nprice = 60.0",
-        "budget = 1000\nprice = 250.0"
+        "budget = 1000\nprice = 250.0",
+        "budget = 1000\nprice = 150.0"
        ],
        "check": "n = int(given[\"budget\"] / given[\"price\"])\nexpect_var(\"max_shares\", n, int)\nexpect_var(\"leftover\", given[\"budget\"] - n * given[\"price\"])\n"
       }
@@ -378,96 +386,6 @@
      ]
     },
     {
-     "id": "lists",
-     "title": "Lists",
-     "text": "<p>A <strong>list</strong> is an ordered collection of items, written in square brackets with commas between the items. Use one for a series of values such as historical prices.</p>\n<pre><code>historical_prices = [120.34, 121.45, 119.56, 122.78]\nstock_symbols = [\"AAPL\", \"GOOGL\", \"MSFT\"]</code></pre>\n<p>You get at one item by its position, counting <strong>from zero</strong>:</p>\n<pre><code>print(historical_prices[0])     # 120.34, the first item\nprint(historical_prices[1])     # 121.45, the second\nprint(len(historical_prices))   # 4, the number of items</code></pre>\n<p>There is much more on lists in module 5.</p>",
-     "problems": [
-      {
-       "id": "types.lists.create",
-       "title": "A price history",
-       "prompt": "<p>Create a list called <code>closing_prices</code> containing these four prices in this order: <code>101.5</code>, <code>102.0</code>, <code>99.75</code>, <code>103.25</code>.</p>\n<p>Then create <code>first_price</code> holding the first item of the list, taken from the list by its position.</p>",
-       "hints": [
-        "Lists use square brackets: <code>[101.5, 102.0, ...]</code>.",
-        "The first item is at position 0: <code>closing_prices[0]</code>."
-       ],
-       "solution": "closing_prices = [101.5, 102.0, 99.75, 103.25]\nfirst_price = closing_prices[0]\n",
-       "kind": "code",
-       "starter": "",
-       "setup": "",
-       "variants": [],
-       "check": "expect_var(\"closing_prices\", [101.5, 102.0, 99.75, 103.25])\nexpect(uses(\"Subscript\"), \"Take `first_price` from the list using its position in square brackets.\")\nexpect_var(\"first_price\", 101.5)\n"
-      }
-     ]
-    },
-    {
-     "id": "tuples",
-     "title": "Tuples",
-     "text": "<p>A <strong>tuple</strong> is like a list but <strong>immutable</strong>: once created it cannot be changed. It is written with round brackets. Use one for a fixed group of related values, such as a day's open, high, low and close.</p>\n<pre><code>ohlc_prices = (120.34, 122.00, 119.50, 121.45)\nprint(ohlc_prices[1])      # 122.0, the high</code></pre>\n<p>Items are read by position exactly as with a list.</p>",
-     "problems": [
-      {
-       "id": "types.tuples.ohlc",
-       "title": "A day's prices",
-       "prompt": "<p>Create a tuple called <code>ohlc</code> holding a day's open, high, low and close in that order: <code>50.0</code>, <code>52.5</code>, <code>49.25</code>, <code>51.0</code>.</p>\n<p>Then create <code>day_range</code>, the high minus the low, reading both values from the tuple.</p>",
-       "hints": [
-        "Tuples use round brackets.",
-        "The high is at position 1 and the low at position 2."
-       ],
-       "solution": "ohlc = (50.0, 52.5, 49.25, 51.0)\nday_range = ohlc[1] - ohlc[2]\n",
-       "kind": "code",
-       "starter": "",
-       "setup": "",
-       "variants": [],
-       "check": "expect_var(\"ohlc\", (50.0, 52.5, 49.25, 51.0))\nexpect(uses(\"Subscript\"), \"Read the high and low from the tuple by position, e.g. `ohlc[1]`.\")\nexpect_var(\"day_range\", 3.25)\n"
-      }
-     ]
-    },
-    {
-     "id": "dicts",
-     "title": "Dictionaries",
-     "text": "<p>A <strong>dictionary</strong> (<code>dict</code>) stores <strong>key: value</strong> pairs inside curly brackets. Instead of looking an item up by position, you look it up by its key.</p>\n<pre><code>stock_prices = {\n    \"AAPL\": 123.45,\n    \"GOOGL\": 2345.67,\n    \"MSFT\": 289.12\n}\nprint(stock_prices[\"AAPL\"])     # 123.45</code></pre>\n<p>Dictionaries are ideal for related information such as symbols and their prices.</p>",
-     "problems": [
-      {
-       "id": "types.dicts.create",
-       "title": "Look up a price",
-       "prompt": "<p>Create a dictionary called <code>stock_prices</code> with these symbols and prices:</p>\n<ul><li><code>BHP</code> at 45.5</li><li><code>CBA</code> at 110.25</li><li><code>WES</code> at 62.0</li></ul>\n<p>Then create <code>cba_price</code> by looking up <code>\"CBA\"</code> in the dictionary.</p>",
-       "hints": [
-        "The pattern is <code>{\"KEY\": value, \"KEY2\": value2}</code>.",
-        "Look up with square brackets: <code>stock_prices[\"CBA\"]</code>."
-       ],
-       "solution": "stock_prices = {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0}\ncba_price = stock_prices[\"CBA\"]\n",
-       "kind": "code",
-       "starter": "",
-       "setup": "",
-       "variants": [],
-       "check": "expect_var(\"stock_prices\", {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0})\nexpect(uses(\"Subscript\"), 'Look the price up with `stock_prices[\"CBA\"]`.')\nexpect_var(\"cba_price\", 110.25)\n"
-      }
-     ]
-    },
-    {
-     "id": "sets",
-     "title": "Sets",
-     "text": "<p>A <strong>set</strong> is an unordered collection of <strong>unique</strong> items, written in curly brackets without keys. Adding something that is already there has no effect.</p>\n<pre><code>unique_symbols = {\"AAPL\", \"GOOGL\", \"MSFT\"}</code></pre>\n<p><code>set()</code> turns a list into a set, which removes any duplicates:</p>\n<pre><code>trades = [\"AAPL\", \"MSFT\", \"AAPL\"]\nprint(set(trades))         # {'AAPL', 'MSFT'} (the order may vary)\nprint(len(set(trades)))    # 2</code></pre>\n<p>Because a set has no order, you cannot ask for item <code>[0]</code>.</p>",
-     "problems": [
-      {
-       "id": "types.sets.unique",
-       "title": "How many different stocks?",
-       "prompt": "<p><code>trades</code> lists the symbol of every trade made today, with repeats.</p>\n<p>Create <code>symbols_traded</code>, a set of the different symbols traded, and <code>n_symbols</code>, how many different symbols there are.</p>",
-       "hints": [
-        "<code>set(trades)</code> builds a set from the list.",
-        "<code>len(...)</code> counts the items in a set."
-       ],
-       "solution": "symbols_traded = set(trades)\nn_symbols = len(symbols_traded)\n",
-       "kind": "code",
-       "starter": "",
-       "setup": "trades = [\"AAPL\", \"MSFT\", \"AAPL\", \"TSLA\", \"MSFT\", \"AAPL\"]",
-       "variants": [
-        "trades = [\"BHP\", \"BHP\", \"CBA\", \"RIO\", \"WES\", \"CBA\", \"NAB\"]"
-       ],
-       "check": "expect_var(\"symbols_traded\", set(given[\"trades\"]), set)\nexpect_var(\"n_symbols\", len(set(given[\"trades\"])), int)\n"
-      }
-     ]
-    },
-    {
      "id": "booleans",
      "title": "Booleans",
      "text": "<p>A <strong>boolean</strong> (<code>bool</code>) is one of two values: <code>True</code> or <code>False</code> (capital first letter, no quotes).</p>\n<pre><code>market_open = True\nmarket_closed = False</code></pre>\n<p>Comparisons produce booleans:</p>\n<ul><li><code>&gt;</code> greater than, <code>&lt;</code> less than, <code>&gt;=</code> at least, <code>&lt;=</code> at most</li><li><code>==</code> equal to (two equals signs: one <code>=</code> assigns, two compare)</li><li><code>!=</code> not equal to</li></ul>\n<pre><code>price = 150.75\nprint(price &gt; 100)      # True\nprint(price == 100)     # False</code></pre>\n<p>Booleans drive every decision your code makes, as you will see in the next module.</p>",
@@ -493,24 +411,203 @@
      ]
     },
     {
+     "id": "arithmetic",
+     "title": "Arithmetic operators",
+     "text": "<p>Python has the usual arithmetic operators, plus a few you may not have met:</p>\n<ul><li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> add, subtract, multiply and divide (<code>/</code> always gives a float)</li><li><code>**</code> raise to a power: <code>1.05 ** 10</code> is 1.05 to the tenth, the growth factor for ten years at 5%</li><li><code>//</code> whole-number division, dropping the remainder: <code>17 // 5</code> is <code>3</code></li><li><code>%</code> the remainder after division (the <em>modulo</em>): <code>17 % 5</code> is <code>2</code></li></ul>\n<p>The order of operations is as in maths: <code>**</code> first, then <code>*</code>, <code>/</code>, <code>//</code> and <code>%</code>, then <code>+</code> and <code>-</code>. Use brackets to make the order explicit, as you would in Excel:</p>\n<pre><code>future_value = 1000 * (1 + 0.05) ** 10</code></pre>\n<p>Updating a variable by doing arithmetic on it is so common that there is a shorthand for it, called <strong>augmented assignment</strong>:</p>\n<pre><code>cash = cash + dividend      # the long way\ncash += dividend            # the same thing</code></pre>\n<p><code>-=</code>, <code>*=</code> and <code>/=</code> work the same way: <code>balance *= 1.05</code> grows the balance by 5%.</p>",
+     "problems": [
+      {
+       "id": "types.arithmetic.compound",
+       "title": "Compound growth",
+       "prompt": "<p>An amount <code>principal</code> is invested at a yearly rate <code>rate</code> (as a fraction, so 0.05 is 5%) for <code>years</code> years, with the interest reinvested each year.</p>\n<p>Create <code>future_value</code>, the amount at the end, using the compound growth formula principal \u00d7 (1 + rate) to the power of years. Then create <code>interest</code>, the total interest earned.</p>",
+       "hints": [
+        "Raise to a power with <code>**</code>.",
+        "Brackets around <code>1 + rate</code> so the addition happens before the power: <code>principal * (1 + rate) ** years</code>."
+       ],
+       "solution": "future_value = principal * (1 + rate) ** years\ninterest = future_value - principal\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "principal = 10000\nrate = 0.05\nyears = 10",
+       "variants": [
+        "principal = 2500\nrate = 0.08\nyears = 3",
+        "principal = 1000\nrate = 0.0\nyears = 7"
+       ],
+       "check": "fv = given[\"principal\"] * (1 + given[\"rate\"]) ** given[\"years\"]\nexpect_var(\"future_value\", fv)\nexpect_var(\"interest\", fv - given[\"principal\"])\n"
+      },
+      {
+       "id": "types.arithmetic.lots",
+       "title": "Round lots and odd lots",
+       "prompt": "<p>On many exchanges shares are traded in <em>round lots</em> of a fixed size, and anything left over is an <em>odd lot</em>. An order for 1,250 shares with a lot size of 100 is 12 full lots plus an odd lot of 50.</p>\n<p>From the given <code>shares</code> and <code>lot_size</code>, create <code>full_lots</code>, the number of complete lots, and <code>odd_lot</code>, the number of shares left over. Both should be integers.</p>",
+       "hints": [
+        "<code>//</code> divides and drops the remainder.",
+        "<code>%</code> gives just the remainder."
+       ],
+       "solution": "full_lots = shares // lot_size\nodd_lot = shares % lot_size\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "shares = 1250\nlot_size = 100",
+       "variants": [
+        "shares = 999\nlot_size = 100",
+        "shares = 400\nlot_size = 50"
+       ],
+       "check": "expect_var(\"full_lots\", given[\"shares\"] // given[\"lot_size\"], int)\nexpect_var(\"odd_lot\", given[\"shares\"] % given[\"lot_size\"], int)\n"
+      },
+      {
+       "id": "types.arithmetic.augment",
+       "title": "Update the cash balance",
+       "prompt": "<p>A dividend of <code>dividend</code> arrives in the account and a brokerage fee of <code>fee</code> is charged.</p>\n<p>Update <code>cash</code> using <strong>augmented assignment</strong>: add the dividend, then subtract the fee, as two separate statements.</p>",
+       "hints": [
+        "<code>cash += dividend</code> adds the dividend to <code>cash</code> and stores the result back in <code>cash</code>.",
+        "Then <code>cash -= fee</code>."
+       ],
+       "solution": "cash += dividend\ncash -= fee\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "cash = 10000.0\ndividend = 325.5\nfee = 19.95",
+       "variants": [
+        "cash = 500.0\ndividend = 12.0\nfee = 9.5"
+       ],
+       "check": "expect_uses(\"AugAssign\", \"Use augmented assignment (`+=` and `-=`) rather than writing `cash = cash + ...`.\")\nexpect_var(\"cash\", given[\"cash\"] + given[\"dividend\"] - given[\"fee\"])\n"
+      }
+     ]
+    },
+    {
+     "id": "conversion",
+     "title": "Type conversion and type()",
+     "text": "<p>Every value has a type, and <code>type()</code> tells you which:</p>\n<pre><code>print(type(1500))        # &lt;class 'int'&gt;\nprint(type(123.45))      # &lt;class 'float'&gt;\nprint(type(\"AAPL\"))      # &lt;class 'str'&gt;\nprint(type(True))        # &lt;class 'bool'&gt;</code></pre>\n<p>A type can be compared like any other value: <code>type(value) == str</code> is <code>True</code> when <code>value</code> is a string. Note that <code>str</code> has no quotes here: <code>\"str\"</code> would be a three-letter word, not the type.</p>\n<p>Python will not silently mix text and numbers. <code>\"Shares: \" + 1500</code> is a <code>TypeError</code>, and so is <code>\"150\" + 5</code>. You convert explicitly, with a function named after the type you want:</p>\n<ul><li><code>int(x)</code> to a whole number: <code>int(\"150\")</code> is <code>150</code>; <code>int(7.9)</code> is <code>7</code> (it chops, it does not round)</li><li><code>float(x)</code> to a decimal number: <code>float(\"123.45\")</code> is <code>123.45</code>; <code>float(7)</code> is <code>7.0</code></li><li><code>str(x)</code> to text: <code>str(1500)</code> is <code>\"1500\"</code>, so <code>\"Shares: \" + str(1500)</code> works</li></ul>\n<p>Conversion fails if the text isn't a number: <code>int(\"abc\")</code> raises a <code>ValueError</code>, and so does <code>int(\"12.5\")</code>, because <code>\"12.5\"</code> isn't a whole number (use <code>float</code> for it). Data from files and the web almost always arrives as text, so these three functions get a lot of use.</p>",
+     "problems": [
+      {
+       "id": "types.conversion.fromtext",
+       "title": "A trade read from a file",
+       "prompt": "<p>A line from a trade file has been split into two strings, <code>shares_text</code> and <code>price_text</code>.</p>\n<p>Create <code>shares</code>, an <strong>integer</strong> with the value in <code>shares_text</code>, and <code>price</code>, a <strong>float</strong> with the value in <code>price_text</code>. Then create <code>value</code>, the shares multiplied by the price.</p>",
+       "hints": [
+        "<code>int(shares_text)</code> for the whole number, <code>float(price_text)</code> for the price.",
+        "Multiply the converted numbers, not the text."
+       ],
+       "solution": "shares = int(shares_text)\nprice = float(price_text)\nvalue = shares * price\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "shares_text = \"1500\"\nprice_text = \"123.45\"",
+       "variants": [
+        "shares_text = \"40\"\nprice_text = \"9.5\""
+       ],
+       "check": "n = int(given[\"shares_text\"])\np = float(given[\"price_text\"])\nexpect_var(\"shares\", n, int)\nexpect_var(\"price\", p, float)\nexpect_var(\"value\", n * p)\n"
+      },
+      {
+       "id": "types.conversion.label",
+       "title": "Text plus number",
+       "prompt": "<p>Run the starting code and read the error: Python refuses to add a number to text.</p>\n<p>Fix it so that <code>label</code> holds text such as <code>AAPL: 1500 shares</code>, built from the given <code>symbol</code> and <code>shares</code>, by converting the number to text with <code>str()</code>.</p>",
+       "hints": [
+        "Only the number needs converting: <code>str(shares)</code>.",
+        "Then join the pieces with <code>+</code>: <code>symbol + \": \" + str(shares) + \" shares\"</code>."
+       ],
+       "solution": "label = symbol + \": \" + str(shares) + \" shares\"\n",
+       "kind": "code",
+       "starter": "label = symbol + \": \" + shares + \" shares\"",
+       "setup": "symbol = \"AAPL\"\nshares = 1500",
+       "variants": [
+        "symbol = \"BHP\"\nshares = 275"
+       ],
+       "check": "expect_var(\"label\", f\"{given['symbol']}: {given['shares']} shares\", str)\nexpect_calls(\"str\", \"Convert the number with `str(shares)` before joining it to the text.\")\n"
+      },
+      {
+       "id": "types.conversion.which",
+       "title": "What type is it?",
+       "prompt": "<p>Depending on where it came from, the given <code>value</code> could be an integer, a float or text.</p>\n<p>Create <code>kind</code> holding the type of <code>value</code>, found with <code>type()</code>, and <code>is_text</code>, a boolean that is <code>True</code> only if <code>value</code> is a string.</p>",
+       "hints": [
+        "<code>type(value)</code> gives the type itself, which you can store in a variable.",
+        "Compare it with the type you want: <code>kind == str</code>."
+       ],
+       "solution": "kind = type(value)\nis_text = kind == str\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "value = 1500",
+       "variants": [
+        "value = 123.45",
+        "value = \"1500\""
+       ],
+       "check": "expect_var(\"kind\", type(given[\"value\"]))\nexpect_var(\"is_text\", isinstance(given[\"value\"], str), bool)\nexpect_calls(\"type\", \"Use `type(value)` to find the type.\")\n"
+      }
+     ]
+    },
+    {
+     "id": "builtins",
+     "title": "Built-in functions: round, abs, min, max and len",
+     "text": "<p>Python comes with a set of <strong>built-in functions</strong> that are always available. You have already used <code>print()</code>, <code>type()</code>, <code>int()</code>, <code>float()</code> and <code>str()</code>. Five more you'll use constantly:</p>\n<ul><li><code>round(x, n)</code> rounds <code>x</code> to <code>n</code> decimal places; <code>round(x)</code> rounds to a whole number and gives an int</li><li><code>abs(x)</code> the absolute value: <code>abs(-250.5)</code> is <code>250.5</code></li><li><code>min(a, b, ...)</code> and <code>max(a, b, ...)</code> the smallest and largest of the values given</li><li><code>len(x)</code> the length of a string: <code>len(\"AAPL\")</code> is <code>4</code> (it also counts the items in a collection)</li></ul>\n<pre><code>print(round(123.456, 2))            # 123.46\nprint(abs(-250.5))                  # 250.5\nprint(max(150.75, 149.5, 155.0))    # 155.0\nprint(len(\"AAPL\"))                  # 4</code></pre>\n<p>One surprise: Python rounds a half to the <strong>even</strong> neighbour, so <code>round(2.5)</code> is <code>2</code> and <code>round(3.5)</code> is <code>4</code>, where Excel would give 3 and 4. This is called round-half-to-even (or banker's rounding); over many numbers it avoids a bias upwards. And because floats are stored in binary, <code>round(2.675, 2)</code> gives <code>2.67</code>, not <code>2.68</code>: the stored value is a hair below 2.675. Neither matters for everyday work, but it is worth knowing when a figure comes out a cent different from a spreadsheet.</p>",
+     "problems": [
+      {
+       "id": "types.builtins.pnl",
+       "title": "Profit or loss",
+       "prompt": "<p>You bought <code>shares</code> shares at <code>buy_price</code> and sold them at <code>sell_price</code>.</p>\n<p>Create <code>pnl</code>, the profit (or loss, if negative) on the trade, rounded to 2 decimal places with <code>round()</code>. Then create <code>pnl_size</code>, the size of the profit or loss ignoring its sign, using <code>abs()</code>.</p>",
+       "hints": [
+        "Profit per share is <code>sell_price - buy_price</code>; multiply by <code>shares</code>.",
+        "<code>round(x, 2)</code> rounds to 2 decimal places; <code>abs(pnl)</code> drops the sign."
+       ],
+       "solution": "pnl = round((sell_price - buy_price) * shares, 2)\npnl_size = abs(pnl)\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "buy_price = 80.33\nsell_price = 92.17\nshares = 7",
+       "variants": [
+        "buy_price = 92.37\nsell_price = 88.19\nshares = 125"
+       ],
+       "check": "want = round((given[\"sell_price\"] - given[\"buy_price\"]) * given[\"shares\"], 2)\nexpect_calls(\"round\", \"Round the profit or loss with `round(..., 2)`.\")\nexpect_calls(\"abs\", \"Use `abs()` for the size ignoring the sign.\")\nexpect_var(\"pnl\", want)\nexpect_var(\"pnl_size\", abs(want))\n"
+      },
+      {
+       "id": "types.builtins.range",
+       "title": "High, low and range",
+       "prompt": "<p>A stock traded at three prices during the day: <code>morning_price</code>, <code>midday_price</code> and <code>closing_price</code>.</p>\n<p>Create <code>highest</code> and <code>lowest</code> using <code>max()</code> and <code>min()</code>, and <code>day_range</code>, the difference between them.</p>",
+       "hints": [
+        "<code>max(a, b, c)</code> takes any number of values separated by commas.",
+        "<code>day_range = highest - lowest</code>"
+       ],
+       "solution": "highest = max(morning_price, midday_price, closing_price)\nlowest = min(morning_price, midday_price, closing_price)\nday_range = highest - lowest\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "morning_price = 150.75\nmidday_price = 153.3\nclosing_price = 149.5",
+       "variants": [
+        "morning_price = 10.0\nmidday_price = 9.5\nclosing_price = 12.25"
+       ],
+       "check": "ps = (given[\"morning_price\"], given[\"midday_price\"], given[\"closing_price\"])\nexpect_calls(\"max\", \"Use `max(...)` to find the highest price.\")\nexpect_calls(\"min\", \"Use `min(...)` to find the lowest price.\")\nexpect_var(\"highest\", max(ps))\nexpect_var(\"lowest\", min(ps))\nexpect_var(\"day_range\", max(ps) - min(ps))\n"
+      },
+      {
+       "id": "types.builtins.whole",
+       "title": "Whole dollars",
+       "prompt": "<p>Create <code>dollars</code>, the given <code>amount</code> rounded to the nearest whole dollar with <code>round()</code>, and <code>symbol_length</code>, the number of characters in the given <code>symbol</code>.</p>\n<p>Check answer also tests your code with <code>amount = 1251.5</code> and <code>amount = 1250.4</code>. Remember that Python rounds a half to the even neighbour, so <code>round(1250.5)</code> is 1250 but <code>round(1251.5)</code> is</p>\n<ol><li>To see it yourself, press Run with a line such as <code>print(round(1251.5))</code>.</li></ol>",
+       "hints": [
+        "<code>round(amount)</code> with no second argument rounds to a whole number.",
+        "<code>len(symbol)</code> counts the characters."
+       ],
+       "solution": "dollars = round(amount)\nsymbol_length = len(symbol)\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "amount = 1250.5\nsymbol = \"AAPL\"",
+       "variants": [
+        "amount = 1251.5\nsymbol = \"BHP\"",
+        "amount = 1250.4\nsymbol = \"GOOGL\""
+       ],
+       "check": "expect_var(\"dollars\", round(given[\"amount\"]), int)\nexpect_var(\"symbol_length\", len(given[\"symbol\"]), int)\n"
+      }
+     ]
+    },
+    {
      "id": "challenge",
      "title": "Module challenge: describe a trade",
-     "text": "<p>Time to put the data types together. Remember that <code>type(x)</code> tells you the type of anything you are unsure about, and <strong>Run</strong> lets you experiment before you <strong>Check</strong>.</p>",
+     "text": "<p>Time to put the data types together. Remember that <code>type(x)</code> tells you the type of anything you are unsure about, and <strong>Run</strong> lets you experiment before you <strong>Check answer</strong>.</p>",
      "problems": [
       {
        "id": "types.challenge.trade",
-       "title": "One trade, six types",
-       "prompt": "<p>Record a trade using the right type for each piece of information:</p>\n<ul><li><code>symbol</code>: the text <code>CBA</code></li><li><code>quantity</code>: 250, as an integer</li><li><code>price</code>: 110.4, as a float</li><li><code>is_buy</code>: a boolean, <code>True</code></li><li><code>fills</code>: a list of the three fill quantities, 100, 100 and 50 (a large order is often <em>filled</em>, that is executed, in several parcels)</li><li><code>trade</code>: a dictionary with the keys <code>\"symbol\"</code>, <code>\"quantity\"</code> and <code>\"price\"</code>, whose values are the three variables above</li><li><code>value</code>: the quantity multiplied by the price</li></ul>\n<p>Finally, print <code>value</code>.</p>",
+       "title": "One trade, four types",
+       "prompt": "<p>Record a trade using the right type for each piece of information:</p>\n<ul><li><code>symbol</code>: the text <code>CBA</code></li><li><code>quantity</code>: 250, as an integer</li><li><code>price</code>: 110.4, as a float</li><li><code>is_buy</code>: a boolean, <code>True</code></li><li><code>value</code>: the quantity multiplied by the price, rounded to 2 decimal places</li><li><code>is_large</code>: a boolean that is <code>True</code> when <code>value</code> is more than 25000, worked out with a comparison rather than typed in</li><li><code>summary</code>: the text <code>CBA x 250</code>, built from <code>symbol</code> and <code>quantity</code> using <code>str()</code></li></ul>\n<p>Finally, print <code>value</code>.</p>",
        "hints": [
         "Work through the list one line at a time, pressing Check to see which variable to fix next.",
-        "The dictionary can use the variables as its values: <code>{\"symbol\": symbol, ...}</code>."
+        "<code>value = round(quantity * price, 2)</code>",
+        "<code>summary = symbol + \" x \" + str(quantity)</code>"
        ],
-       "solution": "symbol = \"CBA\"\nquantity = 250\nprice = 110.4\nis_buy = True\nfills = [100, 100, 50]\ntrade = {\"symbol\": symbol, \"quantity\": quantity, \"price\": price}\nvalue = quantity * price\nprint(value)\n",
+       "solution": "symbol = \"CBA\"\nquantity = 250\nprice = 110.4\nis_buy = True\nvalue = round(quantity * price, 2)\nis_large = value > 25000\nsummary = symbol + \" x \" + str(quantity)\nprint(value)\n",
        "kind": "code",
        "starter": "",
        "setup": "",
        "variants": [],
-       "check": "expect_var(\"symbol\", \"CBA\")\nexpect_var(\"quantity\", 250, int)\nexpect_var(\"price\", 110.4, float)\nexpect_var(\"is_buy\", True, bool)\nexpect_var(\"fills\", [100, 100, 50])\nexpect_var(\"trade\", {\"symbol\": \"CBA\", \"quantity\": 250, \"price\": 110.4})\nexpect_var(\"value\", 250 * 110.4)\nexpect_printed_number(250 * 110.4)\n"
+       "check": "expect_var(\"symbol\", \"CBA\")\nexpect_var(\"quantity\", 250, int)\nexpect_var(\"price\", 110.4, float)\nexpect_var(\"is_buy\", True, bool)\nexpect_var(\"value\", round(250 * 110.4, 2))\nexpect(uses(\"Compare\"), \"Work out `is_large` with a comparison such as `value > 25000`.\")\nexpect_var(\"is_large\", True, bool)\nexpect_calls(\"str\", \"Build `summary` from the variables, converting `quantity` with `str()`.\")\nexpect_var(\"summary\", \"CBA x 250\", str)\nexpect_printed_number(round(250 * 110.4, 2))\n"
       }
      ]
     }
@@ -521,6 +618,8 @@
    "title": "Control structures",
    "source": "3_control_structures.ipynb",
    "track": "python",
+   "source_note": "the notebook",
+   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/3_control_structures.ipynb",
    "intro": "<p>So far your programs have run every line once, in order. <strong>Control structures</strong> let a program make decisions (<code>if</code>) and repeat work (<code>for</code> and <code>while</code>). Almost every financial model is built from these three.</p>",
    "concepts": [
     {
@@ -567,7 +666,7 @@
     {
      "id": "for-list",
      "title": "For loops",
-     "text": "<p>A <code>for</code> loop runs a block of code once for each item in a sequence.</p>\n<pre><code>historical_prices = [150.75, 153.30, 149.50, 155.00, 157.25]\n\nfor price in historical_prices:\n    print(\"Stock price:\", price)</code></pre>\n<p>Each time round, the variable <code>price</code> holds the next item from the list. You choose that name. As with <code>if</code>, the line ends in a colon and the block is indented.</p>\n<p>A very common pattern is to build up a result as you go, starting from zero:</p>\n<pre><code>total = 0\nfor price in historical_prices:\n    total = total + price       # can also be written: total += price\nprint(total)</code></pre>",
+     "text": "<p>A <code>for</code> loop runs a block of code once for each item in a sequence.</p>\n<pre><code>historical_prices = [150.75, 153.30, 149.50, 155.00, 157.25]\n\nfor price in historical_prices:\n    print(\"Stock price:\", price)</code></pre>\n<p>Each time round, the variable <code>price</code> holds the next item from the list. You choose that name. As with <code>if</code>, the line ends in a colon and the block is indented.</p>\n<p>The square brackets make a <strong>list</strong>: several values kept together, in order. You can also pick out a single item by its <strong>position</strong>, counting from zero: <code>historical_prices[0]</code> is <code>150.75</code>, the first price, and <code>historical_prices[1]</code> is the second. Lists get a module of their own later; for now you only need to loop over one and read an item out.</p>\n<p>A very common pattern is to build up a result as you go, starting from zero:</p>\n<pre><code>total = 0\nfor price in historical_prices:\n    total = total + price       # can also be written: total += price\nprint(total)</code></pre>",
      "problems": [
       {
        "id": "control.for-list.each",
@@ -607,7 +706,7 @@
     {
      "id": "for-dict",
      "title": "Looping over a dictionary",
-     "text": "<p>To loop over a dictionary, use <code>.items()</code>, which hands you each key and its value together:</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nfor symbol, price in stock_prices.items():\n    print(symbol, price)</code></pre>\n<p>Notice the two loop variables, separated by a comma: the first receives the key, the second the value.</p>",
+     "text": "<p>A <strong>dictionary</strong> pairs each <strong>key</strong> with a <strong>value</strong>, here each symbol with its price. Curly brackets make one, and square brackets look a value up by its key: <code>stock_prices[\"AAPL\"]</code> is <code>150.75</code>.</p>\n<p>To loop over a dictionary, use <code>.items()</code>, which hands you each key and its value together:</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nfor symbol, price in stock_prices.items():\n    print(symbol, price)</code></pre>\n<p>Notice the two loop variables, separated by a comma: the first receives the key, the second the value.</p>\n<p>The key from one dictionary can be used to look something up in another. If <code>holdings</code> maps symbols to share counts and <code>prices</code> maps symbols to prices, then inside <code>for symbol, shares in holdings.items():</code> the matching price is <code>prices[symbol]</code>.</p>",
      "problems": [
       {
        "id": "control.for-dict.each",
@@ -648,7 +747,7 @@
     {
      "id": "range",
      "title": "Counting with range",
-     "text": "<p>To repeat something a set number of times, loop over <code>range()</code>:</p>\n<pre><code>for i in range(3):\n    print(i)          # prints 0, then 1, then 2</code></pre>\n<p><code>range(3)</code> counts from 0 up to, but <strong>not including</strong>, 3. <code>range(1, 4)</code> counts 1, 2, 3.</p>\n<p>Because list positions also start at zero, <code>range(len(my_list))</code> gives every valid position in a list, which is useful when you need to compare an item with its neighbour.</p>",
+     "text": "<p>To repeat something a set number of times, loop over <code>range()</code>:</p>\n<pre><code>for i in range(3):\n    print(i)          # prints 0, then 1, then 2</code></pre>\n<p><code>range(3)</code> counts from 0 up to, but <strong>not including</strong>, 3. <code>range(1, 4)</code> counts 1, 2, 3.</p>\n<p>Because list positions also start at zero, <code>range(len(my_list))</code> gives every valid position in a list, which is useful when you need to compare an item with its neighbour:</p>\n<pre><code>prices = [100.0, 101.5, 99.0]\n\nfor i in range(1, len(prices)):\n    print(prices[i] - prices[i - 1])     # today's price minus yesterday's</code></pre>\n<p>Starting the range at 1 skips the first day, which has no day before it.</p>",
      "problems": [
       {
        "id": "control.range.compound",
@@ -665,7 +764,7 @@
        "variants": [
         "balance = 200.0\nrate = 0.5\nyears = 2"
        ],
-       "check": "expect_uses(\"For\", \"Use a `for` loop.\")\nexpect_calls(\"range\")\nb = given[\"balance\"]\nwant = []\nfor _ in range(given[\"years\"]):\n    b = b * (1 + given[\"rate\"])\n    want.append(b)\ngot = out_lines()\nexpect(len(got) == len(want), f\"I expected {len(want)} lines of output, one per year, but got {len(got)}.\")\nfor g, w in zip(got, want):\n    try:\n        ok = approx(float(g), w)\n    except ValueError:\n        ok = False\n    expect(ok, f\"The line `{g}` isn't the balance I expected. Print just the number each year.\")\n"
+       "check": "expect_uses(\"For\", \"Use a `for` loop.\")\nexpect_calls(\"range\")\nb = given[\"balance\"]\nwant = []\nfor _ in range(given[\"years\"]):\n    b = b * (1 + given[\"rate\"])\n    want.append(b)\ngot = out_lines()\nexpect(len(got) == len(want), f\"I expected {len(want)} lines of output, one per year, but got {len(got)}.\")\nfor i, (g, w) in enumerate(zip(got, want), start=1):\n    try:\n        ok = approx(float(g), w)\n    except ValueError:\n        ok = False\n    expect(ok, f\"Line {i} of your output is `{g}`, but the balance at the end of year {i} should be `{w}`. \"\n               + (\"Is the balance being updated inside the loop, so that each year builds on the last?\" if i > 1\n                  else \"Print just the number each year.\"))\n"
       }
      ]
     },
@@ -696,7 +795,7 @@
       {
        "id": "control.while.drawdown",
        "title": "How long will the money last?",
-       "prompt": "<p>A retiree has <code>savings</code> and withdraws <code>withdrawal</code> at the end of each year, after the savings have earned <code>rate</code> interest for that year.</p>\n<p>Use a <code>while</code> loop to count how many full withdrawals can be made before the savings can no longer cover one. Store the count in <code>n_withdrawals</code>.</p>",
+       "prompt": "<p>A retiree has <code>savings</code> and withdraws <code>withdrawal</code> at the end of each year, after the savings have earned <code>rate</code> interest for that year.</p>\n<p>Use a <code>while</code> loop to count how many full withdrawals can be made before the savings can no longer cover one. Store the count in <code>n_withdrawals</code>.</p>\n<p>The order matters: each year the interest is added first, and only then is the withdrawal tested and made. With the values shown, the savings grow to <code>104000.0</code> in the first year, the <code>15000.0</code> is withdrawn, and <code>89000.0</code> is left to earn the second year's interest.</p>",
        "hints": [
         "Each year: add interest first, then withdraw if there is enough.",
         "One approach: add the first year's interest before the loop, then loop <code>while savings &gt;= withdrawal:</code>, withdrawing, counting, and adding the next year's interest."
@@ -707,7 +806,8 @@
        "setup": "savings = 100000.0\nrate = 0.04\nwithdrawal = 15000.0",
        "variants": [
         "savings = 1000.0\nrate = 0.0\nwithdrawal = 300.0",
-        "savings = 50.0\nrate = 0.1\nwithdrawal = 100.0"
+        "savings = 50.0\nrate = 0.1\nwithdrawal = 100.0",
+        "savings = 95.0\nrate = 0.1\nwithdrawal = 100.0"
        ],
        "check": "expect_uses(\"While\", \"Use a `while` loop.\")\ns, n = given[\"savings\"] * (1 + given[\"rate\"]), 0\nwhile s >= given[\"withdrawal\"]:\n    s = (s - given[\"withdrawal\"]) * (1 + given[\"rate\"])\n    n += 1\nexpect_var(\"n_withdrawals\", n, int)\n"
       }
@@ -764,6 +864,8 @@
    "title": "Working with strings",
    "source": "4_string_operations.ipynb",
    "track": "python",
+   "source_note": "the notebook",
+   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/4_string_operations.ipynb",
    "intro": "<p>Financial data is full of text: tickers, company names, dates, headlines, lines of a CSV file (a plain-text spreadsheet: one row per line, with commas between the values). This module covers building strings, searching them, taking them apart and cleaning them up.</p>",
    "concepts": [
     {
@@ -850,7 +952,7 @@
     {
      "id": "split",
      "title": "Splitting strings",
-     "text": "<p><code>.split()</code> cuts a string into a list of pieces wherever a separator appears:</p>\n<pre><code>symbols = \"AAPL, GOOGL, MSFT, AMZN\"\nsymbol_list = symbols.split(\", \")\nprint(symbol_list)        # ['AAPL', 'GOOGL', 'MSFT', 'AMZN']</code></pre>\n<p>The separator you give must match exactly: here it is a comma <em>and</em> a space.</p>\n<p>Splitting is how you take apart a line of a data file. The pieces are always strings, so convert any numbers with <code>float()</code> or <code>int()</code>.</p>",
+     "text": "<p><code>.split()</code> cuts a string into a list of pieces wherever a separator appears:</p>\n<pre><code>symbols = \"AAPL, GOOGL, MSFT, AMZN\"\nsymbol_list = symbols.split(\", \")\nprint(symbol_list)        # ['AAPL', 'GOOGL', 'MSFT', 'AMZN']</code></pre>\n<p>The separator you give must match exactly: here it is a comma <em>and</em> a space.</p>\n<p>Splitting is how you take apart a line of a data file. The pieces are always strings, so convert any numbers with <code>float()</code> or <code>int()</code>. You pick out one piece by its position, counting from zero: after <code>parts = line.split(\",\")</code>, <code>parts[0]</code> is the first piece and <code>parts[1]</code> the second.</p>",
      "problems": [
       {
        "id": "strings.split.list",
@@ -1087,13 +1189,30 @@
    "title": "Lists, tuples, dictionaries and sets",
    "source": "5_working_with_lists_tuples_dicts_sets.ipynb",
    "track": "python",
-   "intro": "<p>You met Python's four collection types in the data types module. Here you learn to work with them: reading, changing, adding and removing items, and choosing the right one for the job.</p>",
+   "source_note": "the notebook",
+   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/5_working_with_lists_tuples_dicts_sets.ipynb",
+   "intro": "<p>So far each variable has held one value. Python's four <strong>collection</strong> types hold many values in one variable:</p>\n<ul><li>a <strong>list</strong> is an ordered series that can change, such as prices over time</li><li>a <strong>tuple</strong> is an ordered record that cannot change, such as a day's open, high, low and close</li><li>a <strong>dictionary</strong> holds key: value pairs looked up by name, such as a price by symbol</li><li>a <strong>set</strong> holds unique items with no order</li></ul>\n<p>Here you learn to create them, to read, change, add and remove items, and to choose the right one for the job. The module ends with list comprehensions, a compact way to build one list from another.</p>",
    "concepts": [
     {
      "id": "list-access",
-     "title": "Reading and changing list items",
-     "text": "<p>Lists are ordered and <strong>mutable</strong>: you can change them after they are created.</p>\n<pre><code>stock_prices = [150.75, 153.30, 149.50, 155.00, 157.25]\n\nprint(stock_prices[0])      # 150.75  first\nprint(stock_prices[-1])     # 157.25  last\n\nstock_prices[1] = 154.00    # replace the second item</code></pre>\n<p>Slicing works on lists just as on strings: <code>stock_prices[:3]</code> is the first three items and <code>stock_prices[-2:]</code> is the last two.</p>",
+     "title": "Lists: creating, reading and changing items",
+     "text": "<p>A <strong>list</strong> is an ordered collection of items, written in square brackets with commas between the items. Use one for a series of values such as historical prices.</p>\n<pre><code>stock_prices = [150.75, 153.30, 149.50, 155.00, 157.25]\nstock_symbols = [\"AAPL\", \"GOOGL\", \"MSFT\"]</code></pre>\n<p>You get at one item by its position, counting <strong>from zero</strong>. Negative positions count from the end, and <code>len()</code> gives the number of items.</p>\n<pre><code>print(stock_prices[0])      # 150.75  first\nprint(stock_prices[1])      # 153.3   second\nprint(stock_prices[-1])     # 157.25  last\nprint(len(stock_prices))    # 5</code></pre>\n<p>Lists are <strong>mutable</strong>: you can change an item after the list is created.</p>\n<pre><code>stock_prices[1] = 154.00    # replace the second item</code></pre>\n<p>Slicing works on lists just as on strings: <code>stock_prices[:3]</code> is the first three items and <code>stock_prices[-2:]</code> is the last two.</p>",
      "problems": [
+      {
+       "id": "collections.list-access.create",
+       "title": "A price history",
+       "prompt": "<p>Create a list called <code>closing_prices</code> containing these four prices in this order: <code>101.5</code>, <code>102.0</code>, <code>99.75</code>, <code>103.25</code>.</p>\n<p>Then create <code>first_price</code> holding the first item of the list, taken from the list by its position.</p>",
+       "hints": [
+        "Lists use square brackets: <code>[101.5, 102.0, ...]</code>.",
+        "The first item is at position 0: <code>closing_prices[0]</code>."
+       ],
+       "solution": "closing_prices = [101.5, 102.0, 99.75, 103.25]\nfirst_price = closing_prices[0]\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"closing_prices\", [101.5, 102.0, 99.75, 103.25])\nexpect(uses(\"Subscript\"), \"Take `first_price` from the list using its position in square brackets.\")\nexpect_var(\"first_price\", 101.5)\n"
+      },
       {
        "id": "collections.list-access.correct",
        "title": "Correct a price",
@@ -1174,9 +1293,24 @@
     },
     {
      "id": "tuples",
-     "title": "Working with tuples",
-     "text": "<p>Tuples are ordered and <strong>immutable</strong>. You read them like lists, but you cannot change them.</p>\n<pre><code>stock_info = (\"AAPL\", \"Apple Inc.\", 150.75)\n\nprint(stock_info[0])        # AAPL\nstock_info[2] = 151.00      # TypeError: tuples cannot be changed</code></pre>\n<p>That is the point of a tuple: a record that should stay as it is. To \"change\" one you build a new tuple.</p>\n<p>A tuple can be <strong>unpacked</strong> into separate variables in one line:</p>\n<pre><code>symbol, name, price = stock_info</code></pre>\n<p>The number of names on the left must match the number of items in the tuple.</p>\n<p>A list of tuples is a common way to hold records, and a <code>for</code> loop can unpack each one as it goes:</p>\n<pre><code>holdings = [(\"AAPL\", 10), (\"MSFT\", 5)]\n\nfor symbol, shares in holdings:\n    print(symbol, shares)</code></pre>",
+     "title": "Tuples",
+     "text": "<p>A <strong>tuple</strong> is like a list but <strong>immutable</strong>: once created it cannot be changed. It is written with round brackets. Use one for a fixed group of related values, such as a day's open, high, low and close.</p>\n<pre><code>ohlc_prices = (120.34, 122.00, 119.50, 121.45)\nprint(ohlc_prices[1])      # 122.0, the high</code></pre>\n<p>You read items by position exactly as with a list, but you cannot change them:</p>\n<pre><code>stock_info = (\"AAPL\", \"Apple Inc.\", 150.75)\nstock_info[2] = 151.00      # TypeError: tuples cannot be changed</code></pre>\n<p>That is the point of a tuple: a record that should stay as it is. To \"change\" one you build a new tuple.</p>\n<p>A tuple can be <strong>unpacked</strong> into separate variables in one line:</p>\n<pre><code>symbol, name, price = stock_info</code></pre>\n<p>The number of names on the left must match the number of items in the tuple.</p>\n<p>A list of tuples is a common way to hold records, and a <code>for</code> loop can unpack each one as it goes:</p>\n<pre><code>holdings = [(\"AAPL\", 10), (\"MSFT\", 5)]\n\nfor symbol, shares in holdings:\n    print(symbol, shares)</code></pre>",
      "problems": [
+      {
+       "id": "collections.tuples.ohlc",
+       "title": "A day's prices",
+       "prompt": "<p>Create a tuple called <code>ohlc</code> holding a day's open, high, low and close in that order: <code>50.0</code>, <code>52.5</code>, <code>49.25</code>, <code>51.0</code>.</p>\n<p>Then create <code>day_range</code>, the high minus the low, reading both values from the tuple.</p>",
+       "hints": [
+        "Tuples use round brackets.",
+        "The high is at position 1 and the low at position 2."
+       ],
+       "solution": "ohlc = (50.0, 52.5, 49.25, 51.0)\nday_range = ohlc[1] - ohlc[2]\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"ohlc\", (50.0, 52.5, 49.25, 51.0))\nexpect(uses(\"Subscript\"), \"Read the high and low from the tuple by position, e.g. `ohlc[1]`.\")\nexpect_var(\"day_range\", 3.25)\n"
+      },
       {
        "id": "collections.tuples.unpack",
        "title": "Unpack a quote",
@@ -1215,9 +1349,24 @@
     },
     {
      "id": "dicts",
-     "title": "Working with dictionaries",
-     "text": "<p>Dictionaries are mutable collections of key: value pairs.</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nstock_prices[\"AAPL\"]              # read:    150.75\nstock_prices[\"GOOGL\"] = 2820.00   # modify an existing key\nstock_prices[\"AMZN\"] = 3400.00    # add a new key (same syntax)\ndel stock_prices[\"MSFT\"]          # remove a key</code></pre>\n<p>Looking up a key that isn't there raises a <code>KeyError</code>. Test first with <code>in</code>:</p>\n<pre><code>if \"TSLA\" in stock_prices:\n    print(stock_prices[\"TSLA\"])</code></pre>\n<p><code>len(stock_prices)</code> gives the number of pairs, and <code>for symbol, price in stock_prices.items():</code> loops over them. <code>stock_prices.keys()</code> and <code>stock_prices.values()</code> give just the keys or just the values, so <code>sum(stock_prices.values())</code> adds up all the prices.</p>",
+     "title": "Dictionaries",
+     "text": "<p>A <strong>dictionary</strong> (<code>dict</code>) stores <strong>key: value</strong> pairs inside curly brackets. Instead of looking an item up by position, you look it up by its key. Dictionaries are ideal for related information such as symbols and their prices.</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nstock_prices[\"AAPL\"]              # read:    150.75\nstock_prices[\"GOOGL\"] = 2820.00   # modify an existing key\nstock_prices[\"AMZN\"] = 3400.00    # add a new key (same syntax)\ndel stock_prices[\"MSFT\"]          # remove a key</code></pre>\n<p>Looking up a key that isn't there raises a <code>KeyError</code>. Test first with <code>in</code>:</p>\n<pre><code>if \"TSLA\" in stock_prices:\n    print(stock_prices[\"TSLA\"])</code></pre>\n<p><code>len(stock_prices)</code> gives the number of pairs, and <code>for symbol, price in stock_prices.items():</code> loops over them. <code>stock_prices.keys()</code> and <code>stock_prices.values()</code> give just the keys or just the values, so <code>sum(stock_prices.values())</code> adds up all the prices.</p>",
      "problems": [
+      {
+       "id": "collections.dicts.create",
+       "title": "Look up a price",
+       "prompt": "<p>Create a dictionary called <code>stock_prices</code> with these symbols and prices:</p>\n<ul><li><code>BHP</code> at 45.5</li><li><code>CBA</code> at 110.25</li><li><code>WES</code> at 62.0</li></ul>\n<p>Then create <code>cba_price</code> by looking up <code>\"CBA\"</code> in the dictionary.</p>",
+       "hints": [
+        "The pattern is <code>{\"KEY\": value, \"KEY2\": value2}</code>.",
+        "Look up with square brackets: <code>stock_prices[\"CBA\"]</code>."
+       ],
+       "solution": "stock_prices = {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0}\ncba_price = stock_prices[\"CBA\"]\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "",
+       "variants": [],
+       "check": "expect_var(\"stock_prices\", {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0})\nexpect(uses(\"Subscript\"), 'Look the price up with `stock_prices[\"CBA\"]`.')\nexpect_var(\"cba_price\", 110.25)\n"
+      },
       {
        "id": "collections.dicts.update",
        "title": "Update the price board",
@@ -1250,7 +1399,7 @@
        "variants": [
         "stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.5}\nsymbol = \"GOOGL\""
        ],
-       "check": "want = given[\"stock_prices\"].get(given[\"symbol\"])\nexpect(\"price\" in ns, \"I couldn't find a variable called `price`.\")\nexpect(ns[\"price\"] == want and type(ns[\"price\"]) is type(want), \"`price` doesn't have the right value for this symbol.\")\n"
+       "check": "want = given[\"stock_prices\"].get(given[\"symbol\"])\nvalue = var(\"price\")\nif isinstance(value, str) and value.strip().lower() == \"none\":\n    fail(\"`price` is the text 'None', in quotes. Python's value for nothing-here is `None`, written without quotes.\")\nexpect(value == want and type(value) is type(want), f\"`price` should be {want!r} for this symbol, but it is {value!r}.\")\n"
       },
       {
        "id": "collections.dicts.top",
@@ -1273,9 +1422,26 @@
     },
     {
      "id": "sets",
-     "title": "Working with sets",
-     "text": "<p>Sets hold unique items, with no order.</p>\n<pre><code>stock_symbols = {\"AAPL\", \"GOOGL\", \"MSFT\"}\n\nstock_symbols.add(\"AMZN\")\nstock_symbols.remove(\"MSFT\")</code></pre>\n<p>Sets are the right tool when you care about <em>membership</em>: what is in a group, and how two groups overlap.</p>\n<pre><code>a = {\"AAPL\", \"GOOGL\", \"MSFT\"}\nb = {\"AMZN\", \"GOOGL\", \"MSFT\"}\n\na.union(b)            # in either:        {'AAPL', 'GOOGL', 'MSFT', 'AMZN'}\na.intersection(b)     # in both:          {'GOOGL', 'MSFT'}\na.difference(b)       # in a but not b:   {'AAPL'}</code></pre>\n<p>Use <code>set(some_list)</code> to turn a list into a set first.</p>",
+     "title": "Sets",
+     "text": "<p>A <strong>set</strong> is an unordered collection of <strong>unique</strong> items, written in curly brackets without keys. Adding something that is already there has no effect, and because a set has no order, you cannot ask for item <code>[0]</code>.</p>\n<pre><code>stock_symbols = {\"AAPL\", \"GOOGL\", \"MSFT\"}\n\nstock_symbols.add(\"AMZN\")\nstock_symbols.remove(\"MSFT\")</code></pre>\n<p><code>set()</code> turns a list into a set, which removes any duplicates:</p>\n<pre><code>trades = [\"AAPL\", \"MSFT\", \"AAPL\"]\nprint(set(trades))         # {'AAPL', 'MSFT'} (the order may vary)\nprint(len(set(trades)))    # 2</code></pre>\n<p>Sets are the right tool when you care about <em>membership</em>: what is in a group, and how two groups overlap.</p>\n<pre><code>a = {\"AAPL\", \"GOOGL\", \"MSFT\"}\nb = {\"AMZN\", \"GOOGL\", \"MSFT\"}\n\na.union(b)            # in either:        {'AAPL', 'GOOGL', 'MSFT', 'AMZN'}\na.intersection(b)     # in both:          {'GOOGL', 'MSFT'}\na.difference(b)       # in a but not b:   {'AAPL'}</code></pre>",
      "problems": [
+      {
+       "id": "collections.sets.count",
+       "title": "How many different stocks?",
+       "prompt": "<p><code>trades</code> lists the symbol of every trade made today, with repeats.</p>\n<p>Create <code>symbols_traded</code>, a set of the different symbols traded, and <code>n_symbols</code>, how many different symbols there are.</p>",
+       "hints": [
+        "<code>set(trades)</code> builds a set from the list.",
+        "<code>len(...)</code> counts the items in a set."
+       ],
+       "solution": "symbols_traded = set(trades)\nn_symbols = len(symbols_traded)\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "trades = [\"AAPL\", \"MSFT\", \"AAPL\", \"TSLA\", \"MSFT\", \"AAPL\"]",
+       "variants": [
+        "trades = [\"BHP\", \"BHP\", \"CBA\", \"RIO\", \"WES\", \"CBA\", \"NAB\"]"
+       ],
+       "check": "expect_var(\"symbols_traded\", set(given[\"trades\"]), set)\nexpect_var(\"n_symbols\", len(set(given[\"trades\"])), int)\n"
+      },
       {
        "id": "collections.sets.unique",
        "title": "All the symbols",
@@ -1313,6 +1479,64 @@
      ]
     },
     {
+     "id": "comprehensions",
+     "title": "List comprehensions",
+     "text": "<p>A <strong>list comprehension</strong> builds a new list from an existing collection in a single line. Compare the loop you wrote earlier with the comprehension that does the same job:</p>\n<pre><code>returns_pct = []\nfor r in returns:\n    returns_pct.append(r * 100)\n\nreturns_pct = [r * 100 for r in returns]      # the same, as a comprehension</code></pre>\n<p>Read it as \"r times 100, for each r in returns\". The expression at the front says what goes into the new list; the <code>for</code> part says where the items come from.</p>\n<p>An <code>if</code> at the end keeps only the items that pass a test:</p>\n<pre><code>big_moves = [r for r in returns if abs(r) &gt; 0.02]</code></pre>\n<p>Comprehensions work over any collection, including a dictionary's <code>.items()</code>:</p>\n<pre><code>expensive = [symbol for symbol, price in prices.items() if price &gt; 1000]</code></pre>\n<p>Use a comprehension when the result fits on one readable line. When the logic needs several steps, an ordinary loop is clearer.</p>",
+     "problems": [
+      {
+       "id": "collections.comprehensions.percent",
+       "title": "Returns as percentages",
+       "prompt": "<p><code>returns</code> holds daily returns as fractions (0.0125 means 1.25%). Using a list comprehension, create <code>returns_pct</code>, the same returns multiplied by 100.</p>",
+       "hints": [
+        "The pattern is <code>[expression for item in collection]</code>.",
+        "<code>[r * 100 for r in returns]</code>"
+       ],
+       "solution": "returns_pct = [r * 100 for r in returns]\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "returns = [0.0125, -0.004, 0.021, 0.0]",
+       "variants": [
+        "returns = [0.5, -0.25]"
+       ],
+       "check": "expect_uses(\"ListComp\", \"Build the list with a comprehension: `[... for r in returns]`.\")\nexpect_var(\"returns_pct\", [r * 100 for r in given[\"returns\"]], list)\n"
+      },
+      {
+       "id": "collections.comprehensions.filter",
+       "title": "Prices above a threshold",
+       "prompt": "<p>Using a list comprehension with an <code>if</code>, create <code>above</code>, a list of the given <code>prices</code> that are greater than <code>threshold</code>, in their original order. Then create <code>n_above</code>, how many there are.</p>",
+       "hints": [
+        "Add the test after the <code>for</code> part: <code>[p for p in prices if p &gt; threshold]</code>.",
+        "<code>len(above)</code> counts them."
+       ],
+       "solution": "above = [p for p in prices if p > threshold]\nn_above = len(above)\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "prices = [150.75, 153.3, 149.5, 155.0, 157.25]\nthreshold = 152.0",
+       "variants": [
+        "prices = [10.0, 9.5, 12.25, 8.0]\nthreshold = 9.75"
+       ],
+       "check": "expect_uses(\"ListComp\", \"Build `above` with a comprehension: `[p for p in prices if ...]`.\")\nwant = [p for p in given[\"prices\"] if p > given[\"threshold\"]]\nexpect_var(\"above\", want, list)\nexpect_var(\"n_above\", len(want), int)\n"
+      },
+      {
+       "id": "collections.comprehensions.fromdict",
+       "title": "Pick symbols from a dictionary",
+       "prompt": "<p><code>prices</code> maps symbols to prices. Using a list comprehension over <code>prices.items()</code>, create <code>expensive</code>, a list of the <strong>symbols</strong> whose price is above <code>limit</code>, in the dictionary's order.</p>",
+       "hints": [
+        "<code>for symbol, price in prices.items()</code> unpacks each pair.",
+        "Put <code>symbol</code> at the front, and <code>if price &gt; limit</code> at the end."
+       ],
+       "solution": "expensive = [symbol for symbol, price in prices.items() if price > limit]\n",
+       "kind": "code",
+       "starter": "",
+       "setup": "prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.5, \"MSFT\": 299.0, \"AMZN\": 3400.0}\nlimit = 1000.0",
+       "variants": [
+        "prices = {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0}\nlimit = 50.0"
+       ],
+       "check": "expect_uses(\"ListComp\", \"Build `expensive` with a comprehension over `prices.items()`.\")\nexpect_var(\"expensive\", [s for s, p in given[\"prices\"].items() if p > given[\"limit\"]], list)\n"
+      }
+     ]
+    },
+    {
      "id": "challenge",
      "title": "Module challenge: value a portfolio",
      "text": "<p>Choosing the right collection is half the work:</p>\n<ul><li><strong>list</strong>: an ordered series that may change, such as prices over time</li><li><strong>tuple</strong>: a fixed record, such as (symbol, shares)</li><li><strong>dictionary</strong>: looking things up by name, such as price by symbol</li><li><strong>set</strong>: unique items and membership</li></ul>\n<p>Real data usually combines them. This challenge uses a list of tuples and two dictionaries.</p>",
@@ -1345,6 +1569,8 @@
    "title": "Functions",
    "source": "6_working_with_functions.ipynb",
    "track": "python",
+   "source_note": "the notebook",
+   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/6_working_with_functions.ipynb",
    "intro": "<p>A <strong>function</strong> is a reusable block of code that performs one task. Functions let you write a calculation once, give it a name, and use it wherever you need it. Financial models are built out of them: in this module you will write functions to value a bond and price an option.</p>",
    "concepts": [
     {
@@ -1409,7 +1635,7 @@
     {
      "id": "bond",
      "title": "A function that values a bond",
-     "text": "<p>The market-standard bond formula gives the present value of a bond's coupons plus the present value of its face value:</p>\n<pre><code>PV = C * (1 - (1 + r) ** -n) / r + F / (1 + r) ** n</code></pre>\n<ul><li><code>C</code> is the annual coupon payment (the fixed interest the bond pays each year)</li><li><code>r</code> is the discount rate (the yield to maturity: the return investors currently require)</li><li><code>n</code> is the number of years to maturity</li><li><code>F</code> is the face value (the lump sum repaid when the bond matures)</li></ul>\n<p>A function is the natural home for a formula like this: write it once, test it, then value any bond with a single call. Remember that \"to the power of\" is <code>**</code> in Python, and that the exponent can be negative: <code>(1 + r) ** -n</code>.</p>",
+     "text": "<p>The market-standard bond formula gives the <strong>present value</strong> of a bond's coupons plus the present value of its face value. (A present value is what a future payment is worth today: each payment is scaled down by the interest it could have earned in the meantime.)</p>\n<pre><code>PV = C * (1 - (1 + r) ** -n) / r + F / (1 + r) ** n</code></pre>\n<ul><li><code>C</code> is the annual coupon payment (the fixed interest the bond pays each year)</li><li><code>r</code> is the discount rate (the yield to maturity: the return investors currently require)</li><li><code>n</code> is the number of years to maturity</li><li><code>F</code> is the face value (the lump sum repaid when the bond matures)</li></ul>\n<p>A function is the natural home for a formula like this: write it once, test it, then value any bond with a single call. Remember that \"to the power of\" is <code>**</code> in Python, and that the exponent can be negative: <code>(1 + r) ** -n</code>.</p>",
      "problems": [
       {
        "id": "functions.bond.value",
@@ -1491,7 +1717,7 @@
     {
      "id": "multiple",
      "title": "Returning more than one value",
-     "text": "<p>A function can return several values by separating them with commas. They come back as a tuple, which the caller can unpack:</p>\n<pre><code>def min_and_max(values):\n    return min(values), max(values)\n\nlow, high = min_and_max([3, 9, 4])</code></pre>\n<p>Notebook 6 uses this for the Black-Scholes model, the standard formula for pricing an <strong>option</strong>: a contract giving the right to buy a share (a <em>call</em>) at a fixed <em>strike</em> price on a future date. The model gives the option's price and its <strong>delta</strong>, how much that price moves when the share price moves by $1. You don't need to follow the maths to write the function: treat the formula as a recipe. In Python it is:</p>\n<pre><code>d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))\nd2 = d1 - sigma * math.sqrt(T)\nprice = S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)\ndelta = norm.cdf(d1)</code></pre>\n<p><code>norm.cdf(x)</code> is the cumulative standard normal distribution, written <code>N(x)</code> in textbooks: the probability that a standard normal variable is below <code>x</code>. The pieces come from two libraries:</p>\n<pre><code>import math\nfrom scipy.stats import norm\n\nmath.log(x)      # natural logarithm\nmath.sqrt(x)     # square root\nmath.exp(x)      # e to the power of x\nnorm.cdf(x)      # N(x)</code></pre>\n<p><code>scipy</code> is a large library, so the first time you run code that imports it the app takes a little while to download it.</p>",
+     "text": "<p>A function can return several values by separating them with commas. They come back as a tuple, which the caller can unpack:</p>\n<pre><code>def min_and_max(values):\n    return min(values), max(values)\n\nlow, high = min_and_max([3, 9, 4])</code></pre>\n<p>Notebook 6 uses this for the Black-Scholes model, the standard formula for pricing an <strong>option</strong>: a contract giving the right to buy a share (a <em>call</em>) at a fixed <em>strike</em> price on a future date. The model gives the option's price and its <strong>delta</strong>, how much that price moves when the share price moves by $1. You don't need to follow the maths to write the function: treat the formula as a recipe. In Python it is:</p>\n<pre><code>d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))\nd2 = d1 - sigma * math.sqrt(T)\nprice = S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)\ndelta = norm.cdf(d1)</code></pre>\n<p><code>norm.cdf(x)</code> is the cumulative standard normal distribution, written <code>N(x)</code> in textbooks: the probability that a standard normal variable is below <code>x</code>. The pieces come from two libraries:</p>\n<pre><code>import math\nfrom scipy.stats import norm     # take just norm out of the scipy.stats library\n\nmath.log(x)      # natural logarithm\nmath.sqrt(x)     # square root\nmath.exp(x)      # e to the power of x\nnorm.cdf(x)      # N(x)</code></pre>\n<p>This <code>from ... import ...</code> form brings one name out of a library, so you write <code>norm.cdf</code> rather than <code>scipy.stats.norm.cdf</code>. <code>norm.cdf</code> gives back a numpy number, which prints as <code>np.float64(0.7279)</code>; it behaves like an ordinary float.</p>\n<p><code>scipy</code> is a large library, so the first time you run code that imports it the app takes a little while to download it.</p>",
      "problems": [
       {
        "id": "functions.multiple.range",
@@ -1523,7 +1749,7 @@
        "starter": "import math\nfrom scipy.stats import norm",
        "setup": "",
        "variants": [],
-       "check": "from statistics import NormalDist\nN = NormalDist().cdf\ndef bs(S, X, T, r, sigma):\n    d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return S * N(d1) - X * math.exp(-r * T) * N(d2), N(d1)\nfor args in [(100, 95, 1, 0.05, 0.2), (50, 60, 0.5, 0.03, 0.35), (120.0, 100.0, 2, 0.0, 0.25)]:\n    got = call(\"black_scholes_call\", *args)\n    expect(isinstance(got, tuple) and len(got) == 2,\n           \"`black_scholes_call` should return two values: the call price and the delta.\")\n    price, delta = bs(*args)\n    label = \", \".join(str(a) for a in args)\n    expect(approx(float(got[0]), price, 1e-5), f\"The call price for `black_scholes_call({label})` should be about {price:.4f}, but yours is {float(got[0]):.4f}.\")\n    expect(approx(float(got[1]), delta, 1e-5), f\"The delta for `black_scholes_call({label})` should be about {delta:.4f}, but yours is {float(got[1]):.4f}.\")\nprice, delta = bs(100, 95, 1, 0.05, 0.2)\nexpect(approx(float(var(\"call_price\")), price, 1e-5), \"`call_price` doesn't hold the price of the option described.\")\nexpect(approx(float(var(\"delta\")), delta, 1e-5), \"`delta` doesn't hold the delta of the option described.\")\n"
+       "check": "from statistics import NormalDist\nN = NormalDist().cdf\ndef bs(S, X, T, r, sigma):\n    d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return S * N(d1) - X * math.exp(-r * T) * N(d2), N(d1)\nfor args in [(100, 95, 1, 0.05, 0.2), (50, 60, 0.5, 0.03, 0.35), (120.0, 100.0, 2, 0.0, 0.25)]:\n    got = call(\"black_scholes_call\", *args)\n    expect(isinstance(got, tuple) and len(got) == 2,\n           \"`black_scholes_call` should return two values: the call price and the delta.\")\n    price, delta = bs(*args)\n    label = \", \".join(str(a) for a in args)\n    expect(approx(float(got[0]), price, 1e-5), f\"The call price for `black_scholes_call({label})` should be about {price:.4f}, but yours is {float(got[0]):.4f}.\")\n    expect(approx(float(got[1]), delta, 1e-5), f\"The delta for `black_scholes_call({label})` should be about {delta:.4f}, but yours is {float(got[1]):.4f}.\")\nprice, delta = bs(100, 95, 1, 0.05, 0.2)\ncp = var(\"call_price\")\nexpect(not isinstance(cp, tuple), \"`call_price` holds both returned values, as a tuple. Unpack them into two names: \"\n                                  \"`call_price, delta = black_scholes_call(...)`.\")\nexpect(isinstance(cp, (int, float)) or hasattr(cp, \"__float__\"), f\"`call_price` should be a number, but it is {type(cp).__name__}.\")\nexpect(approx(float(cp), price, 1e-5), \"`call_price` doesn't hold the price of the option described.\")\nd = var(\"delta\")\nexpect(isinstance(d, (int, float)) or hasattr(d, \"__float__\"), f\"`delta` should be a number, but it is {type(d).__name__}.\")\nexpect(approx(float(d), delta, 1e-5), \"`delta` doesn't hold the delta of the option described.\")\n"
       }
      ]
     },
@@ -1619,12 +1845,14 @@
    "title": "The terminal",
    "source": "1_what_is_python.ipynb",
    "track": "tools",
-   "intro": "<p>The <strong>terminal</strong> is a window where you control the computer by typing commands rather than clicking. It looks austere, but it is fast, precise and repeatable, and it is how you will run Python scripts and use git throughout the course.</p>\n<p>The terminal here behaves like the one in GitHub Codespaces, the online version of the VS Code editor you will use in the course. It is a Linux terminal running <em>bash</em>, the program that reads your commands. It works on a practice folder that lives only in this page, so you cannot break anything: experiment freely, and press <strong>Reset</strong> to start a problem again.</p>",
+   "source_note": "the terminal section of notebook",
+   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/1_what_is_python.ipynb",
+   "intro": "<p>The <strong>terminal</strong> is a window where you control the computer by typing commands rather than clicking. It looks austere, but it is fast, precise and repeatable, and it is how you will run Python scripts and use git throughout the course.</p>\n<p>The terminal here behaves like the one you will use in the course, which runs in your browser through a service called GitHub Codespaces. (It is a Linux terminal, and the program that reads your commands is called <em>bash</em>; neither name matters yet.) It works on a practice folder that lives only in this page, so you cannot break anything: experiment freely, and press <strong>Reset</strong> to start a problem again.</p>",
    "concepts": [
     {
      "id": "where",
      "title": "Where am I, and what's here?",
-     "text": "<p>A terminal is always \"in\" one folder, called the <strong>working directory</strong>. (Folder and directory mean the same thing.) The <strong>prompt</strong> shows where you are and waits for a command:</p>\n<pre><code>~/finma $</code></pre>\n<p><code>~</code> is shorthand for your <strong>home folder</strong>, here <code>/home/student</code>. Type a command after the <code>$</code> and press Enter.</p>\n<ul><li><code>pwd</code> (<em>print working directory</em>) shows the full path of the folder you are in</li><li><code>ls</code> (<em>list</em>) shows the files and folders it contains</li><li><code>ls -a</code> shows <em>all</em> of them, including <strong>hidden</strong> ones, whose names start with a dot</li></ul>\n<p><code>-a</code> is an <strong>option</strong> (or <em>flag</em>): a short code after the command that changes how it behaves. In <code>ls -a</code>, the entries <code>.</code> and <code>..</code> stand for \"this folder\" and \"the folder above\".</p>\n<p>The <strong>Files</strong> panel beside the terminal shows the same folder as a picture, and updates as you work.</p>",
+     "text": "<p>A terminal is always \"in\" one folder, called the <strong>working directory</strong>. (Folder and directory mean the same thing.) The <strong>prompt</strong> shows where you are and waits for a command:</p>\n<pre><code>student ~/finma $</code></pre>\n<p><code>student</code> is your user name and <code>~/finma</code> is the folder you are in. <code>~</code> is shorthand for your <strong>home folder</strong>, here <code>/home/student</code>. Type a command after the <code>$</code> and press Enter.</p>\n<ul><li><code>pwd</code> (<em>print working directory</em>) shows the full path of the folder you are in</li><li><code>ls</code> (<em>list</em>) shows the files and folders it contains</li><li><code>ls -a</code> shows <em>all</em> of them, including <strong>hidden</strong> ones, whose names start with a dot</li></ul>\n<p><code>-a</code> is an <strong>option</strong> (or <em>flag</em>): a short code after the command that changes how it behaves. In <code>ls -a</code>, the entries <code>.</code> and <code>..</code> stand for \"this folder\" and \"the folder above\".</p>\n<p>The <strong>Files</strong> panel beside the terminal shows the same folder as a picture, and updates as you work.</p>",
      "problems": [
       {
        "id": "terminal.where.look",
@@ -1944,10 +2172,17 @@
        },
        "checks": [
         [
+         "missing",
+         "~/finma/watchlist.txt",
+         {
+          "msg": "`watchlist.txt` is in the `finma` folder, but the instruction says inside the `data` folder. Move it there with `mv`."
+         }
+        ],
+        [
          "is_file",
          "~/finma/data/watchlist.txt",
          {
-          "msg": "Not yet. Read `todo.txt` with `cat todo.txt` and do exactly what it says."
+          "msg": "I couldn't find `data/watchlist.txt`. Read `todo.txt` with `cat todo.txt` and do exactly what it says."
          }
         ]
        ],
@@ -2364,7 +2599,7 @@
     {
      "id": "unstuck",
      "title": "Getting unstuck",
-     "text": "<p>Sooner or later the terminal will seem to freeze: no prompt, and nothing you type works. Almost always it is simply waiting for something. The way out is nearly always the same:</p>\n<p><strong>Ctrl+C</strong> stops whatever is running and gives you the prompt back. (Hold Ctrl and press C. There is also a Ctrl+C button above the terminal.)</p>\n<p>Common ways to get stuck:</p>\n<ul><li>a command that is waiting for input, such as <code>cat</code> with no file name</li><li>an unfinished quote: the prompt changes to <code>&gt;</code> because the terminal is waiting for the closing <code>\"</code></li><li>the Python prompt <code>&gt;&gt;&gt;</code>, which you get by typing <code>python</code> alone. Ctrl+C does not leave it; type <code>exit()</code> instead.</li></ul>\n<p>The other skill is reading error messages. <code>No such file or directory</code> means exactly that: the path you typed doesn't exist <em>from where you are</em>. Check where you are with <code>pwd</code> and what is there with <code>ls</code>.</p>",
+     "text": "<p>Sooner or later the terminal will seem to freeze: no prompt, and nothing you type works. Almost always it is simply waiting for something. The way out is nearly always the same:</p>\n<p><strong>Ctrl+C</strong> stops whatever is running and gives you the prompt back. (Hold Ctrl and press C. There is also a Ctrl+C button above the terminal.)</p>\n<p>Common ways to get stuck:</p>\n<ul><li>a command that is waiting for input, such as <code>cat</code> with no file name</li><li>an unfinished quote: the prompt changes to <code>&gt;</code> because the terminal is waiting for the closing <code>\"</code></li><li>the Python prompt <code>&gt;&gt;&gt;</code>, which you get by typing <code>python</code> alone. Ctrl+C does not leave it; type <code>exit()</code> instead.</li><li>on a real computer, commands with long output such as <code>git log</code> show it one page at a time and wait, with a <code>:</code> at the bottom. Press <code>q</code> to get the prompt back. The practice terminal prints everything at once.</li></ul>\n<p>The other skill is reading error messages. <code>No such file or directory</code> means exactly that: the path you typed doesn't exist <em>from where you are</em>. Check where you are with <code>pwd</code> and what is there with <code>ls</code>.</p>",
      "problems": [
       {
        "id": "terminal.unstuck.ctrlc",
@@ -2643,7 +2878,9 @@
    "title": "Git",
    "source": "git_via_terminal/git_cheat_sheet.md",
    "track": "tools",
-   "intro": "<p><strong>Git</strong> records the history of a project as a series of snapshots, so you can see what changed, go back to an earlier version, and work alongside other people without overwriting each other. <strong>GitHub</strong> is a website that stores git repositories so they can be shared.</p>\n<p>Each problem here has a practice repository with real git inside it. Beside the terminal is a picture of the repository: its commits and branches, and which files are changed or staged. Each of those words is explained over the next few lessons; for now, just watch the picture change as you type.</p>",
+   "source_note": "",
+   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/git_via_terminal/git_cheat_sheet.md",
+   "intro": "<p><strong>Git</strong> records the history of a project as a series of snapshots, so you can see what changed, go back to an earlier version, and work alongside other people without overwriting each other. <strong>GitHub</strong> is a website that stores git repositories so they can be shared.</p>\n<p>Each problem here has a practice repository with real git inside it. Below the terminal is a picture of the repository: its commits and branches, and which files are changed or staged. Each of those words is explained over the next few lessons; for now, just watch the picture change as you type.</p>",
    "concepts": [
     {
      "id": "repo",
@@ -3024,7 +3261,7 @@
          "committed",
          "CHANGELOG.md",
          {
-          "msg": "Not yet. Read the full commit messages with `git log`, do what one of them asks, and commit it."
+          "msg": "Read the full commit messages with `git log`, do what one of them asks, and commit it."
          }
         ],
         [
@@ -3236,6 +3473,20 @@
        },
        "checks": [
         [
+         "not_committed",
+         ".env",
+         {
+          "msg": "`.env` has been committed, so the API key is now in the history. Press Reset and try again: write the `.gitignore` before you stage anything, and check `git status` before you commit."
+         }
+        ],
+        [
+         "not_committed",
+         "output/report.txt",
+         {
+          "msg": "The `output` folder has been committed. Press Reset and try again: write the `.gitignore` before you stage anything."
+         }
+        ],
+        [
          "ignored",
          ".env"
         ],
@@ -3246,20 +3497,6 @@
         [
          "committed",
          ".gitignore"
-        ],
-        [
-         "not_committed",
-         ".env",
-         {
-          "msg": "`.env` has been committed. Press Reset and try again: write the `.gitignore` before you stage anything."
-         }
-        ],
-        [
-         "not_committed",
-         "output/report.txt",
-         {
-          "msg": "The `output` folder has been committed. Press Reset and try again."
-         }
         ]
        ],
        "repo": "~/portfolio-tools"
@@ -3397,7 +3634,7 @@
     {
      "id": "merge",
      "title": "Merging",
-     "text": "<p>When the work on a branch is ready, you <strong>merge</strong> it into <code>main</code>. Switch to the branch you want to bring the work <em>into</em>, then name the branch to bring in:</p>\n<pre><code>git switch main\ngit merge risk-tools</code></pre>\n<p>Two things can happen.</p>\n<ul><li><strong>Fast-forward.</strong> If <code>main</code> hasn't changed since the branch was created, git simply moves the <code>main</code> label forward to the branch's latest commit.</li><li><strong>Merge commit.</strong> If both branches have new commits, git combines them and records a new commit with two parents, joining the two lines of history.</li></ul>\n<p>After merging, the branch has done its job and can be deleted with <code>git branch -d risk-tools</code>. Its commits are safe: they are part of <code>main</code> now.</p>",
+     "text": "<p>When the work on a branch is ready, you <strong>merge</strong> it into <code>main</code>. Switch to the branch you want to bring the work <em>into</em>, then name the branch to bring in:</p>\n<pre><code>git switch main\ngit merge risk-tools</code></pre>\n<p>Two things can happen.</p>\n<ul><li><strong>Fast-forward.</strong> If <code>main</code> hasn't changed since the branch was created, git simply moves the <code>main</code> label forward to the branch's latest commit.</li><li><strong>Merge commit.</strong> If both branches have new commits, git combines them and records a new commit with two parents, joining the two lines of history. Git reports this as <code>Merge made by the 'ort' strategy.</code>: \"ort\" is just the name of its merging method.</li></ul>\n<p>After merging, the branch has done its job and can be deleted with <code>git branch -d risk-tools</code>. Its commits are safe: they are part of <code>main</code> now.</p>",
      "problems": [
       {
        "id": "git.merge.ff",

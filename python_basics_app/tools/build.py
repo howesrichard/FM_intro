@@ -98,6 +98,9 @@ def validate(modules):
                 seen.add(key)
 
 
+# Where the course materials live; each module's source is linked to its page there.
+COURSE_URL = "https://github.com/howesrichard/FM_intro/blob/main/"
+
 TRACKS = [
     {"id": "python", "title": "Python basics", "note": ""},
     {"id": "tools", "title": "Terminal and Git", "note": "Recommended after Python basics"},
@@ -120,6 +123,8 @@ def build():
     for m in modules:
         data.append({
             "id": m["id"], "title": m["title"], "source": m["source"], "track": m["track"],
+            "source_note": m.get("source_note") or ("the notebook" if m["source"].endswith(".ipynb") else ""),
+            "source_url": COURSE_URL + m["source"],
             "intro": markdown(m["intro"]),
             "concepts": [{
                 "id": c["id"], "title": c["title"], "text": markdown(c["text"]),

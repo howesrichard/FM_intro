@@ -19,15 +19,16 @@ def files(extra=None, without=()):
 
 
 MODULE = module(
-    "terminal", "The terminal", "1_what_is_python.ipynb", track="tools", intro="""
+    "terminal", "The terminal", "1_what_is_python.ipynb", track="tools", source_note="the terminal section of notebook", intro="""
 The **terminal** is a window where you control the computer by typing commands rather than
 clicking. It looks austere, but it is fast, precise and repeatable, and it is how you will run
 Python scripts and use git throughout the course.
 
-The terminal here behaves like the one in GitHub Codespaces, the online version of the VS Code
-editor you will use in the course. It is a Linux terminal running *bash*, the program that
-reads your commands. It works on a practice folder that lives only in this page, so you cannot
-break anything: experiment freely, and press **Reset** to start a problem again.
+The terminal here behaves like the one you will use in the course, which runs in your browser
+through a service called GitHub Codespaces. (It is a Linux terminal, and the program that reads
+your commands is called *bash*; neither name matters yet.) It works on a practice folder that
+lives only in this page, so you cannot break anything: experiment freely, and press **Reset**
+to start a problem again.
 """,
     concepts=[
         concept("where", "Where am I, and what's here?", """
@@ -35,11 +36,11 @@ A terminal is always "in" one folder, called the **working directory**. (Folder 
 mean the same thing.) The **prompt** shows where you are and waits for a command:
 
 ```
-~/finma $
+student ~/finma $
 ```
 
-`~` is shorthand for your **home folder**, here `/home/student`. Type a command after the
-`$` and press Enter.
+`student` is your user name and `~/finma` is the folder you are in. `~` is shorthand for your
+**home folder**, here `/home/student`. Type a command after the `$` and press Enter.
 
 - `pwd` (*print working directory*) shows the full path of the folder you are in
 - `ls` (*list*) shows the files and folders it contains
@@ -157,7 +158,8 @@ These commands only *show* a file; they never change it.
 The file `todo.txt` contains an instruction. Read it with `cat`, then do what it says.
 """,
                  files=files({"finma/todo.txt": "Create an empty file called watchlist.txt inside the data folder.\n"}), cwd="~/finma",
-                 checks=[["is_file", "~/finma/data/watchlist.txt", {"msg": "Not yet. Read `todo.txt` with `cat todo.txt` and do exactly what it says."}]],
+                 checks=[["missing", "~/finma/watchlist.txt", {"msg": "`watchlist.txt` is in the `finma` folder, but the instruction says inside the `data` folder. Move it there with `mv`."}],
+                         ["is_file", "~/finma/data/watchlist.txt", {"msg": "I couldn't find `data/watchlist.txt`. Read `todo.txt` with `cat todo.txt` and do exactly what it says."}]],
                  solution=["cat todo.txt", "touch data/watchlist.txt"],
                  hints=["`cat todo.txt` shows the instruction.", "You already know the command that creates an empty file."]),
             task("head", "Peek at a data file", """
@@ -311,6 +313,9 @@ Common ways to get stuck:
   closing `"`
 - the Python prompt `>>>`, which you get by typing `python` alone. Ctrl+C does not leave it;
   type `exit()` instead.
+- on a real computer, commands with long output such as `git log` show it one page at a time
+  and wait, with a `:` at the bottom. Press `q` to get the prompt back. The practice terminal
+  prints everything at once.
 
 The other skill is reading error messages. `No such file or directory` means exactly that:
 the path you typed doesn't exist *from where you are*. Check where you are with `pwd` and
