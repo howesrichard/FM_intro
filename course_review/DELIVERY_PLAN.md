@@ -440,6 +440,61 @@ well below the 22 to 34 minutes of A.4, so the cut order matters.
 illustration in notebook 6 section 4 (3); notebook 3 section 5 (4). Notebook 3 section 6 is no longer
 on the list, because Lab 1 uses `Portfolio`. Do not cut the lab, the hands-on steps or the AI session.
 
+**SECOND ADDENDUM to B.2 (24 December 2026, after the second verification of the Day 3 refit): the
+final Day 3 run sheet.** It replaces the run sheet, the totals and the cut order of the addendum
+above. Notebook numbers are the new ones (1 to 6). Why it changed: the second verification found that
+7 minutes of buffer were too few, with none in Blocks 1 and 4. Nine passages that nothing later in
+class depends on moved from Part A to Part B: notebook 1, the chart in section 3 (now G1), and "A slip
+to avoid" with the factor charts in section 5 (G8); notebook 2, the deliberate error in section 7
+(G2); notebook 3, the solver-against-formula check in section 4 (G5) and the polymorphism
+demonstration in section 5 (G6; the heading and a definition stay in class); notebook 5, the forward
+chart and "Reading the curve" in section 6 (G4); notebook 6, the zero-shift check and two-curve chart
+in section 1 (G2), "DV01 adds up" in section 2 (G3) and the balance-sheet illustration in section 4
+(G4).
+
+| Time | Min | Type | Content |
+|---|---|---|---|
+| 09:00 | 15 | O | Quiz on Day 2. Outcomes |
+| 09:15 | 20 | W 15, L 5 | Notebook 1, sections 1 to 5 |
+| 09:35 | 5 | H | Notebook 1, exercise 1 |
+| 09:40 | 19 | W 11, L 6, H 2 | Notebook 1, sections 6 to 8, ending with a hands-on interpolation |
+| 09:59 | 27 | W | Notebook 2, sections 1 to 4 |
+| 10:26 | 4 | B | |
+| 10:45 | 9 | W | Notebook 2, sections 5 and 6 |
+| 10:54 | 21 | H | Notebook 2, exercises 1 to 3 (the `Holding` class) |
+| 11:15 | 11 | W 7, L 4 | Notebook 2, sections 7 and 8 |
+| 11:26 | 25 | W 23, H 2 | Notebook 3, sections 1 to 3, with a hands-on bill |
+| 11:51 | 13 | W 8, H 5 | Notebook 3, section 4 (participants write the price-gap function) |
+| 12:04 | 5 | L | Notebook 3, sections 5 and 6 |
+| 12:09 | 11 | W | Notebook 4, section 1 (`ZeroCurve` and its six rules, a demonstration) |
+| 12:20 | 10 | B | If not needed, go on into notebook 4, section 2 |
+| 13:30 | 35 | LAB | Day 3 Lab 1, steps 0 to 3 |
+| 14:05 | 13 | W | Notebook 4, sections 2 and 3 |
+| 14:18 | 4 | H | Notebook 4, exercise 1 |
+| 14:22 | 20 | L 3, W 17 | Notebook 5, sections 1 to 5 |
+| 14:42 | 5 | H | Notebook 5, end of section 5: participants bootstrap a curve themselves |
+| 14:47 | 7 | W | Notebook 5, section 6 |
+| 14:54 | 6 | B | |
+| 15:15 | 22 | W 16, L 3, H 3 | Notebook 6, sections 1 to 4, with a hands-on DV01 |
+| 15:37 | 60 | AI | AI session 2: section 1 (14), section 2 (10, participants write a test before any code exists), exercise A (18), exercise B (10), agent demonstration (8) |
+| 16:37 | 8 | B | |
+| 16:45 | 15 | O | Wrap-up and exit ticket |
+
+**Final totals (minutes).** O 30; L 26; W 164; H 47; LAB 35; AI 60; B 28 (4, 10, 6 and 8 by block).
+Total 390. The buffer is inside the 22 to 34 minutes of A.4. Lecture is below the 36 to 56 of A.1.
+In-class minutes by notebook: 44, 68, 43, 28, 32 and 22, and 60 for the AI session.
+
+**Final cut order:** notebook 5 section 6 (7); notebook 6 section 3 (6). Do not cut notebook 3 section
+6 (Lab 1 uses `Portfolio`), the lab, the hands-on steps or the AI session.
+
+**Outcomes.** All five Day 3 outcomes are still delivered in class: 1 in notebook 1, sections 1 to 8;
+2 in notebook 2, exercises 1 to 3, notebook 3, sections 1 to 3, and Lab 1; 3 in notebook 3, section 4;
+4 in notebook 5, sections 4 to 6; 5 in notebook 6, sections 1 to 3, and AI session 2, section 2.
+
+**Elsewhere in this plan.** These figures also stand in place of the Day 3 row and the totals of B.6,
+the Day 3 slot in D.2 (13:30, now 35 minutes) and the time in the heading of E.5 (now 15:37, 60
+minutes). Those sections were left as written.
+
 ### B.3 Day 4: FM_momentum (backtesting done properly)
 
 **Outcomes.** By 17:00 a participant can:

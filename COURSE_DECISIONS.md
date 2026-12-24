@@ -31,6 +31,9 @@ recommendation was adopted because no instruction was given; the owner can overt
 | C20 | AI strand | Substantial time each day from Day 2 on using AI effectively, hands-on with GitHub Copilot in Codespaces, including agents. Supersedes the one short section per week in C15(3). | Owner (24 December 2026) |
 | C21 | Machine learning | An introduction to how machine learning works on Day 6, carried by a neural network that learns Black-Scholes prices, leading into how language models work. | Owner (24 December 2026) |
 | C22 | `FM_labs` | In scope from 24 December 2026: reviewed, kept consistent with the rebuilt days, and run against the rebuilt modules. Supersedes C2's "out of scope"; the rule that public names are not removed stays. | Owner (24 December 2026) |
+| C23 | Assessments | The assessed tasks (equity research report, momentum assignment) will be completely redone by the owner in a later session. This review leaves the assessment files as they are, updating pointers and wording only. Old solutions in public git history are accepted; no history is rewritten. | Owner (24 December 2026) |
+| C24 | Private material | Labs, solutions, instructor notes and any detail about where old solutions can be found live only in the private `fm_labs` repository (`instructor/` folder for notes). Public day repositories carry the participant-facing run sheet only. | Default (Day 3 pilot) |
+| C25 | Model use | Builders run on Opus; design, finance checking and independent verification run on the strongest model. One day is piloted before the rest. | Owner (24 December 2026) |
 
 ## FM_yield_curve (decision numbers as in its CONTENT_REVIEW.md)
 
