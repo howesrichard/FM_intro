@@ -400,6 +400,46 @@ by hand: in class the participants use `ZeroCurve` and `YieldCurve` and read the
 having written `Holding` and a child class themselves. This keeps the review's decision 1 ("OOP is
 the method, a bootstrapped curve is the product") at the cost of depth on the product.
 
+**ADDENDUM to B.2 (24 December 2026): the amended Day 3 run sheet.** Added after the independent
+verification of the Day 3 refit. It replaces the run sheet, the totals and the cut order above for
+the taught day; the rest of B.2 stands as the record of the plan. Notebook numbers here are the
+**new** ones (1 to 6): the plan's 1 and 2 are now 1, and its 3, 4, 5, 6 and 7 are now 2, 3, 4, 5
+and 6. Why it changed: notebook 4 section 1 moved before lunch, the lab needs 35 minutes, and short
+hands-on steps were added so that participants never go much longer than 30 minutes without typing something.
+
+| Time | Min | Type | Content |
+|---|---|---|---|
+| 09:00 | 15 | O | Quiz on Day 2. Outcomes |
+| 09:15 | 24 | W 18, L 6 | Notebook 1, sections 1 to 5 |
+| 09:39 | 5 | H | Notebook 1, exercise 1 |
+| 09:44 | 19 | W 11, L 6, H 2 | Notebook 1, sections 6 to 8, ending with a hands-on interpolation |
+| 10:03 | 27 | W | Notebook 2, sections 1 to 4 |
+| 10:45 | 9 | W | Notebook 2, sections 5 and 6 |
+| 10:54 | 21 | H | Notebook 2, exercises 1 to 3 (the `Holding` class) |
+| 11:15 | 13 | W 9, L 4 | Notebook 2, sections 7 and 8 |
+| 11:28 | 25 | W 23, H 2 | Notebook 3, sections 1 to 3, with a hands-on bill |
+| 11:53 | 15 | W 10, H 5 | Notebook 3, section 4 (participants write the price-gap function) |
+| 12:08 | 8 | L | Notebook 3, sections 5 and 6 |
+| 12:16 | 3 | B | |
+| 12:19 | 11 | W | Notebook 4, section 1 (`ZeroCurve` and its six rules, a demonstration) |
+| 13:30 | 35 | LAB | Day 3 Lab 1, steps 0 to 3 |
+| 14:05 | 13 | W | Notebook 4, sections 2 and 3 |
+| 14:18 | 4 | H | Notebook 4, exercise 1 |
+| 14:22 | 20 | L 3, W 17 | Notebook 5, sections 1 to 5 |
+| 14:42 | 5 | H | Notebook 5, end of section 5: participants bootstrap a curve themselves |
+| 14:47 | 9 | W | Notebook 5, section 6 |
+| 14:56 | 4 | B | |
+| 15:15 | 30 | W 21, L 6, H 3 | Notebook 6, sections 1 to 4, with a hands-on DV01 |
+| 15:45 | 60 | AI | AI session 2: section 1 (14), section 2 (10, participants write a test before any code exists), exercise A (18), exercise B (10), agent demonstration (8) |
+| 16:45 | 15 | O | Wrap-up and exit ticket |
+
+**Amended totals (minutes).** O 30; L 33; W 178; H 47; LAB 35; AI 60; B 7. Total 390. The buffer is
+well below the 22 to 34 minutes of A.4, so the cut order matters.
+
+**Amended cut order:** notebook 5 section 6 (9); notebook 6 section 3 (6); the balance-sheet
+illustration in notebook 6 section 4 (3); notebook 3 section 5 (4). Notebook 3 section 6 is no longer
+on the list, because Lab 1 uses `Portfolio`. Do not cut the lab, the hands-on steps or the AI session.
+
 ### B.3 Day 4: FM_momentum (backtesting done properly)
 
 **Outcomes.** By 17:00 a participant can:
