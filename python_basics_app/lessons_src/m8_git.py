@@ -31,7 +31,7 @@ ORIGIN = {"url": URL, "steps": [["write", "README.md", README], "git add .", 'gi
 PRIYA = ["remote", [["write", "fees.py", FEES], "git add .", 'git commit -m "Add fee calculation"']]
 
 MODULE = module(
-    "git", "Git", "git_via_terminal/git_cheat_sheet.md", track="tools", intro="""
+    "git", "Git", "in class you use git with the real GitHub: you open a pull request, review a teammate's, and finish a piece of work as a team of three.", track="tools", intro="""
 **Git** records the history of a project as a series of snapshots, so you can see what changed,
 go back to an earlier version, and work alongside other people without overwriting each
 other. **GitHub** is a website that stores git repositories so they can be shared.
@@ -40,6 +40,9 @@ Each problem here has a practice repository with real git inside it. Below the t
 picture of the repository: its commits and branches, and which files are changed or staged.
 Each of those words is explained over the next few lessons; for now, just watch the picture
 change as you type.
+
+Everything in this module happens inside this page. You do not need a GitHub account, and
+nothing you do here touches a real repository.
 """,
     concepts=[
         concept("repo", "What a repository is", """
@@ -454,7 +457,7 @@ If a teammate has pushed since you last pulled, your `git push` is **rejected**.
 wrong: run `git pull` to bring their work in, then push again.
 
 The picture now has a second panel showing the repository on GitHub. This is a pretend GitHub
-that lives in this page; pull requests and forks come later, with the real thing.
+that lives in this page; pull requests and forks come on Day 1 of the course, with the real thing.
 """, [
             task("clone", "Clone a repository", """
 A repository called `portfolio-tools` exists on GitHub at:
@@ -523,8 +526,8 @@ This is the workflow you will use throughout the course, start to finish:
 6. delete the branch
 
 On a real team, steps 3 to 5 usually happen on GitHub through a **pull request**, where a
-teammate reviews your branch before it is merged. That comes next, in the hands-on git
-exercises.
+teammate reviews your branch before it is merged. Pull requests need the real GitHub, so they
+are left for Day 1 of the course, where you will open one and review a teammate's.
 """, [
             task("workflow", "From branch to GitHub", """
 You have a clone of `portfolio-tools`. Meanwhile, Priya has pushed a new commit to GitHub.

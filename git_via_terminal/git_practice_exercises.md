@@ -2,7 +2,7 @@
 
 ## Overview
 
-These hands-on exercises will help you practise the essential git and GitHub commands. Complete them in order, as later exercises build on earlier ones. Keep the [git cheat sheet](git_cheat_sheet.md) open in another tab.
+These hands-on exercises are for after class on Day 1. They practise the essential git and GitHub commands on the real GitHub: the first four cover the same ground as the pre-work app, and the fifth, with a partner, repeats the pull request and review from the team exercise. Complete them in order, as later exercises build on earlier ones. Keep the [git cheat sheet](git_cheat_sheet.md) open in another tab.
 
 **Time required:** 2 to 3 hours (Exercise 5 needs a partner)
 **Prerequisites:** a GitHub account, and the ability to open a GitHub Codespace (no local installation is needed)
@@ -709,7 +709,7 @@ The log shows A's merge commit at the top, with your commit below it.
 ## Next steps
 
 1. **Use git for all your coursework** from here on: commit at the end of every notebook.
-2. **Do the equity research exercise** in [exercise_equity_research_with_git/](exercise_equity_research_with_git/), which uses everything above in a team of three.
+2. **Finish the after-class part of the team exercise** in [exercise_equity_research_with_git/](exercise_equity_research_with_git/), which uses everything above in a team of three.
 3. **Explore GitHub features** such as Issues and Projects for organising team work.
 4. **Later, learn advanced features** such as rebase, cherry-pick and bisect. You do not need them for this course.
 

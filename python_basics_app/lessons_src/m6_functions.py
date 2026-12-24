@@ -11,7 +11,7 @@ expect({"principal", "annual_rate", "years"} <= kw, "Name all three arguments in
 """
 
 MODULE = module(
-    "functions", "Functions", "6_working_with_functions.ipynb",
+    "functions", "Functions", "in class you move functions like these into a file of your own, import them, and read the Black-Scholes function line by line.",
     """
 A **function** is a reusable block of code that performs one task. Functions let you write a
 calculation once, give it a name, and use it wherever you need it. Financial models are built
@@ -244,16 +244,16 @@ def min_and_max(values):
 low, high = min_and_max([3, 9, 4])
 ```
 
-Notebook 6 uses this for the Black-Scholes model, the standard formula for pricing an
+The Black-Scholes model does this. It is the standard formula for pricing an
 **option**: a contract giving the right to buy a share (a *call*) at a fixed *strike* price on
 a future date. The model gives the option's price and its **delta**, how much that price moves
 when the share price moves by $1. You don't need to follow the maths to write the function:
 treat the formula as a recipe. In Python it is:
 
 ```
-d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))
+d1 = (math.log(S / K) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))
 d2 = d1 - sigma * math.sqrt(T)
-price = S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)
+price = S * norm.cdf(d1) - K * math.exp(-r * T) * norm.cdf(d2)
 delta = norm.cdf(d1)
 ```
 
@@ -274,6 +274,13 @@ This `from ... import ...` form brings one name out of a library, so you write `
 rather than `scipy.stats.norm.cdf`. `norm.cdf` gives back a numpy number, which prints as
 `np.float64(0.7279)`; it behaves like an ordinary float.
 
+The formula rests on assumptions, and it is only as good as they are. As written here it is
+for a **European** call (one that can be exercised only on the final date) on a share that
+pays **no dividends** before then. The volatility `sigma` and the rate `r` are **constant** and
+quoted per year, and the rate is **continuously compounded**, which is why the strike is
+discounted with `math.exp(-r * T)`. Day 1 of the course goes through these, and Day 6 shows
+what happens when they do not hold.
+
 `scipy` is a large library, so the first time you run code that imports it the app takes a
 little while to download it.
 """, [
@@ -292,27 +299,27 @@ This one has more finance in it than the rest of the module. The formula is give
 copy it in and put your attention on the function: its parameters, returning two values, and
 unpacking them.
 
-Define `black_scholes_call(S, X, T, r, sigma)` that returns two values: the price of a call
+Define `black_scholes_call(S, K, T, r, sigma)` that returns two values: the price of a call
 option and its delta, using the formulas above.
 
-- `S` current stock price, `X` strike price
+- `S` current share price, `K` strike price
 - `T` time to maturity in years, `r` risk-free rate, `sigma` volatility
 
-Then price a call with `S = 100`, `X = 95`, `T = 1`, `r = 0.05` and `sigma = 0.2`, unpacking
+Then price a call with `S = 100`, `K = 95`, `T = 1`, `r = 0.05` and `sigma = 0.2`, unpacking
 the results into `call_price` and `delta`.
 """,
                     starter="import math\nfrom scipy.stats import norm\n\n",
-                    solution="import math\nfrom scipy.stats import norm\n\ndef black_scholes_call(S, X, T, r, sigma):\n"
-                             "    d1 = (math.log(S / X) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n"
-                             "    call_price = S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)\n    delta = norm.cdf(d1)\n    return call_price, delta\n\n"
+                    solution="import math\nfrom scipy.stats import norm\n\ndef black_scholes_call(S, K, T, r, sigma):\n"
+                             "    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n"
+                             "    call_price = S * norm.cdf(d1) - K * math.exp(-r * T) * norm.cdf(d2)\n    delta = norm.cdf(d1)\n    return call_price, delta\n\n"
                              "call_price, delta = black_scholes_call(100, 95, 1, 0.05, 0.2)",
                     check="""
 from statistics import NormalDist
 N = NormalDist().cdf
-def bs(S, X, T, r, sigma):
-    d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))
+def bs(S, K, T, r, sigma):
+    d1 = (math.log(S / K) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))
     d2 = d1 - sigma * math.sqrt(T)
-    return S * N(d1) - X * math.exp(-r * T) * N(d2), N(d1)
+    return S * N(d1) - K * math.exp(-r * T) * N(d2), N(d1)
 for args in [(100, 95, 1, 0.05, 0.2), (50, 60, 0.5, 0.03, 0.35), (120.0, 100.0, 2, 0.0, 0.25)]:
     got = call("black_scholes_call", *args)
     expect(isinstance(got, tuple) and len(got) == 2,
@@ -332,8 +339,8 @@ expect(isinstance(d, (int, float)) or hasattr(d, "__float__"), f"`delta` should 
 expect(approx(float(d), delta, 1e-5), "`delta` doesn't hold the delta of the option described.")
 """,
                     hints=["Work out `d1` first, then `d2 = d1 - sigma * math.sqrt(T)`.",
-                           "`d1 = (math.log(S / X) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))`",
-                           "Price: `S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)`. Delta: `norm.cdf(d1)`.",
+                           "`d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))`",
+                           "Price: `S * norm.cdf(d1) - K * math.exp(-r * T) * norm.cdf(d2)`. Delta: `norm.cdf(d1)`.",
                            "With the values given, the price is about 13.35 and the delta about 0.73."]),
         ]),
         concept("keywords", "Keyword arguments", """

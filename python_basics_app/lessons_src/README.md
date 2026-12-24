@@ -2,9 +2,10 @@
 
 Each `m<number>_<name>.py` file defines one module as `MODULE = module(...)`. A module holds
 concepts, and a concept holds its explanation and one or more problems. Files are loaded in
-name order. A module's `source` is the notebook or guide it goes with, linked from the module's
-first page; `source_note` can say how it relates ("the terminal section of notebook") when the
-default "the notebook" would mislead.
+name order. A module's third argument, `day1`, is one sentence on what Day 1 of the course does
+with the module; it is shown on the module's first page after "Day 1 builds on this:". The
+app is pre-work and must stand alone, so lesson text never refers to a notebook, the
+repository, or anything else a student cannot reach from the app's own page.
 
 ```python
 concept("variables", "Variables", """

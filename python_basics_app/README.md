@@ -8,17 +8,24 @@ concept unlocks.
 There are two tracks. Each is gated internally, but they are independent of each other, so
 students can start either at any time. The suggested order is Python first.
 
-| Track | Module | Follows | Concepts | Problems |
-|---|---|---|---|---|
-| Python basics | 0. Getting started | `0_Prereading_2025` | 4 | 7 |
-| | 1. Running Python | `1_what_is_python` | 3 | 5 |
-| | 2. Data types | `2_data_types` | 8 | 17 |
-| | 3. Control structures | `3_control_structures` | 6 | 11 |
-| | 4. Working with strings | `4_string_operations` | 8 | 15 |
-| | 5. Lists, tuples, dictionaries and sets | `5_working_with_lists_tuples_dicts_sets` | 7 | 19 |
-| | 6. Functions | `6_working_with_functions` | 9 | 13 |
-| Terminal and Git | 7. The terminal | `1_what_is_python` | 9 | 22 |
-| | 8. Git | `git_via_terminal/` | 11 | 20 |
+| Track | Module | Concepts | Problems |
+|---|---|---|---|
+| Python basics | 0. Getting started | 4 | 7 |
+| | 1. Running Python | 3 | 5 |
+| | 2. Data types | 8 | 17 |
+| | 3. Control structures | 6 | 11 |
+| | 4. Working with strings | 8 | 15 |
+| | 5. Lists, tuples, dictionaries and sets | 7 | 20 |
+| | 6. Functions | 9 | 13 |
+| Terminal and Git | 7. The terminal | 9 | 22 |
+| | 8. Git | 11 | 20 |
+
+The app is the **pre-work** for the course and stands alone. A student needs only its address
+and a browser: no GitHub account, no repository, no notebook. Day 1 of the course assumes it
+is done, checks it in the first half hour and does not teach it again. Each module's first
+page says what Day 1 builds on it. A longer written version of the Python modules is kept in
+the repository's `reference/` folder for anyone who wants to read around a topic; the app
+never sends a student there.
 
 Everything runs inside the student's browser, so there is nothing to install and no server to
 run. The app is a folder of static files.
@@ -95,11 +102,21 @@ Progress is stored in the student's browser, on their device only. Nothing is se
 so you cannot see a class's progress from the app.
 
 Instead, the **My progress** page gives each student a completion code tied to their name and
-to the modules they have finished. To check one:
+to the modules they have finished. A student has finished the pre-work when all nine modules
+are done; the page then asks them to email their name and code to the address set as
+`SEND_TO` at the top of `js/app.js`. A code for all nine modules starts `FM-1FF-`.
+
+To check one code, or a file of them (one `name,code` per line):
 
 ```bash
 python tools/verify_code.py "Jane Citizen" FM-7F-412F4210DE
+python tools/verify_code.py --file codes.csv
 ```
+
+The codes depend on the number and order of the modules, and a student's progress is stored
+against each problem's id. So do not reorder, add or remove modules, or rename a problem's
+id, while a class is part-way through. Adding a problem is safe for codes already sent, but a
+student who had finished that module will find it open again until they solve the new one.
 
 This is a deterrent, not real security. Everything runs in the student's browser, so a
 determined student could work out how codes are made, and the reference solutions are in

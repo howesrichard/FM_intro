@@ -1,11 +1,11 @@
 from _dsl import module, concept, problem
 
 MODULE = module(
-    "running", "Running Python", "1_what_is_python.ipynb",
+    "running", "Running Python", "in class you run Python three ways (in a notebook, as a script and at the interactive prompt) and see what a notebook remembers between runs.",
     """
 Python is an *interpreted* language: there is nothing to build first; a program called the
-Python interpreter reads your instructions one at a time and carries them out. Notebook 1
-shows two ways of running it, at the interactive prompt and from a `.py` file.
+Python interpreter reads your instructions one at a time and carries them out. There are
+two basic ways of running it, at the interactive prompt and from a `.py` file.
 This module is about what happens when your code runs, and what to do when it doesn't.
 """,
     [
@@ -77,7 +77,7 @@ Fix one, run it again, then read the next error.
                     hints=["Text needs a quote at both ends.", "Every opening bracket needs a closing bracket."]),
         ]),
         concept("script", "Interactive prompt versus script", """
-Notebook 1 shows two ways to run Python.
+There are two basic ways to run Python.
 
 At the **interactive prompt** (`>>>`) you type one line and Python immediately shows its value:
 
@@ -105,7 +105,7 @@ prints both results, each on its own line.
 `print()` can show several things at once if you separate them with commas; it puts a space
 between them.
 
-Complete this script from notebook 1 so that it prints:
+Complete this script so that it prints:
 
 ```
 Hello, World!

@@ -1,7 +1,7 @@
 from _dsl import module, concept, problem
 
 MODULE = module(
-    "collections", "Lists, tuples, dictionaries and sets", "5_working_with_lists_tuples_dicts_sets.ipynb",
+    "collections", "Lists, tuples, dictionaries and sets", "the tables of prices you work with in class are built from lists and dictionaries.",
     """
 So far each variable has held one value. Python's four **collection** types hold many values in
 one variable:
@@ -248,6 +248,18 @@ if "TSLA" in stock_prices:
     print(stock_prices["TSLA"])
 ```
 
+Or ask with `.get()`, which gives back a fall-back value of your choosing when the key is
+missing, instead of raising an error:
+
+```
+stock_prices.get("AAPL", 0)     # 150.75: the key is there
+stock_prices.get("TSLA", 0)     # 0: the key is missing, so you get the fall-back
+stock_prices.get("TSLA")        # None: the fall-back when you don't give one
+```
+
+`.get(key, 0)` is the usual way to keep a running total per key: "what I have so far, or
+zero if this is the first time".
+
 `len(stock_prices)` gives the number of pairs, and `for symbol, price in stock_prices.items():`
 loops over them. `stock_prices.keys()` and `stock_prices.values()` give just the keys or just
 the values, so `sum(stock_prices.values())` adds up all the prices.
@@ -320,6 +332,29 @@ expect_var("top_price", d[best])
 """,
                     hints=["Keep track of the best seen so far: start with `top_price = 0`.",
                            "Inside the loop, if this price beats `top_price`, update both `top_symbol` and `top_price`."]),
+            problem("get", "Count shares per symbol with .get()", """
+`trades` is a list of `(symbol, quantity)` tuples; a symbol can appear more than once. Build
+a dictionary called `holdings` that maps each symbol to the total quantity traded in it.
+
+Use `.get(symbol, 0)` so that the first trade in a symbol starts from zero. Do not use `if`.
+""",
+                    setup='trades = [("BHP", 100), ("CBA", 40), ("BHP", 50), ("WES", 30), ("CBA", 10)]',
+                    variants=['trades = [("CSL", 5), ("CSL", 5), ("CSL", 1)]', 'trades = [("ANZ", 200), ("NAB", 300)]'],
+                    starter="holdings = {}\n",
+                    solution="holdings = {}\nfor symbol, quantity in trades:\n    holdings[symbol] = holdings.get(symbol, 0) + quantity",
+                    check="""
+want = {}
+for s, q in given["trades"]:
+    want[s] = want.get(s, 0) + q
+expect_var("holdings", want, dict)
+expect_calls("get", "Use `.get(symbol, 0)` to read the total so far.")
+expect(not uses("If"), "This one can be done without `if`: `.get(symbol, 0)` already covers a symbol you have not seen.")
+expect_uses("For", "Loop over `trades` rather than typing the totals in.")
+""",
+                    hints=["Loop with `for symbol, quantity in trades:`.",
+                           "The total so far is `holdings.get(symbol, 0)`.",
+                           "`holdings[symbol] = holdings.get(symbol, 0) + quantity`"],
+                    wrong=["holdings = {}\nfor symbol, quantity in trades:\n    if symbol in holdings:\n        holdings[symbol] += quantity\n    else:\n        holdings[symbol] = quantity"]),
         ]),
         concept("sets", "Sets", """
 A **set** is an unordered collection of **unique** items, written in curly brackets without

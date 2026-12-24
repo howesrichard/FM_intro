@@ -1,7 +1,7 @@
 from _dsl import module, concept, problem
 
 MODULE = module(
-    "types", "Data types", "2_data_types.ipynb",
+    "types", "Data types", "every calculation in class uses these types. They are checked in the first half hour and not taught again.",
     """
 Python stores different kinds of information in different **data types**. This module covers the
 simple ones: whole numbers, decimal numbers, text and true/false values, together with the

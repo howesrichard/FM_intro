@@ -1,14 +1,20 @@
 from _dsl import module, concept, problem
 
 MODULE = module(
-    "start", "Getting started", "0_Prereading_2025.ipynb",
+    "start", "Getting started", "you write and run Python from the first hour, in documents called notebooks.",
     """
-The pre-reading explains *why* we use Python for financial modelling: automation, data handling,
-numerical power and reproducibility. This module gets you writing your first lines of it.
+This app is the preparation for the Financial Modelling course. Finish it before Day 1: the
+course starts where the app stops. Everything runs in this page, so there is nothing to
+install and no account to create.
 
-The course itself is taught through **notebooks**: documents that mix explanation with
-runnable Python, which you will open once the course starts. Each module here names the
-notebook it goes with. You don't need the notebook to work through the module.
+We use Python for financial modelling because it automates repetitive work, handles large sets
+of data, has strong numerical libraries, and leaves a record of every step that someone else
+can run again. This module gets you writing your first lines of it.
+
+When you have finished all nine modules, open **My progress** (top right), enter your name,
+and send your name and the completion code shown there to your instructor before Day 1; the
+page tells you where. Your progress is kept in this browser on this device, so do the whole app
+in the same browser.
 """,
     [
         concept("print", "Your first program", """
@@ -103,7 +109,7 @@ reading the code, including you in three months' time.
 print(150.75)   # a comment can also follow code
 ```
 
-Good comments explain *why* the code does something. You will see them throughout the course notebooks.
+Good comments explain *why* the code does something. You will see them throughout the course.
 """, [
             problem("fix", "Turn the notes into comments", """
 The code below has two explanatory notes that were not marked as comments, so Python tries to
@@ -119,8 +125,8 @@ expect_output("1500")
                     hints=["Put a `#` in front of each note.", "The second note is on the same line as the code: put the `#` just before `show`."]),
         ]),
         concept("libraries", "Borrowing tools with import", """
-Much of Python's power comes from **libraries**: collections of ready-made tools. The pre-reading
-shows several (`pandas`, `numpy`, `matplotlib`) that you will meet during the course. You bring
+Much of Python's power comes from **libraries**: collections of ready-made tools. You will
+meet several (`pandas`, `numpy`, `matplotlib`) on Day 1 of the course. You bring
 a library into your program with `import`.
 
 The `math` library comes with Python:

@@ -1,7 +1,7 @@
 from _dsl import module, concept, problem
 
 MODULE = module(
-    "control", "Control structures", "3_control_structures.ipynb",
+    "control", "Control structures", "conditions and loops are used from the first exercise and are not taught again.",
     """
 So far your programs have run every line once, in order. **Control structures** let a program
 make decisions (`if`) and repeat work (`for` and `while`). Almost every financial model is

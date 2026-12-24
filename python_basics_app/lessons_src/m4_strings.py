@@ -1,7 +1,7 @@
 from _dsl import module, concept, problem
 
 MODULE = module(
-    "strings", "Working with strings", "4_string_operations.ipynb",
+    "strings", "Working with strings", "every figure you print in class is formatted with an f-string, and tickers and dates arrive as text.",
     """
 Financial data is full of text: tickers, company names, dates, headlines, lines of a CSV file
 (a plain-text spreadsheet: one row per line, with commas between the values).

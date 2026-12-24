@@ -255,7 +255,7 @@ git commit -m "Ignore .env"
 git status                       # .env should NOT appear anywhere in this output
 ```
 
-Then read the key from the file in Python instead of typing it into a notebook (notebook 9 shows how). If you do commit a key by accident, treat it as compromised: go to the service's website and generate a new one, then ask a tutor about cleaning the history.
+Then read the key from the file in Python instead of typing it into a notebook (notebook 5 of Day 1 shows how). If you do commit a key by accident, treat it as compromised: go to the service's website and generate a new one, then ask a tutor about cleaning the history.
 
 ---
 

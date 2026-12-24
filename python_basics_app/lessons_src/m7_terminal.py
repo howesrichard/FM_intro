@@ -19,16 +19,16 @@ def files(extra=None, without=()):
 
 
 MODULE = module(
-    "terminal", "The terminal", "1_what_is_python.ipynb", track="tools", source_note="the terminal section of notebook", intro="""
+    "terminal", "The terminal", "you use a real terminal in class, with these same commands, to run scripts and to use git.", track="tools", intro="""
 The **terminal** is a window where you control the computer by typing commands rather than
 clicking. It looks austere, but it is fast, precise and repeatable, and it is how you will run
 Python scripts and use git throughout the course.
 
-The terminal here behaves like the one you will use in the course, which runs in your browser
-through a service called GitHub Codespaces. (It is a Linux terminal, and the program that reads
-your commands is called *bash*; neither name matters yet.) It works on a practice folder that
-lives only in this page, so you cannot break anything: experiment freely, and press **Reset**
-to start a problem again.
+The terminal here is a practice one that lives in this page. It behaves like the one you will
+be given on Day 1 of the course, so there is nothing to set up now. (That one is a Linux
+terminal, and the program that reads your commands is called *bash*; neither name matters
+yet.) The practice folder exists only in this page, so you cannot break anything: experiment
+freely, and press **Reset** to start a problem again.
 """,
     concepts=[
         concept("where", "Where am I, and what's here?", """
@@ -61,7 +61,7 @@ Find out which folder you are in with `pwd`, then list its contents with `ls`.
                  hints=["Type `pwd` and press Enter, then `ls` and press Enter."]),
             task("hidden", "Find the hidden file", """
 This folder contains a hidden file: one whose name starts with a dot, which plain `ls` leaves
-out. (The Files panel on the left shows it, as VS Code would.) List the folder again with the
+out. (The Files panel on the left shows it.) List the folder again with the
 option that shows hidden files too.
 """,
                  files=files(), cwd="~/finma",
@@ -123,8 +123,7 @@ Avoid spaces in file and folder names. The terminal uses spaces to separate the 
 command, so `mkdir my models` creates *two* folders. Use an underscore or hyphen instead:
 `my_models`.
 
-To put something *into* a file, click it in the Files panel: it opens in an editor, as it
-would in VS Code.
+To put something *into* a file, click it in the Files panel: it opens in an editor.
 """, [
             task("create", "A folder and a file", """
 Inside `finma`, create a folder called `models`, and inside that an empty file called `dcf.py`.
@@ -353,7 +352,7 @@ Their command doesn't work. Find out why, and make the copy.
                  hints=["Run the colleague's command and read the error.", "Use `ls` to see what the folder is really called."]),
         ]),
         concept("python", "Running Python scripts", """
-Notebook 1 shows how to run a Python program saved in a `.py` file:
+You run a Python program saved in a `.py` file by giving its name to `python`:
 
 ```
 python example.py

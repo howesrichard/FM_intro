@@ -352,3 +352,143 @@ The reviewer's overall impression: pleasant to learn from, with the terminal and
 - The shell paths for F6, F16 and F19 were exercised with `GitShell.buildWorkspace` under Node: the literal `<url>` in Publish and Clone, `echo hi > a.txt` still redirecting, `echo <3 you` left alone, `watchlist.txt` in the wrong folder and then moved, and `.env` committed with a wrong `.gitignore`.
 - `node --check` on `app.js` and `gitshell.js`. The browser-only changes (F10, F12, F18, F21) were reviewed in the diff, not driven in a browser.
 - The GitHub Pages build for `ed7ac7e` completed about 70 seconds after the push, and the served `lessons.json` and `harness.py` were confirmed to contain the new text.
+
+---
+
+## Day 1 rebuilt as a taught day (24 December 2026)
+
+FM_intro became Day 1 of the six-day taught course. The pre-work app now stands alone and is
+assumed; the notebooks were regrouped into five class notebooks with the Part A and Part B shape
+of Days 2 to 6. The run sheet was agreed with the owner before any file was changed and is
+recorded in `course_review/run_sheets/Day1_run_sheet.md`. The work was done on the branch
+`day1-taught-day`.
+
+### What changed
+
+**The pre-work app (`python_basics_app/`)**
+
+| Change | Detail |
+|---|---|
+| Stands alone | The line "This module goes with [notebook] in the course repository" on each module's first page is replaced by "Day 1 builds on this: ..." with one sentence per module. The links to the repository are gone, and so are the mentions of "Notebook 1", "Notebook 6", "the pre-reading" and VS Code in modules 0, 1, 6 and 7. The terminal and Git modules say that they need no account and touch no real repository. This reverses F18 above, which had made the notebook name a link. |
+| How to finish | Module 0's first page says what finishing means. When all nine modules are done, the My progress page asks the student to email their name and code to the address set as `SEND_TO` in `js/app.js`, with a ready-made email link, and to create a GitHub account before Day 1. |
+| Strike is `K` | The Black-Scholes problem and its text used `X`; they now use `K`, as every later day does. The check calls the function by position, so an answer written with `X` still passes. |
+| Assumptions | The Black-Scholes text now states the assumptions (European, no dividends, constant annualised volatility and rate, continuous compounding). |
+| `.get(key, default)` | Later days attribute `.get(key, 0)` to the pre-work, and the app taught missing keys only with `in`. The dictionaries concept now explains `.get()` and has one new problem, `collections.dicts.get`. |
+| Tools | `tools/build.py` writes a `day1` field in place of `source`, `source_note` and `source_url`. `tools/verify_code.py` has a `--file` mode for a class list. Both READMEs are updated. |
+
+No module was added, removed or reordered and no existing problem id changed, so saved progress
+and completion codes already issued remain valid. One consequence: a student who had finished
+module 5 before this change will find it open again until they solve the new problem.
+
+**The notebooks**
+
+| Before | After |
+|---|---|
+| `0_Prereading_2025.ipynb` | `reference/0_why_these_tools.ipynb`, cut down to why the tools are used and the resources. Setup is in the README; the kernel section is in class notebook 1; the AI policy is in the README and class notebook 1. |
+| `1_what_is_python.ipynb` to `5_working_with_lists_tuples_dicts_sets.ipynb` | `reference/`, same names, with a banner saying they are the written version of the app and are not taught. Their cross-references now say "reference notebook N". Cells that fail on purpose are tagged `raises-exception`. |
+| (new) | `1_notebooks_and_prework_check.ipynb`: five pre-work problems, the kernel, three ways to run Python, reading a traceback. |
+| `6_working_with_functions.ipynb` | `2_functions_and_modules.ipynb`. Part A: scope, docstrings, the bond check, Black-Scholes, the module. Part B: old sections 1 to 8. |
+| `7_file_handling.ipynb` | `3_files.ipynb`. Part A: paths, `with open`, modes, `strftime`. Part B: the `csv` library and the report. |
+| `8_using_libraries.ipynb` | `4_pandas_numpy_matplotlib.ipynb`. Part B takes `info()` and `describe()`, the wrong row label, `merge`, two-dimensional arrays, `.plot()` and the section on libraries and pip. |
+| `9_api_brief.ipynb` | `5_apis.ipynb`. Part B takes company information and four exercises. |
+
+Moving a cell to Part B was a move and not a rewrite. The cells that are new or rewritten are
+listed in section 6 of the run sheet record. In short: the sentence on the two Black-Scholes
+assumptions left unstated (cross-check O16); `read_csv` with `index_col` and `parse_dates`,
+`corr()` and `strftime` brought into Part A because later days attribute them to Day 1; the axis
+label "Rebased price (first day = 100)" (A17); and the query-parameters request in notebook 5
+put inside a `try` after it timed out in a test run.
+
+**The team exercise (`git_via_terminal/exercise_equity_research_with_git/`)**
+
+- The task sheet is rewritten for 70 minutes: set up 12, parallel work 30, review and merge 12,
+  assemble 16. The target in class is one report, for BHP.
+- The starter's `build_report(ticker, commentary_text, chart_path)` now works as supplied, with
+  the same name and parameters. The layout work that the `TODO` cells asked for is an after-class
+  list at the end of the starter.
+- `assets/commentary.txt` is replaced by original text, dated 24 December 2026 and marked as
+  illustrative with invented figures. The earlier text read like an extract from a broker's note
+  and its source was not recorded.
+- `assets/stock_market.jpg` is removed and replaced by `assets/sample_chart.png`, a chart of
+  BHP's closing price drawn from `sample_data/bhp_prices.csv` by `tools/make_sample_chart.py`.
+  The JPEG looked like stock photography, had no metadata, and its source and licence were not
+  recorded. It remains in the repository's history (commit `747b310`).
+- The two fpdf2 guides keep their names and paths, which Day 2 links to.
+
+**Repository**
+
+- `README.md` rewritten for a participant, in the section order of the other five days, with the
+  pre-work and its address first.
+- `.devcontainer/devcontainer.json` added (Python 3.13, the two extensions, `pip install -r
+  requirements.txt`), as in the other five repositories.
+- `requirements.txt`: the core block of the other five, then `requests` and `fpdf2`, then
+  `seaborn` and `scikit-learn`, which only `reference/0_why_these_tools.ipynb` uses. `lxml` and
+  `ipywidgets` are dropped: nothing imports them.
+- `.gitignore`: the other days' entries added (`*_lab[0-9]*.ipynb`, `.pytest_cache/`,
+  `.DS_Store`), keeping `!python_basics_app/index.html`, which the published app needs.
+- `tools/check_in_class_path.py` (adapted from Day 3) and `tools/make_sample_chart.py` added.
+- `finance_tools.py`: the first line of the module docstring only. Both functions are unchanged.
+
+### What later days rely on
+
+Checked against `course_review/verification/FINAL_course_verify.md` section 4.3; the table is in
+section 7 of the run sheet record. The four other day repositories and FM_yield_curve were
+cloned and searched for pointers to FM_intro: they link to the app's address, to
+`git_via_terminal/git_cheat_sheet.md` and to the team exercise folder, all of which are
+unchanged, and none of them names a Day 1 notebook by number or file.
+
+Two differences for the owner to weigh, neither changed here: Day 2 notebook 6 says the team
+"wrote" `build_report`, and it is now supplied; the put from put-call parity is an after-class
+exercise.
+
+### How this was checked
+
+Run on 24 December 2026 in a Codespace (Python 3.14.2, pandas 3.1.2, numpy 2.5.5, scipy 1.18.1,
+matplotlib 3.11.2, yfinance 1.9.0, fpdf2 2.9.0), and again where stated under Python 3.13.18 in
+a separate environment with the same library versions.
+
+- **Every notebook from a fresh kernel.** `python3 tools/check_in_class_path.py` runs each of the
+  five class notebooks whole and again cut off at its Part B heading, and the six reference
+  notebooks and the four team exercise notebooks whole, each in a temporary copy of the
+  repository: 21 runs, all passed, on Python 3.14 and on Python 3.13. The saved outputs in the
+  notebooks come from a run in the repository itself (`--save`).
+- **The numbers.** The saved output of notebook 2 shows 926.40, 13.35 and 0.728.
+- **The pre-work check.** Each of the five solutions in notebook 1 was run and its output
+  compared with the output the problem states: five matches.
+- **The module exercises.** The solution to notebook 2 exercises 1 and 2 was carried out in a
+  scratch folder: 16,288.95, then the `AttributeError`, then 2.49 and 2.4943 after
+  `importlib.reload`.
+- **The fall-back.** `load_bhp_prices` from notebook 5 was run with the download replaced by one
+  that raises and by one that returns an empty table; both loaded the saved file (253 rows).
+  In the full runs the download from Yahoo Finance succeeded, so the fall-back did not fire there.
+- **The app's self-tests.** `python tools/selftest.py`: 88 Python problems, 0 failures.
+  `python tools/build.py`: 9 modules, 65 concepts, 130 problems. `node
+  tools/selftest_workspace.js`: 42 terminal and git problems, 0 failures.
+- **The app in a browser.** The app was served locally and worked through in headless Chromium
+  (Playwright) from an empty browser profile, in order, with gating on: every one of the 130
+  problems was answered with its reference solution and checked with the page's own Check answer
+  button, and all 130 passed, with no console errors. Python ran in the page (Pyodide and scipy
+  loaded from the CDN). The first twelve terminal commands were typed as keystrokes; the rest
+  went through the page's own submit function. Every concept page was searched for stale text
+  ("course repository", "goes with", "Notebook 1", "Notebook 6", "pre-reading", ".ipynb"): none
+  found. A later concept was confirmed locked at the start. The My progress page then showed all
+  nine modules done, the code `FM-1FF-30820C864B` for the name "Ada Example", the email line and
+  the GitHub account line; `tools/verify_code.py` confirmed the code.
+- **Pace.** Each Part A section was timed with the Day 2 run sheet's formula; the table is in
+  section 4 of the run sheet record. Every block fits its allowance.
+
+### What was not checked
+
+- **The published app.** The changes are on a branch. GitHub Pages serves `main`, so the public
+  address still shows the earlier version until the branch is merged.
+- **A real Codespace built from the new devcontainer.** The file is the same as the other five
+  days' apart from its name; it was not built.
+- **A person doing the app by hand**, and a browser other than Chromium.
+- **The team exercise with three people and real GitHub.** The starter notebook runs and writes
+  its PDF; the `curl` lines in the task sheet point at `main` and will return 404 until the
+  branch is merged. The 70-minute timing is an estimate.
+- **The timing of the day with a class.** The pace check is a formula.
+- **The lab.** `howesrichard/FM_labs` could not be opened from this Codespace, so
+  `FM_intro_lab08` was not read. A specification for Day 1 Lab 1 and the instructor notes were
+  written to a git-ignored folder, `_for_fm_labs/`, for the owner to copy across.
+- **Assessed work.** None was designed or changed.

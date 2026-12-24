@@ -15,11 +15,9 @@
   {
    "id": "start",
    "title": "Getting started",
-   "source": "0_Prereading_2025.ipynb",
    "track": "python",
-   "source_note": "the notebook",
-   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/0_Prereading_2025.ipynb",
-   "intro": "<p>The pre-reading explains <em>why</em> we use Python for financial modelling: automation, data handling, numerical power and reproducibility. This module gets you writing your first lines of it.</p>\n<p>The course itself is taught through <strong>notebooks</strong>: documents that mix explanation with runnable Python, which you will open once the course starts. Each module here names the notebook it goes with. You don't need the notebook to work through the module.</p>",
+   "day1": "you write and run Python from the first hour, in documents called notebooks.",
+   "intro": "<p>This app is the preparation for the Financial Modelling course. Finish it before Day 1: the course starts where the app stops. Everything runs in this page, so there is nothing to install and no account to create.</p>\n<p>We use Python for financial modelling because it automates repetitive work, handles large sets of data, has strong numerical libraries, and leaves a record of every step that someone else can run again. This module gets you writing your first lines of it.</p>\n<p>When you have finished all nine modules, open <strong>My progress</strong> (top right), enter your name, and send your name and the completion code shown there to your instructor before Day 1; the page tells you where. Your progress is kept in this browser on this device, so do the whole app in the same browser.</p>",
    "concepts": [
     {
      "id": "print",
@@ -98,7 +96,7 @@
     {
      "id": "comments",
      "title": "Comments",
-     "text": "<p>Anything after a <code>#</code> on a line is a <strong>comment</strong>. Python ignores it; it is there for the people reading the code, including you in three months' time.</p>\n<pre><code># Price of one share\nprint(150.75)   # a comment can also follow code</code></pre>\n<p>Good comments explain <em>why</em> the code does something. You will see them throughout the course notebooks.</p>",
+     "text": "<p>Anything after a <code>#</code> on a line is a <strong>comment</strong>. Python ignores it; it is there for the people reading the code, including you in three months' time.</p>\n<pre><code># Price of one share\nprint(150.75)   # a comment can also follow code</code></pre>\n<p>Good comments explain <em>why</em> the code does something. You will see them throughout the course.</p>",
      "problems": [
       {
        "id": "start.comments.fix",
@@ -120,7 +118,7 @@
     {
      "id": "libraries",
      "title": "Borrowing tools with import",
-     "text": "<p>Much of Python's power comes from <strong>libraries</strong>: collections of ready-made tools. The pre-reading shows several (<code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>) that you will meet during the course. You bring a library into your program with <code>import</code>.</p>\n<p>The <code>math</code> library comes with Python:</p>\n<pre><code>import math\n\nprint(math.sqrt(16))    # square root: 4.0\nprint(math.log(2))      # natural logarithm\nprint(math.exp(1))      # e to the power of 1</code></pre>\n<p>After <code>import math</code>, you reach a tool inside the library with a dot: <code>math.sqrt</code>.</p>",
+     "text": "<p>Much of Python's power comes from <strong>libraries</strong>: collections of ready-made tools. You will meet several (<code>pandas</code>, <code>numpy</code>, <code>matplotlib</code>) on Day 1 of the course. You bring a library into your program with <code>import</code>.</p>\n<p>The <code>math</code> library comes with Python:</p>\n<pre><code>import math\n\nprint(math.sqrt(16))    # square root: 4.0\nprint(math.log(2))      # natural logarithm\nprint(math.exp(1))      # e to the power of 1</code></pre>\n<p>After <code>import math</code>, you reach a tool inside the library with a dot: <code>math.sqrt</code>.</p>",
      "problems": [
       {
        "id": "start.libraries.logret",
@@ -158,11 +156,9 @@
   {
    "id": "running",
    "title": "Running Python",
-   "source": "1_what_is_python.ipynb",
    "track": "python",
-   "source_note": "the notebook",
-   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/1_what_is_python.ipynb",
-   "intro": "<p>Python is an <em>interpreted</em> language: there is nothing to build first; a program called the Python interpreter reads your instructions one at a time and carries them out. Notebook 1 shows two ways of running it, at the interactive prompt and from a <code>.py</code> file. This module is about what happens when your code runs, and what to do when it doesn't.</p>",
+   "day1": "in class you run Python three ways (in a notebook, as a script and at the interactive prompt) and see what a notebook remembers between runs.",
+   "intro": "<p>Python is an <em>interpreted</em> language: there is nothing to build first; a program called the Python interpreter reads your instructions one at a time and carries them out. There are two basic ways of running it, at the interactive prompt and from a <code>.py</code> file. This module is about what happens when your code runs, and what to do when it doesn't.</p>",
    "concepts": [
     {
      "id": "order",
@@ -225,7 +221,7 @@
     {
      "id": "script",
      "title": "Interactive prompt versus script",
-     "text": "<p>Notebook 1 shows two ways to run Python.</p>\n<p>At the <strong>interactive prompt</strong> (<code>&gt;&gt;&gt;</code>) you type one line and Python immediately shows its value:</p>\n<pre><code>&gt;&gt;&gt; 2 + 3\n5</code></pre>\n<p>In a <strong>script</strong>, a <code>.py</code> file run by typing <code>python example.py</code> in the terminal (which has its own module later), Python runs all the lines but only shows what you explicitly <code>print()</code>. A line such as <code>2 + 3</code> is calculated and then thrown away.</p>\n<p>The code box in this app behaves like a script. So does most of the code you will write in this course.</p>",
+     "text": "<p>There are two basic ways to run Python.</p>\n<p>At the <strong>interactive prompt</strong> (<code>&gt;&gt;&gt;</code>) you type one line and Python immediately shows its value:</p>\n<pre><code>&gt;&gt;&gt; 2 + 3\n5</code></pre>\n<p>In a <strong>script</strong>, a <code>.py</code> file run by typing <code>python example.py</code> in the terminal (which has its own module later), Python runs all the lines but only shows what you explicitly <code>print()</code>. A line such as <code>2 + 3</code> is calculated and then thrown away.</p>\n<p>The code box in this app behaves like a script. So does most of the code you will write in this course.</p>",
      "problems": [
       {
        "id": "running.script.silent",
@@ -244,7 +240,7 @@
       {
        "id": "running.script.example",
        "title": "The example.py script",
-       "prompt": "<p><code>print()</code> can show several things at once if you separate them with commas; it puts a space between them.</p>\n<p>Complete this script from notebook 1 so that it prints:</p>\n<pre><code>Hello, World!\nThe sum of 2 and 3 is: 5</code></pre>\n<p>Use the variable <code>result</code> in the second <code>print</code>, not the number 5.</p>",
+       "prompt": "<p><code>print()</code> can show several things at once if you separate them with commas; it puts a space between them.</p>\n<p>Complete this script so that it prints:</p>\n<pre><code>Hello, World!\nThe sum of 2 and 3 is: 5</code></pre>\n<p>Use the variable <code>result</code> in the second <code>print</code>, not the number 5.</p>",
        "hints": [
         "Add a second <code>print</code> that shows two things, the text and then <code>result</code>, separated by a comma.",
         "<code>print(\"The sum of 2 and 3 is:\", result)</code> prints the text, a space, then the value."
@@ -263,10 +259,8 @@
   {
    "id": "types",
    "title": "Data types",
-   "source": "2_data_types.ipynb",
    "track": "python",
-   "source_note": "the notebook",
-   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/2_data_types.ipynb",
+   "day1": "every calculation in class uses these types. They are checked in the first half hour and not taught again.",
    "intro": "<p>Python stores different kinds of information in different <strong>data types</strong>. This module covers the simple ones: whole numbers, decimal numbers, text and true/false values, together with the arithmetic, conversions and built-in functions you use on them every day. Collections of values (lists, tuples, dictionaries and sets) have a module of their own.</p>",
    "concepts": [
     {
@@ -616,10 +610,8 @@
   {
    "id": "control",
    "title": "Control structures",
-   "source": "3_control_structures.ipynb",
    "track": "python",
-   "source_note": "the notebook",
-   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/3_control_structures.ipynb",
+   "day1": "conditions and loops are used from the first exercise and are not taught again.",
    "intro": "<p>So far your programs have run every line once, in order. <strong>Control structures</strong> let a program make decisions (<code>if</code>) and repeat work (<code>for</code> and <code>while</code>). Almost every financial model is built from these three.</p>",
    "concepts": [
     {
@@ -862,10 +854,8 @@
   {
    "id": "strings",
    "title": "Working with strings",
-   "source": "4_string_operations.ipynb",
    "track": "python",
-   "source_note": "the notebook",
-   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/4_string_operations.ipynb",
+   "day1": "every figure you print in class is formatted with an f-string, and tickers and dates arrive as text.",
    "intro": "<p>Financial data is full of text: tickers, company names, dates, headlines, lines of a CSV file (a plain-text spreadsheet: one row per line, with commas between the values). This module covers building strings, searching them, taking them apart and cleaning them up.</p>",
    "concepts": [
     {
@@ -1187,10 +1177,8 @@
   {
    "id": "collections",
    "title": "Lists, tuples, dictionaries and sets",
-   "source": "5_working_with_lists_tuples_dicts_sets.ipynb",
    "track": "python",
-   "source_note": "the notebook",
-   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/5_working_with_lists_tuples_dicts_sets.ipynb",
+   "day1": "the tables of prices you work with in class are built from lists and dictionaries.",
    "intro": "<p>So far each variable has held one value. Python's four <strong>collection</strong> types hold many values in one variable:</p>\n<ul><li>a <strong>list</strong> is an ordered series that can change, such as prices over time</li><li>a <strong>tuple</strong> is an ordered record that cannot change, such as a day's open, high, low and close</li><li>a <strong>dictionary</strong> holds key: value pairs looked up by name, such as a price by symbol</li><li>a <strong>set</strong> holds unique items with no order</li></ul>\n<p>Here you learn to create them, to read, change, add and remove items, and to choose the right one for the job. The module ends with list comprehensions, a compact way to build one list from another.</p>",
    "concepts": [
     {
@@ -1350,7 +1338,7 @@
     {
      "id": "dicts",
      "title": "Dictionaries",
-     "text": "<p>A <strong>dictionary</strong> (<code>dict</code>) stores <strong>key: value</strong> pairs inside curly brackets. Instead of looking an item up by position, you look it up by its key. Dictionaries are ideal for related information such as symbols and their prices.</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nstock_prices[\"AAPL\"]              # read:    150.75\nstock_prices[\"GOOGL\"] = 2820.00   # modify an existing key\nstock_prices[\"AMZN\"] = 3400.00    # add a new key (same syntax)\ndel stock_prices[\"MSFT\"]          # remove a key</code></pre>\n<p>Looking up a key that isn't there raises a <code>KeyError</code>. Test first with <code>in</code>:</p>\n<pre><code>if \"TSLA\" in stock_prices:\n    print(stock_prices[\"TSLA\"])</code></pre>\n<p><code>len(stock_prices)</code> gives the number of pairs, and <code>for symbol, price in stock_prices.items():</code> loops over them. <code>stock_prices.keys()</code> and <code>stock_prices.values()</code> give just the keys or just the values, so <code>sum(stock_prices.values())</code> adds up all the prices.</p>",
+     "text": "<p>A <strong>dictionary</strong> (<code>dict</code>) stores <strong>key: value</strong> pairs inside curly brackets. Instead of looking an item up by position, you look it up by its key. Dictionaries are ideal for related information such as symbols and their prices.</p>\n<pre><code>stock_prices = {\"AAPL\": 150.75, \"GOOGL\": 2800.50, \"MSFT\": 299.00}\n\nstock_prices[\"AAPL\"]              # read:    150.75\nstock_prices[\"GOOGL\"] = 2820.00   # modify an existing key\nstock_prices[\"AMZN\"] = 3400.00    # add a new key (same syntax)\ndel stock_prices[\"MSFT\"]          # remove a key</code></pre>\n<p>Looking up a key that isn't there raises a <code>KeyError</code>. Test first with <code>in</code>:</p>\n<pre><code>if \"TSLA\" in stock_prices:\n    print(stock_prices[\"TSLA\"])</code></pre>\n<p>Or ask with <code>.get()</code>, which gives back a fall-back value of your choosing when the key is missing, instead of raising an error:</p>\n<pre><code>stock_prices.get(\"AAPL\", 0)     # 150.75: the key is there\nstock_prices.get(\"TSLA\", 0)     # 0: the key is missing, so you get the fall-back\nstock_prices.get(\"TSLA\")        # None: the fall-back when you don't give one</code></pre>\n<p><code>.get(key, 0)</code> is the usual way to keep a running total per key: \"what I have so far, or zero if this is the first time\".</p>\n<p><code>len(stock_prices)</code> gives the number of pairs, and <code>for symbol, price in stock_prices.items():</code> loops over them. <code>stock_prices.keys()</code> and <code>stock_prices.values()</code> give just the keys or just the values, so <code>sum(stock_prices.values())</code> adds up all the prices.</p>",
      "problems": [
       {
        "id": "collections.dicts.create",
@@ -1417,6 +1405,25 @@
         "stock_prices = {\"BHP\": 45.5, \"CBA\": 110.25, \"WES\": 62.0, \"CSL\": 280.0}"
        ],
        "check": "d = given[\"stock_prices\"]\nbest = max(d, key=d.get)\nexpect_var(\"top_symbol\", best, str)\nexpect_var(\"top_price\", d[best])\n"
+      },
+      {
+       "id": "collections.dicts.get",
+       "title": "Count shares per symbol with .get()",
+       "prompt": "<p><code>trades</code> is a list of <code>(symbol, quantity)</code> tuples; a symbol can appear more than once. Build a dictionary called <code>holdings</code> that maps each symbol to the total quantity traded in it.</p>\n<p>Use <code>.get(symbol, 0)</code> so that the first trade in a symbol starts from zero. Do not use <code>if</code>.</p>",
+       "hints": [
+        "Loop with <code>for symbol, quantity in trades:</code>.",
+        "The total so far is <code>holdings.get(symbol, 0)</code>.",
+        "<code>holdings[symbol] = holdings.get(symbol, 0) + quantity</code>"
+       ],
+       "solution": "holdings = {}\nfor symbol, quantity in trades:\n    holdings[symbol] = holdings.get(symbol, 0) + quantity\n",
+       "kind": "code",
+       "starter": "holdings = {}",
+       "setup": "trades = [(\"BHP\", 100), (\"CBA\", 40), (\"BHP\", 50), (\"WES\", 30), (\"CBA\", 10)]",
+       "variants": [
+        "trades = [(\"CSL\", 5), (\"CSL\", 5), (\"CSL\", 1)]",
+        "trades = [(\"ANZ\", 200), (\"NAB\", 300)]"
+       ],
+       "check": "want = {}\nfor s, q in given[\"trades\"]:\n    want[s] = want.get(s, 0) + q\nexpect_var(\"holdings\", want, dict)\nexpect_calls(\"get\", \"Use `.get(symbol, 0)` to read the total so far.\")\nexpect(not uses(\"If\"), \"This one can be done without `if`: `.get(symbol, 0)` already covers a symbol you have not seen.\")\nexpect_uses(\"For\", \"Loop over `trades` rather than typing the totals in.\")\n"
       }
      ]
     },
@@ -1567,10 +1574,8 @@
   {
    "id": "functions",
    "title": "Functions",
-   "source": "6_working_with_functions.ipynb",
    "track": "python",
-   "source_note": "the notebook",
-   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/6_working_with_functions.ipynb",
+   "day1": "in class you move functions like these into a file of your own, import them, and read the Black-Scholes function line by line.",
    "intro": "<p>A <strong>function</strong> is a reusable block of code that performs one task. Functions let you write a calculation once, give it a name, and use it wherever you need it. Financial models are built out of them: in this module you will write functions to value a bond and price an option.</p>",
    "concepts": [
     {
@@ -1717,7 +1722,7 @@
     {
      "id": "multiple",
      "title": "Returning more than one value",
-     "text": "<p>A function can return several values by separating them with commas. They come back as a tuple, which the caller can unpack:</p>\n<pre><code>def min_and_max(values):\n    return min(values), max(values)\n\nlow, high = min_and_max([3, 9, 4])</code></pre>\n<p>Notebook 6 uses this for the Black-Scholes model, the standard formula for pricing an <strong>option</strong>: a contract giving the right to buy a share (a <em>call</em>) at a fixed <em>strike</em> price on a future date. The model gives the option's price and its <strong>delta</strong>, how much that price moves when the share price moves by $1. You don't need to follow the maths to write the function: treat the formula as a recipe. In Python it is:</p>\n<pre><code>d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))\nd2 = d1 - sigma * math.sqrt(T)\nprice = S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)\ndelta = norm.cdf(d1)</code></pre>\n<p><code>norm.cdf(x)</code> is the cumulative standard normal distribution, written <code>N(x)</code> in textbooks: the probability that a standard normal variable is below <code>x</code>. The pieces come from two libraries:</p>\n<pre><code>import math\nfrom scipy.stats import norm     # take just norm out of the scipy.stats library\n\nmath.log(x)      # natural logarithm\nmath.sqrt(x)     # square root\nmath.exp(x)      # e to the power of x\nnorm.cdf(x)      # N(x)</code></pre>\n<p>This <code>from ... import ...</code> form brings one name out of a library, so you write <code>norm.cdf</code> rather than <code>scipy.stats.norm.cdf</code>. <code>norm.cdf</code> gives back a numpy number, which prints as <code>np.float64(0.7279)</code>; it behaves like an ordinary float.</p>\n<p><code>scipy</code> is a large library, so the first time you run code that imports it the app takes a little while to download it.</p>",
+     "text": "<p>A function can return several values by separating them with commas. They come back as a tuple, which the caller can unpack:</p>\n<pre><code>def min_and_max(values):\n    return min(values), max(values)\n\nlow, high = min_and_max([3, 9, 4])</code></pre>\n<p>The Black-Scholes model does this. It is the standard formula for pricing an <strong>option</strong>: a contract giving the right to buy a share (a <em>call</em>) at a fixed <em>strike</em> price on a future date. The model gives the option's price and its <strong>delta</strong>, how much that price moves when the share price moves by $1. You don't need to follow the maths to write the function: treat the formula as a recipe. In Python it is:</p>\n<pre><code>d1 = (math.log(S / K) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))\nd2 = d1 - sigma * math.sqrt(T)\nprice = S * norm.cdf(d1) - K * math.exp(-r * T) * norm.cdf(d2)\ndelta = norm.cdf(d1)</code></pre>\n<p><code>norm.cdf(x)</code> is the cumulative standard normal distribution, written <code>N(x)</code> in textbooks: the probability that a standard normal variable is below <code>x</code>. The pieces come from two libraries:</p>\n<pre><code>import math\nfrom scipy.stats import norm     # take just norm out of the scipy.stats library\n\nmath.log(x)      # natural logarithm\nmath.sqrt(x)     # square root\nmath.exp(x)      # e to the power of x\nnorm.cdf(x)      # N(x)</code></pre>\n<p>This <code>from ... import ...</code> form brings one name out of a library, so you write <code>norm.cdf</code> rather than <code>scipy.stats.norm.cdf</code>. <code>norm.cdf</code> gives back a numpy number, which prints as <code>np.float64(0.7279)</code>; it behaves like an ordinary float.</p>\n<p>The formula rests on assumptions, and it is only as good as they are. As written here it is for a <strong>European</strong> call (one that can be exercised only on the final date) on a share that pays <strong>no dividends</strong> before then. The volatility <code>sigma</code> and the rate <code>r</code> are <strong>constant</strong> and quoted per year, and the rate is <strong>continuously compounded</strong>, which is why the strike is discounted with <code>math.exp(-r * T)</code>. Day 1 of the course goes through these, and Day 6 shows what happens when they do not hold.</p>\n<p><code>scipy</code> is a large library, so the first time you run code that imports it the app takes a little while to download it.</p>",
      "problems": [
       {
        "id": "functions.multiple.range",
@@ -1737,19 +1742,19 @@
       {
        "id": "functions.multiple.bs",
        "title": "Black-Scholes call price and delta (a stretch)",
-       "prompt": "<p>This one has more finance in it than the rest of the module. The formula is given above, so copy it in and put your attention on the function: its parameters, returning two values, and unpacking them.</p>\n<p>Define <code>black_scholes_call(S, X, T, r, sigma)</code> that returns two values: the price of a call option and its delta, using the formulas above.</p>\n<ul><li><code>S</code> current stock price, <code>X</code> strike price</li><li><code>T</code> time to maturity in years, <code>r</code> risk-free rate, <code>sigma</code> volatility</li></ul>\n<p>Then price a call with <code>S = 100</code>, <code>X = 95</code>, <code>T = 1</code>, <code>r = 0.05</code> and <code>sigma = 0.2</code>, unpacking the results into <code>call_price</code> and <code>delta</code>.</p>",
+       "prompt": "<p>This one has more finance in it than the rest of the module. The formula is given above, so copy it in and put your attention on the function: its parameters, returning two values, and unpacking them.</p>\n<p>Define <code>black_scholes_call(S, K, T, r, sigma)</code> that returns two values: the price of a call option and its delta, using the formulas above.</p>\n<ul><li><code>S</code> current share price, <code>K</code> strike price</li><li><code>T</code> time to maturity in years, <code>r</code> risk-free rate, <code>sigma</code> volatility</li></ul>\n<p>Then price a call with <code>S = 100</code>, <code>K = 95</code>, <code>T = 1</code>, <code>r = 0.05</code> and <code>sigma = 0.2</code>, unpacking the results into <code>call_price</code> and <code>delta</code>.</p>",
        "hints": [
         "Work out <code>d1</code> first, then <code>d2 = d1 - sigma * math.sqrt(T)</code>.",
-        "<code>d1 = (math.log(S / X) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))</code>",
-        "Price: <code>S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)</code>. Delta: <code>norm.cdf(d1)</code>.",
+        "<code>d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))</code>",
+        "Price: <code>S * norm.cdf(d1) - K * math.exp(-r * T) * norm.cdf(d2)</code>. Delta: <code>norm.cdf(d1)</code>.",
         "With the values given, the price is about 13.35 and the delta about 0.73."
        ],
-       "solution": "import math\nfrom scipy.stats import norm\n\ndef black_scholes_call(S, X, T, r, sigma):\n    d1 = (math.log(S / X) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    call_price = S * norm.cdf(d1) - X * math.exp(-r * T) * norm.cdf(d2)\n    delta = norm.cdf(d1)\n    return call_price, delta\n\ncall_price, delta = black_scholes_call(100, 95, 1, 0.05, 0.2)\n",
+       "solution": "import math\nfrom scipy.stats import norm\n\ndef black_scholes_call(S, K, T, r, sigma):\n    d1 = (math.log(S / K) + (r + sigma**2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    call_price = S * norm.cdf(d1) - K * math.exp(-r * T) * norm.cdf(d2)\n    delta = norm.cdf(d1)\n    return call_price, delta\n\ncall_price, delta = black_scholes_call(100, 95, 1, 0.05, 0.2)\n",
        "kind": "code",
        "starter": "import math\nfrom scipy.stats import norm",
        "setup": "",
        "variants": [],
-       "check": "from statistics import NormalDist\nN = NormalDist().cdf\ndef bs(S, X, T, r, sigma):\n    d1 = (math.log(S / X) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return S * N(d1) - X * math.exp(-r * T) * N(d2), N(d1)\nfor args in [(100, 95, 1, 0.05, 0.2), (50, 60, 0.5, 0.03, 0.35), (120.0, 100.0, 2, 0.0, 0.25)]:\n    got = call(\"black_scholes_call\", *args)\n    expect(isinstance(got, tuple) and len(got) == 2,\n           \"`black_scholes_call` should return two values: the call price and the delta.\")\n    price, delta = bs(*args)\n    label = \", \".join(str(a) for a in args)\n    expect(approx(float(got[0]), price, 1e-5), f\"The call price for `black_scholes_call({label})` should be about {price:.4f}, but yours is {float(got[0]):.4f}.\")\n    expect(approx(float(got[1]), delta, 1e-5), f\"The delta for `black_scholes_call({label})` should be about {delta:.4f}, but yours is {float(got[1]):.4f}.\")\nprice, delta = bs(100, 95, 1, 0.05, 0.2)\ncp = var(\"call_price\")\nexpect(not isinstance(cp, tuple), \"`call_price` holds both returned values, as a tuple. Unpack them into two names: \"\n                                  \"`call_price, delta = black_scholes_call(...)`.\")\nexpect(isinstance(cp, (int, float)) or hasattr(cp, \"__float__\"), f\"`call_price` should be a number, but it is {type(cp).__name__}.\")\nexpect(approx(float(cp), price, 1e-5), \"`call_price` doesn't hold the price of the option described.\")\nd = var(\"delta\")\nexpect(isinstance(d, (int, float)) or hasattr(d, \"__float__\"), f\"`delta` should be a number, but it is {type(d).__name__}.\")\nexpect(approx(float(d), delta, 1e-5), \"`delta` doesn't hold the delta of the option described.\")\n"
+       "check": "from statistics import NormalDist\nN = NormalDist().cdf\ndef bs(S, K, T, r, sigma):\n    d1 = (math.log(S / K) + (r + sigma ** 2 / 2) * T) / (sigma * math.sqrt(T))\n    d2 = d1 - sigma * math.sqrt(T)\n    return S * N(d1) - K * math.exp(-r * T) * N(d2), N(d1)\nfor args in [(100, 95, 1, 0.05, 0.2), (50, 60, 0.5, 0.03, 0.35), (120.0, 100.0, 2, 0.0, 0.25)]:\n    got = call(\"black_scholes_call\", *args)\n    expect(isinstance(got, tuple) and len(got) == 2,\n           \"`black_scholes_call` should return two values: the call price and the delta.\")\n    price, delta = bs(*args)\n    label = \", \".join(str(a) for a in args)\n    expect(approx(float(got[0]), price, 1e-5), f\"The call price for `black_scholes_call({label})` should be about {price:.4f}, but yours is {float(got[0]):.4f}.\")\n    expect(approx(float(got[1]), delta, 1e-5), f\"The delta for `black_scholes_call({label})` should be about {delta:.4f}, but yours is {float(got[1]):.4f}.\")\nprice, delta = bs(100, 95, 1, 0.05, 0.2)\ncp = var(\"call_price\")\nexpect(not isinstance(cp, tuple), \"`call_price` holds both returned values, as a tuple. Unpack them into two names: \"\n                                  \"`call_price, delta = black_scholes_call(...)`.\")\nexpect(isinstance(cp, (int, float)) or hasattr(cp, \"__float__\"), f\"`call_price` should be a number, but it is {type(cp).__name__}.\")\nexpect(approx(float(cp), price, 1e-5), \"`call_price` doesn't hold the price of the option described.\")\nd = var(\"delta\")\nexpect(isinstance(d, (int, float)) or hasattr(d, \"__float__\"), f\"`delta` should be a number, but it is {type(d).__name__}.\")\nexpect(approx(float(d), delta, 1e-5), \"`delta` doesn't hold the delta of the option described.\")\n"
       }
      ]
     },
@@ -1843,11 +1848,9 @@
   {
    "id": "terminal",
    "title": "The terminal",
-   "source": "1_what_is_python.ipynb",
    "track": "tools",
-   "source_note": "the terminal section of notebook",
-   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/1_what_is_python.ipynb",
-   "intro": "<p>The <strong>terminal</strong> is a window where you control the computer by typing commands rather than clicking. It looks austere, but it is fast, precise and repeatable, and it is how you will run Python scripts and use git throughout the course.</p>\n<p>The terminal here behaves like the one you will use in the course, which runs in your browser through a service called GitHub Codespaces. (It is a Linux terminal, and the program that reads your commands is called <em>bash</em>; neither name matters yet.) It works on a practice folder that lives only in this page, so you cannot break anything: experiment freely, and press <strong>Reset</strong> to start a problem again.</p>",
+   "day1": "you use a real terminal in class, with these same commands, to run scripts and to use git.",
+   "intro": "<p>The <strong>terminal</strong> is a window where you control the computer by typing commands rather than clicking. It looks austere, but it is fast, precise and repeatable, and it is how you will run Python scripts and use git throughout the course.</p>\n<p>The terminal here is a practice one that lives in this page. It behaves like the one you will be given on Day 1 of the course, so there is nothing to set up now. (That one is a Linux terminal, and the program that reads your commands is called <em>bash</em>; neither name matters yet.) The practice folder exists only in this page, so you cannot break anything: experiment freely, and press <strong>Reset</strong> to start a problem again.</p>",
    "concepts": [
     {
      "id": "where",
@@ -1897,7 +1900,7 @@
       {
        "id": "terminal.where.hidden",
        "title": "Find the hidden file",
-       "prompt": "<p>This folder contains a hidden file: one whose name starts with a dot, which plain <code>ls</code> leaves out. (The Files panel on the left shows it, as VS Code would.) List the folder again with the option that shows hidden files too.</p>",
+       "prompt": "<p>This folder contains a hidden file: one whose name starts with a dot, which plain <code>ls</code> leaves out. (The Files panel on the left shows it.) List the folder again with the option that shows hidden files too.</p>",
        "hints": [
         "The option that shows hidden files is <code>-a</code>."
        ],
@@ -2049,7 +2052,7 @@
     {
      "id": "making",
      "title": "Making folders and files",
-     "text": "<ul><li><code>mkdir models</code> (<em>make directory</em>) creates a folder</li><li><code>touch notes.txt</code> creates an empty file (or, if the file exists, leaves its contents alone)</li></ul>\n<p>Both accept paths, so <code>touch models/dcf.py</code> creates the file inside <code>models</code> without your having to <code>cd</code> there first. You can also give several names at once: <code>mkdir data output</code>.</p>\n<p>Avoid spaces in file and folder names. The terminal uses spaces to separate the parts of a command, so <code>mkdir my models</code> creates <em>two</em> folders. Use an underscore or hyphen instead: <code>my_models</code>.</p>\n<p>To put something <em>into</em> a file, click it in the Files panel: it opens in an editor, as it would in VS Code.</p>",
+     "text": "<ul><li><code>mkdir models</code> (<em>make directory</em>) creates a folder</li><li><code>touch notes.txt</code> creates an empty file (or, if the file exists, leaves its contents alone)</li></ul>\n<p>Both accept paths, so <code>touch models/dcf.py</code> creates the file inside <code>models</code> without your having to <code>cd</code> there first. You can also give several names at once: <code>mkdir data output</code>.</p>\n<p>Avoid spaces in file and folder names. The terminal uses spaces to separate the parts of a command, so <code>mkdir my models</code> creates <em>two</em> folders. Use an underscore or hyphen instead: <code>my_models</code>.</p>\n<p>To put something <em>into</em> a file, click it in the Files panel: it opens in an editor.</p>",
      "problems": [
       {
        "id": "terminal.making.create",
@@ -2721,7 +2724,7 @@
     {
      "id": "python",
      "title": "Running Python scripts",
-     "text": "<p>Notebook 1 shows how to run a Python program saved in a <code>.py</code> file:</p>\n<pre><code>python example.py</code></pre>\n<p>Python reads the file and runs it from top to bottom. Two things trip people up:</p>\n<ul><li>you must name the file with a path that is right <em>from where you are</em>: <code>python scripts/example.py</code> if it is in a subfolder</li><li>a script that opens other files looks for them relative to the folder <strong>you ran it from</strong>, not the folder the script is in</li></ul>\n<p>So before running a script, check where you are.</p>",
+     "text": "<p>You run a Python program saved in a <code>.py</code> file by giving its name to <code>python</code>:</p>\n<pre><code>python example.py</code></pre>\n<p>Python reads the file and runs it from top to bottom. Two things trip people up:</p>\n<ul><li>you must name the file with a path that is right <em>from where you are</em>: <code>python scripts/example.py</code> if it is in a subfolder</li><li>a script that opens other files looks for them relative to the folder <strong>you ran it from</strong>, not the folder the script is in</li></ul>\n<p>So before running a script, check where you are.</p>",
      "problems": [
       {
        "id": "terminal.python.hello",
@@ -2876,11 +2879,9 @@
   {
    "id": "git",
    "title": "Git",
-   "source": "git_via_terminal/git_cheat_sheet.md",
    "track": "tools",
-   "source_note": "",
-   "source_url": "https://github.com/howesrichard/FM_intro/blob/main/git_via_terminal/git_cheat_sheet.md",
-   "intro": "<p><strong>Git</strong> records the history of a project as a series of snapshots, so you can see what changed, go back to an earlier version, and work alongside other people without overwriting each other. <strong>GitHub</strong> is a website that stores git repositories so they can be shared.</p>\n<p>Each problem here has a practice repository with real git inside it. Below the terminal is a picture of the repository: its commits and branches, and which files are changed or staged. Each of those words is explained over the next few lessons; for now, just watch the picture change as you type.</p>",
+   "day1": "in class you use git with the real GitHub: you open a pull request, review a teammate's, and finish a piece of work as a team of three.",
+   "intro": "<p><strong>Git</strong> records the history of a project as a series of snapshots, so you can see what changed, go back to an earlier version, and work alongside other people without overwriting each other. <strong>GitHub</strong> is a website that stores git repositories so they can be shared.</p>\n<p>Each problem here has a practice repository with real git inside it. Below the terminal is a picture of the repository: its commits and branches, and which files are changed or staged. Each of those words is explained over the next few lessons; for now, just watch the picture change as you type.</p>\n<p>Everything in this module happens inside this page. You do not need a GitHub account, and nothing you do here touches a real repository.</p>",
    "concepts": [
     {
      "id": "repo",
@@ -3948,7 +3949,7 @@
     {
      "id": "remote",
      "title": "Working with a remote",
-     "text": "<p>So far everything has happened in one repository on your own machine. A <strong>remote</strong> is another copy of the repository, usually on GitHub, that you and your teammates share. By convention it is called <code>origin</code>.</p>\n<pre><code>git clone &lt;url&gt;     download a repository from GitHub, with its whole history\ngit push            send your new commits up to GitHub\ngit pull            bring down commits that others have pushed, and merge them in</code></pre>\n<p>A clone already knows where it came from. A repository you started yourself with <code>git init</code> has to be connected to GitHub once: <code>git remote add origin &lt;url&gt;</code> records the address, and the first <code>git push -u origin main</code> sends the branch up and remembers the link (<code>-u</code>), so that plain <code>git push</code> works from then on.</p>\n<p>Commits are made locally first. Nothing reaches GitHub until you <code>git push</code>. <code>git status</code> tells you when your branch is <em>ahead of</em> <code>origin/main</code> (you have commits to push) or <em>behind</em> it (there are commits to pull).</p>\n<p>If a teammate has pushed since you last pulled, your <code>git push</code> is <strong>rejected</strong>. Nothing is wrong: run <code>git pull</code> to bring their work in, then push again.</p>\n<p>The picture now has a second panel showing the repository on GitHub. This is a pretend GitHub that lives in this page; pull requests and forks come later, with the real thing.</p>",
+     "text": "<p>So far everything has happened in one repository on your own machine. A <strong>remote</strong> is another copy of the repository, usually on GitHub, that you and your teammates share. By convention it is called <code>origin</code>.</p>\n<pre><code>git clone &lt;url&gt;     download a repository from GitHub, with its whole history\ngit push            send your new commits up to GitHub\ngit pull            bring down commits that others have pushed, and merge them in</code></pre>\n<p>A clone already knows where it came from. A repository you started yourself with <code>git init</code> has to be connected to GitHub once: <code>git remote add origin &lt;url&gt;</code> records the address, and the first <code>git push -u origin main</code> sends the branch up and remembers the link (<code>-u</code>), so that plain <code>git push</code> works from then on.</p>\n<p>Commits are made locally first. Nothing reaches GitHub until you <code>git push</code>. <code>git status</code> tells you when your branch is <em>ahead of</em> <code>origin/main</code> (you have commits to push) or <em>behind</em> it (there are commits to pull).</p>\n<p>If a teammate has pushed since you last pulled, your <code>git push</code> is <strong>rejected</strong>. Nothing is wrong: run <code>git pull</code> to bring their work in, then push again.</p>\n<p>The picture now has a second panel showing the repository on GitHub. This is a pretend GitHub that lives in this page; pull requests and forks come on Day 1 of the course, with the real thing.</p>",
      "problems": [
       {
        "id": "git.remote.clone",
@@ -4203,7 +4204,7 @@
     {
      "id": "challenge",
      "title": "Module challenge: the feature-branch workflow",
-     "text": "<p>This is the workflow you will use throughout the course, start to finish:</p>\n<ol><li>create a branch for your change</li><li>commit your work on the branch</li><li>switch back to <code>main</code> and bring it up to date with <code>git pull</code></li><li>merge your branch into <code>main</code></li><li>push <code>main</code> to GitHub</li><li>delete the branch</li></ol>\n<p>On a real team, steps 3 to 5 usually happen on GitHub through a <strong>pull request</strong>, where a teammate reviews your branch before it is merged. That comes next, in the hands-on git exercises.</p>",
+     "text": "<p>This is the workflow you will use throughout the course, start to finish:</p>\n<ol><li>create a branch for your change</li><li>commit your work on the branch</li><li>switch back to <code>main</code> and bring it up to date with <code>git pull</code></li><li>merge your branch into <code>main</code></li><li>push <code>main</code> to GitHub</li><li>delete the branch</li></ol>\n<p>On a real team, steps 3 to 5 usually happen on GitHub through a <strong>pull request</strong>, where a teammate reviews your branch before it is merged. Pull requests need the real GitHub, so they are left for Day 1 of the course, where you will open one and review a teammate's.</p>",
      "problems": [
       {
        "id": "git.challenge.workflow",

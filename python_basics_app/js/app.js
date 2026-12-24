@@ -4,6 +4,7 @@ const STORE_KEY = "fm-python-basics-v1";
 const RUN_TIMEOUT_MS = 8000;        // how long code may run before it is stopped
 const FAILS_BEFORE_SOLUTION = 3;    // failed checks before "Show solution" appears
 const CODE_SALT = "fm-intro-2026";  // must match tools/verify_code.py
+const SEND_TO = "richard@finma.au";  // where a finished student sends their name and code
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const el = (tag, attrs = {}, ...children) => {
@@ -459,9 +460,7 @@ function renderConcept(concept) {
     el("h1", {}, concept.title),
     concept === m.concepts[0] && el("div", { class: "module-intro" },
       el("div", { html: m.intro }),
-      el("p", { class: "source" }, `This module goes with ${m.source_note ? m.source_note + " " : ""}`,
-        m.source_url ? el("a", { href: m.source_url, target: "_blank", rel: "noopener" }, m.source) : m.source,
-        " in the course repository. You don't need it to work through the module.")),
+      el("p", { class: "source" }, el("strong", {}, "Day 1 builds on this: "), el("span", { html: m.day1 }))),
     el("div", { class: "lesson", html: concept.text }));
 
   const cards = concept.problems.map((p, i) => renderProblem(p, i + 1, concept, () => {
@@ -525,7 +524,15 @@ function renderProgress() {
           if (navigator.clipboard) navigator.clipboard.writeText(code).then(copied, refused); else refused();
         } }, "Copy"),
         el("p", { class: "small" }, `This code covers ${modulesDone} of ${modules.length} modules and is tied to the name above. ` +
-          "Send both your name and the code to your instructor. It changes each time you complete another module."));
+          "It changes each time you complete another module."),
+        modulesDone === modules.length
+          ? el("p", {}, el("strong", {}, "You have finished the pre-work. "),
+              "Email your name, exactly as typed above, and this code to ",
+              el("a", { href: `mailto:${SEND_TO}?subject=${encodeURIComponent("FM pre-work completion code")}&body=${encodeURIComponent(`Name: ${name}\nCode: ${code}`)}` }, SEND_TO),
+              " before Day 1. One more thing to do before then: create a free GitHub account at ",
+              el("a", { href: "https://github.com/signup", target: "_blank", rel: "noopener" }, "github.com/signup"),
+              ". You did not need one for this app, but you will from the first hour of Day 1.")
+          : el("p", { class: "small" }, `When all ${modules.length} modules are done, this page will tell you where to send the code.`));
     }
   };
   nameInput.addEventListener("input", () => { progress.name = nameInput.value; saveProgress(); showCode(); });
@@ -534,7 +541,7 @@ function renderProgress() {
   $("#main").replaceChildren(el("div", { class: "page" },
     el("h1", {}, "My progress"),
     el("p", {}, solved === all.length
-      ? "You have solved every problem. You are ready for the Financial Modelling course."
+      ? "You have solved every problem. You are ready for Day 1 of the Financial Modelling course. One step is left: send your completion code (below)."
       : [`You have solved ${solved} of ${all.length} problems. `, el("a", { href: conceptHash(open) }, `Continue with “${open.title}”`), "."]),
     tracks.map((track) => [
       el("h3", {}, track.title, track.note && el("span", { class: "small" }, ` · ${track.note}`)),
@@ -549,7 +556,8 @@ function renderProgress() {
     ]),
     el("div", { class: "panel" },
       el("h2", {}, "Completion code"),
-      el("p", {}, "A completion code is your proof of the modules you have finished."),
+      el("p", {}, "A completion code is your proof of the modules you have finished. Finishing the pre-work means " +
+        "completing all of them and sending the code to your instructor before Day 1."),
       el("p", {}, el("label", { for: "student-name" }, "Name "), el("br"), nameInput),
       codeArea),
     el("div", { class: "panel" },

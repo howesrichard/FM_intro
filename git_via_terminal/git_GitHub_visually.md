@@ -75,4 +75,4 @@ After we do a pull request for each of these branches and merge them in, you can
 
 ## Next
 
-Read the [git cheat sheet](git_cheat_sheet.md) for the terminal commands behind each of these steps, then work through the [practice exercises](git_practice_exercises.md).
+Read the [git cheat sheet](git_cheat_sheet.md) for the terminal commands behind each of these steps, then, for more practice after class, work through the [practice exercises](git_practice_exercises.md).

@@ -1,14 +1,20 @@
-# Install everything the FM_intro notebooks need with:
-#     pip install -r requirements.txt
+# FM_intro (Day 1). Install with:  pip install -r requirements.txt
+# Last tested: Python 3.13 and 3.14, ipykernel 7.4.0, numpy 2.5.5, pandas 3.1.2, matplotlib 3.11.2,
+# scipy 1.18.1, yfinance 1.9.0, requests 2.34.2, fpdf2 2.9.0
+
+# Core, the same on every day of the course
 ipykernel
-pandas
-numpy
-scipy
-matplotlib
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+scipy>=1.11
+pytest>=8
+yfinance>=1.0
+
+# Day 1 also needs
+requests>=2.31       # notebook 5, calling a web API
+fpdf2>=2.7           # the team exercise, which writes a PDF report
+
+# Used only by reference/0_why_these_tools.ipynb, which is not taught in class
 seaborn
-requests
 scikit-learn
-yfinance
-fpdf2
-lxml
-ipywidgets

@@ -1,4 +1,4 @@
-"""Finance helper functions written in notebook 6 (Working with functions).
+"""Finance helper functions from Day 1, notebook 2 (Functions and modules).
 
 This module is a plain Python file that sits in the same folder as the
 notebooks. Import it from a notebook with:
