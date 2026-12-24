@@ -25,8 +25,12 @@ recommendation was adopted because no instruction was given; the owner can overt
 | C14 | Momentum week | Reframed as "backtesting done properly" with momentum as the case study: a time-series pandas bridging notebook, signals, look-ahead bias, survivorship, costs, performance measures, and a regression of strategy returns on the market. | Owner |
 | C15 | Three threads through every week | (1) Numerical solving with `scipy.optimize`: yield from price (week 3), maximum-Sharpe portfolio (week 5), implied volatility (week 6). (2) Checking a model: sanity checks with `assert` in every week, `pytest` from week 3. (3) Using AI well: a short recurring section on specifying a task, checking output against a known value, and writing the test first. | Owner |
 | C16 | Reuse across weeks | The week 3 curve discounts option payoffs in week 6; week 6 backs out implied volatility from the S&P 500 option chain (moved from FM_equity_research) and plots the smile. | Owner |
-| C17 | Risk module | Adopted as a seventh module (value at risk, drawdown, stress testing), built after the other five. Where it lives is open. | Owner; location Open |
+| C17 | Risk module | Dropped: six days leave no room for a seventh module (24 December 2026). | Owner |
 | C18 | Finance episodes | Silicon Valley Bank for duration (week 3), the 2009 momentum crash (week 4), 2022 bond and equity falls for the limits of diversification (week 5). Facts and figures only from confirmed sources. | Owner |
+| C19 | Delivery format | Six consecutive full days of 8 hours, one repository per day, with lecture segments and plenty of hands-on work. Participants complete the FM_intro app as pre-work. The rebuilt material is refitted to a taught day: an in-class path that fits the day, with the rest kept as "Going further". This supersedes the self-study hours assumed earlier. | Owner (24 December 2026) |
+| C20 | AI strand | Substantial time each day from Day 2 on using AI effectively, hands-on with GitHub Copilot in Codespaces, including agents. Supersedes the one short section per week in C15(3). | Owner (24 December 2026) |
+| C21 | Machine learning | An introduction to how machine learning works on Day 6, carried by a neural network that learns Black-Scholes prices, leading into how language models work. | Owner (24 December 2026) |
+| C22 | `FM_labs` | In scope from 24 December 2026: reviewed, kept consistent with the rebuilt days, and run against the rebuilt modules. Supersedes C2's "out of scope"; the rule that public names are not removed stays. | Owner (24 December 2026) |
 
 ## FM_yield_curve (decision numbers as in its CONTENT_REVIEW.md)
 
